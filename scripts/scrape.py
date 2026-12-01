@@ -1,0 +1,172 @@
+import json, re, sys, time, html, os
+import urllib.request
+
+def save(name, res):
+    """Replace data/<name> only if the new result is not much smaller than the old one."""
+    path = os.path.join(OUT, name)
+    try:
+        old = len(json.load(open(path)))
+    except Exception:
+        old = 0
+    if len(res) < 0.6 * old:
+        print(f"KEEP old {name}: new {len(res)} < 60% of {old}", flush=True)
+        return
+    json.dump(res, open(path, "w"), ensure_ascii=False)
+
+OUT = sys.argv[2]
+UA = {"User-Agent": "fehmarnshopping-price-check/1.0 (nightly price comparison, low request rate)"}
+
+def get(url, tries=8):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            if i == tries - 1:
+                print("FAIL", url, e, flush=True)
+                return ""
+            time.sleep(60 if "429" in str(e) else (2 + i * 3))
+
+def strip(h):
+    h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S)
+    h = re.sub(r"<[^>]+>", " ", h)
+    return re.sub(r"\s+", " ", html.unescape(h))
+
+NIELSEN_COLS = ["ol-cider", "softdrinks-energydrinks", "vin", "spiritus"]
+PAUSE = float(os.environ.get("PAUSE", "3"))      # seconds between Nielsen's requests
+MAXPAGES = int(os.environ.get("MAXPAGES", "80"))  # lower it for a quick test
+
+def polite(url):
+    """One request at a time with a pause. On a block (429) wait a minute, try twice more, then give up."""
+    time.sleep(PAUSE)
+    return get(url, tries=3)
+
+def parse_collection(h):
+    """Variant data embedded in a Shopify collection page: price, unit price, size, barcode, pack label."""
+    dec, out = json.JSONDecoder(), {}
+    for m in re.finditer(r'\{"id":(\d{10,}),"title"', h):
+        try:
+            v, _ = dec.raw_decode(h, m.start())
+        except ValueError:
+            continue
+        if not v.get("sku") or v["id"] in out:
+            continue
+        pack = ""
+        c = re.search(r'class="current-variant hidden"\s*>\s*' + str(v["id"]) + r'\s*</div>(.{0,1500})', h, re.S)
+        if c:
+            seg = [t.strip() for t in re.split(r"<[^>]+>", c.group(1)) if t.strip()]
+            pack = html.unescape(seg[0]) if seg else ""
+        um = v.get("unit_price_measurement") or {}
+        f = {"l": 1, "cl": .01, "ml": .001}.get(um.get("quantity_unit"))
+        vol = float(um["quantity_value"]) * f if f and um.get("quantity_value") else None
+        out[v["id"]] = {"sku": v["sku"], "name": v.get("name", ""), "pack": pack, "p": v["price"] / 100,
+                        "o": (v.get("compare_at_price") or 0) / 100, "vol": vol, "ean": v.get("barcode") or "",
+                        "avail": v.get("available", True)}
+    return out
+
+def nielsen():
+    # 1) whole product list, 250 per request: title, tags (wine colour), variant id, prices
+    allp = []
+    for p in range(1, 40):
+        txt = polite(f"https://nielsen.discount/products.json?limit=250&page={p}")
+        if not txt:
+            print("nielsen: product list blocked, stopping", flush=True)
+            return
+        j = json.loads(txt)
+        if not j["products"]:
+            break
+        allp += j["products"]
+    drinks = {x["handle"]: x for x in allp if re.fullmatch(r"[1-4]\d{6}", x["handle"])}
+    print("nielsen drinks", len(drinks), flush=True)
+
+    # 2) category pages, 30 per request: size, unit price, barcode, pack label
+    time.sleep(120)  # let the shop's rate limit cool down between the two phases
+    info, fails = {}, 0
+    for col in NIELSEN_COLS:
+        for p in range(1, MAXPAGES + 1):
+            h = polite(f"https://nielsen.discount/sv/collections/{col}?page={p}")
+            if not h:
+                fails += 1
+                if fails >= 3:
+                    print("nielsen: blocked on category pages, using what we have", flush=True)
+                    break
+                continue
+            got = parse_collection(h)
+            new = {k: v for k, v in got.items() if v["sku"] not in info}
+            for v in new.values():
+                info[v["sku"]] = v
+            print("nielsen", col, p, len(info), flush=True)
+            if not new:
+                break
+        if fails >= 3:
+            break
+
+    res = []
+    for hnd, x in drinks.items():
+        v = x["variants"][0]
+        i = info.get(hnd, {})
+        price = float(v["price"])
+        cmp = float(v["compare_at_price"]) if v.get("compare_at_price") else 0
+        vol = i.get("vol")
+        res.append({"id": hnd, "name": x["title"], "pack": i.get("pack", ""), "type": x["product_type"], "tags": x["tags"],
+                    "p": price, "o": cmp if cmp > price else None,
+                    "up": round(price / vol, 2) if vol else None, "uu": "l" if vol else None,
+                    "vid": v["id"], "ean": i.get("ean", ""), "alc": "", "avail": v.get("available", True)})
+    sized = sum(1 for r in res if r["up"])
+    print("nielsen with size", sized, "of", len(res), flush=True)
+    try:
+        old_sized = sum(1 for r in json.load(open(os.path.join(OUT, "nielsen.json"))) if r.get("up"))
+    except Exception:
+        old_sized = 0
+    if sized < 0.6 * old_sized:
+        print(f"KEEP old nielsen.json: only {sized} sizes now vs {old_sized} before", flush=True)
+        return
+    save("nielsen.json", res)
+    print("nielsen done", len(res), flush=True)
+
+BS_CATS = [("ol","dk","ol/dansk-ol/c/scacat_5101"),("ol","se","ol/svensk-ol/c/scacat_5102"),("ol","ovr","ol/fler-olsorter/c/scacat_5103"),
+  ("lask","lask","lask/lask/c/scacat_5401"),("lask","vatten","lask/mineralvatten/c/scacat_5402"),("lask","energi","lask/energi-dryck/c/scacat_5403"),("lask","kakao","lask/cacao/c/scacat_5404"),
+  ("vin","rott","vin-och-cider/vin/rott-vin/c/scacat_5202"),("vin","vitt","vin-och-cider/vin/vitt-vin/c/scacat_5203"),("vin","rose","vin-och-cider/vin/rosevin/c/scacat_5204"),
+  ("vin","mouss","vin-och-cider/mousserande-vin/c/scacat_5205"),("cider","cider","vin-och-cider/cider/c/scacat_5206"),
+  ("sprit","whisky","spirit/whisky/c/scacat_5302"),("sprit","gin","spirit/gin/c/scacat_5301"),("sprit","vodka","spirit/vodka/c/scacat_5303"),
+  ("sprit","likor","spirit/likor/c/scacat_5305"),("sprit","rom","spirit/rom/c/scacat_5304"),("sprit","ovr","spirit/fler-spritdrycker/c/scacat_5306"),
+  ("vin","ovr","vin-och-cider/vin/c/scacat_5201")]
+
+def bordershop():
+    res, seen = [], set()
+    for cat, sub, path in BS_CATS:
+        for p in range(0, 80):
+            h = get(f"https://www.bordershop.com/sv/puttgarden/{path}/?q=%3Arelevance&page={p}")
+            cards = re.split(r'<div class="c-product-card js-wishlist-anchor', h)[1:]
+            new = 0
+            for c in cards:
+                pl = re.search(r'<script type="application/json" class="js-wishlist-payload js-track-payload">(.*?)</script>', c, re.S)
+                try:
+                    pl = json.loads(pl.group(1)) if pl else {}
+                except Exception:
+                    pl = {}
+                pid = pl.get("id")
+                if not pid or pid in seen:
+                    continue
+                seen.add(pid); new += 1
+                name = re.search(r'itemprop="name"[^>]*>(.*?)</h2>', c, re.S)
+                href = re.search(r'href="([^"]+/p/\d+/)"', c)
+                t = strip(c)
+                up = re.search(r"\(([\d.,]+) DKK / 1 (l|kg)\)", t)
+                multi = re.search(r"[A-Z-]+BUY (\d+) FOR ([\d.]+)", t)
+                price = float(pl.get("price") or 0)
+                old = float(pl.get("metric1") or 0)
+                res.append({"id": pid, "cat": cat, "sub": sub, "name": html.unescape(name.group(1).strip()) if name else pl.get("name"),
+                            "brand": pl.get("brand"), "p": price, "o": old if old > price else None,
+                            "up": float(up.group(1).replace(".", "").replace(",", ".")) if up else None, "uu": up.group(2) if up else None,
+                            "m": [int(multi.group(1)), float(multi.group(2))] if multi else None,
+                            "te": "Travel Edition" in t, "url": href.group(1) if href else ""})
+            print("bordershop", cat, sub, p, len(res), flush=True)
+            if not new:
+                break
+    save("bordershop.json", res)
+    print("bordershop done", len(res), flush=True)
+
+if __name__ == "__main__":
+    {"nielsen": nielsen, "bordershop": bordershop}[sys.argv[1]]()

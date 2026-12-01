@@ -1,0 +1,941 @@
+701	s	Hallands Fläder	700	38	279
+702	s	Hallands Fläder	350	38	169
+2901	s	Bols, Vodka	700	37.5	229
+3501	s	Gordon's, London Dry Gin	700	37.5	262
+3502	s	Gordon's, London Dry Gin	350	37.5	145
+3901	s	Beefeater, London Dry Gin	700	40	260
+3902	s	Beefeater, London Dry Gin	350	40	144
+5301	s	Koskenkorva Vodka	700	37.5	239
+5801	s	Boulard Calvados Grand Solage	700	40	369
+5901	s	Lysholm Linie Aquavit	700	41.5	349
+6301	s	Finlandia	700	37.5	240
+8201	s	Absolut Lime	700	40	269
+8401	s	Skåne Akvavit	700	38	275
+8402	s	Skåne Akvavit	350	38	166
+8801	s	Absolut Vodka	700	40	253
+8802	s	Absolut Vodka	350	40	139
+8901	s	Absolut, Pears	700	38	269
+9401	s	Yeni Raki	700	45	386
+9502	s	Stoli, Vodka	500	40	199
+9801	s	Absolut Citron	700	40	269
+10002	s	Braastad XO	500	40	399
+10801	s	Smirnoff	700	37.5	240
+10802	s	Smirnoff	350	37.5	133
+10901	s	Bombay Sapphire, London Dry Gin	700	40	299
+11801	s	Jack Daniel's, Bonded Rye Whiskey	700	50	479
+12902	s	Gotlands Ginfabrik, Dry Gin	500	42.1	359
+13704	s	Pastis Nordique	200	40	129
+13802	s	Xanté, Dark Chocolate & Pear	500	30	259
+14202	s	Jose Cuervo, Especial Reposado	500	35	236
+14301	s	Speyburn, 18 Years	700	46	979
+14501	s	Benromach, Contrast: Organic, 2015	700	46	549
+15601	s	Hennessy VS	700	40	499
+16302	s	Meukow Deluxe	350	40	199
+16501	s	Aalborg, Jubileums Akvavit	700	38	277
+16502	s	Aalborg, Jubileums Akvavit	350	38	169
+16702	s	Koskenkorva Vodka	350	37.5	135
+17102	s	Martell VS	350	40	224
+17201	s	Rémy Martin VSOP	700	40	599
+17504	s	Islay Mist, The Original Peated Blend	200	40	99
+17901	s	Nemiroff, Vodka de Luxe	700	37.5	240
+18102	s	Larsen VS	350	40	230
+18902	s	Xanté, Pear & Rum	500	30	269
+19302	s	Xanté, Pear & Cognac	500	30	279
+19701	s	Renault, Carte Noire Extra	700	40	659
+19802	s	Gotlands Ginfabrik, The Espresso Martini	500	20.4	269
+20802	s	Bestes Punsch	350	26	159
+21901	s	Loch Lomond Single Malt, 10 Year	700	40	369
+23501	s	Gibson's, London Dry Gin	700	37.5	214
+23502	s	Gibson's, London Dry Gin	350	37.5	124
+24102	s	Grönstedts Extra	500	40	499
+24202	s	Grönstedts XO	500	40	399
+25401	s	Piratens Besk	700	32	249
+25602	s	Calvados La Ribaude, Hors d'Age 8 Years	350	42	293
+25902	s	Bäska Droppar	500	37.5	247
+30102	s	Sierra, Tequila Blanco	500	35	229
+30301	s	Kilchoman, Sanaig Àrd Small Batch	700	50	595
+30801	s	Glenfiddich, 15 Year Old	700	40	689
+30902	s	Minttu, Choco Mint	500	32	199
+31304	s	Glengoyne, 21 Years Old	200	43	799
+31701	s	Loch Lomond, Peated Single Malt	700	40	327
+31901	s	Montresor, Grappa Bianca	700	40	319
+32201	s	Havana Club, Añejo 7 años	700	40	299
+32601	s	Gordon's, Premium Pink Distilled Gin	700	37.5	272
+33202	s	Fireball, Cinnamon & Whisky Liqueur	500	33	199
+34001	s	Cognac Bossard VS	700	40	299
+34102	s	Villa Isa, Grappa Barbera	500	42	299
+34601	s	Tamnavulin, Sherry Cask Speyside Single Malt	700	40	329
+35601	s	Diplomático, Reserva Exclusiva	700	40	579
+36309	s	Loch Lomond Single Malt, Kombipack	200	44.5	264
+37001	s	Captain Morgan, Spiced Gold	700	35	265
+37401	s	St-Rémy, Authentic VSOP	700	36	247
+37701	s	Caol Ila, 12 Years	700	43	529
+37801	s	Tamnavulin, Port Wine Cask Edition	700	40	335
+37902	s	Grappa Barbera, Lorenzo Inga	500	42	299
+38101	s	Grönstedts Monopol VSOP	700	40	399
+38102	s	Grönstedts Monopol VSOP	350	40	265
+38201	s	Grönstedts *** VS	700	40	349
+38202	s	Grönstedts *** VS	350	40	229
+38302	s	Meukow Cognac VS	500	40	235
+38901	s	Diplomático, Mantuano	700	40	329
+38902	s	Diplomático, Mantuano	350	40	199
+39801	s	Braastad VS	700	40	349
+40001	s	Lagavulin, 16 Years	700	43	899
+40101	s	Loch Lomond, Single Malt Peated Rioja Cask	700	40	299
+40401	s	Ballantine's	700	40	269
+40501	s	Agitator, The Swedish Blend	700	40	288
+40601	s	Bell's	700	40	247
+40602	s	Bell's	350	40	131
+40801	s	Mackmyra, Svensk Rök	700	46.1	599
+40901	s	Mackmyra, Svensk Ek	700	46.1	599
+41001	s	Bushmills, Original	700	40	299
+41002	s	Bushmills, Original	350	40	159
+41101	s	Talisker, 10 Years	700	45.8	479
+41501	s	Singleton of Dufftown, 12 years	700	40	389
+41901	s	Chivas Regal, 12 Years	700	40	376
+42601	s	Laphroaig, Oak Select	700	40	399
+42701	s	Jura, 18 Years	700	44	899
+42901	s	anCnoc, 12 Years	700	40	399
+43001	s	Clan MacGregor	700	40	249
+43601	s	Aberfeldy, 12 Years	700	40	489
+43701	s	Highland Park, 18 Years	700	43	1199
+44001	s	Glenfiddich, 12 Years	700	40	449
+44002	s	Glenfiddich, 12 Years	350	40	279
+44102	s	Cognac Bossard, XO	500	48	399
+44801	s	Grant's, Triple Wood	700	40	269
+44802	s	Grant's, Triple Wood	350	40	155
+45701	s	Islay Mist, The Original Peated Blend	700	40	269
+45901	s	Lauder's	700	40	269
+45902	s	Lauder's	350	40	139
+46104	s	Skåne, Besk	200	38	99
+46301	s	Teeling, Rum Cask	700	46	369
+46701	s	Oban, Single Malt 14 Years	700	43	699
+48901	s	Teacher's	700	40	249
+49301	s	Johnnie Walker, Red Label	700	40	269
+49404	s	Edradour, 10 Years Old	200	40	219
+49801	s	Jameson	700	40	309
+49802	s	Jameson	350	40	169
+50001	s	Ron Zacapa, Gran Reserva	700	40	600
+50101	s	Arran Heavily Peated - Sherry Casks, Arran Whisky	700	50	609
+50301	s	Jim Beam, Bourbon	700	40	289
+50304	s	Jim Beam, Bourbon	200	40	109
+50701	s	Seagram's, VO	700	40	249
+50901	s	Planteray, 20th Anniversary XO Barbados	700	40	559
+51301	s	Ardbeg, Ten Years	700	46	559
+52202	s	Ron Quorhum, Solera XO QRM	500	42	435
+52401	s	Tullamore Dew	700	40	307
+52402	s	Tullamore Dew	350	40	169
+52901	s	Aberlour, 12 Years	700	40	499
+53001	s	Loch Lomond Madeira Cask Finish NAS	700	40	329
+53101	s	Highland Park, 12 Years	700	40	452
+53601	s	Paddy, Irish Whiskey	700	40	269
+53701	s	Highland Queen	700	40	242
+55102	s	Nikka, from the Barrel	500	51.4	479
+55402	s	Highland Park, Cask Strength	350	64.7	329
+55504	s	Glen Scotia, Single Malt Double Cask	200	46	179
+55801	s	Maker's Mark	700	45	429
+55901	s	Bacardi, Carta Blanca	700	37.5	263
+55902	s	Bacardi, Carta Blanca	350	37.5	159
+56302	s	Negrita Dark	350	37.5	132
+56801	s	Havana Club, Añejo 3 Años	700	37.5	263
+57001	s	Bulleit Bourbon	700	45	349
+57101	s	Laphroaig, 10 Years	700	40	499
+57102	s	Laphroaig, 10 Years	350	40	299
+57201	s	Dalwhinnie, 15 Years	700	43	543
+57701	s	anCnoc Sherry Cask Finish Peated Edition	700	40	329
+57801	s	Barceló, Gran Añejo	700	37.5	282
+57802	s	Barceló, Gran Añejo	350	37.5	139
+58501	s	Jack Daniel's	700	40	349
+58502	s	Jack Daniel's	350	40	185
+59001	s	Brugal, 1888	700	40	499
+59101	s	Captain Morgan, Dark Rum	700	40	274
+59701	s	Loch Lomond Original, Single Malt	700	40	327
+60901	s	Cointreau	700	40	339
+60902	s	Cointreau	350	40	209
+61202	s	Bols, Blue Curacao	500	21	179
+61302	s	Bols, Crème de Banana	500	17	179
+61801	s	Southern Comfort	700	35	292
+61802	s	Southern Comfort	350	35	165
+62301	s	Baileys, Salted Caramel Flavour	700	17	249
+62402	s	Grand Marnier, Rouge	500	40	359
+62601	s	Pernod	700	40	289
+64702	s	Galliano, Vanilla	500	30	209
+65401	s	Sourz, Apple	700	15	179
+65702	s	Bols, Advocaat	500	15	209
+65901	s	Jack Daniel's, Tennessee Honey	700	35	349
+67701	s	Amarula Cream	700	17	209
+67702	s	Amarula Cream	350	17	129
+68301	s	Baileys, Espresso cream	700	17	249
+69702	s	Tequila Rose, Strawberry Cream	500	15	179
+70001	s	Glenmorangie, 12 Years	700	40	499
+70101	v	Campari Bitter	700	25	299
+70104	v	Campari Bitter	200	25	119
+71102	s	Fernet-Branca	500	39	259
+71202	s	Disaronno, Originale	500	28	229
+71401	s	Kahlúa	700	16	269
+71402	s	Kahlúa	500	16	209
+72302	s	Molinari Sambuca, Extra	500	40	229
+72504	s	Underberg	120	44	127
+72901	v	Aperol	700	11	215
+73101	s	Bacardi, Mojito Classic	700	12.5	159
+73404	s	Underberg	60	44	64
+74104	s	Angostura, Aromatic Bitters	200	44.7	249
+74601	s	Ricard, Pastis de Marseille	700	45	315
+74901	s	Jägermeister	700	35	309
+74902	s	Jägermeister	350	35	169
+74904	s	Jägermeister	180	35	139
+75401	s	Drambuie	500	40	279
+75701	s	Jura, 12 Years Sherry Cask	700	43.5	449
+75901	s	Bacardi, Razz	700	27	260
+76101	s	Gammel Dansk, Bitter Dram	700	38	327
+76102	s	Gammel Dansk, Bitter Dram	350	38	183
+76501	s	Baileys, Original Irish Cream	700	17	242
+76502	s	Baileys, Original Irish Cream	350	17	137
+76802	s	Limoncello Dicapri	500	30	235
+77002	s	Malibu	500	18	169
+77102	s	Sheridan's Original, Double Liqueur	500	15.5	201
+78902	s	Licor 43	500	31	219
+79202	s	Ouzo 12	350	38	189
+80701	s	Bacardi Limón	700	27	260
+81302	s	St Germain	500	20	299
+100615	o	Mariestads Dunkel	330	5.8	16
+101615	o	Brooklyn, East IPA	330	6.9	18
+101703	o	Brooklyn Lager	330	5.2	17
+104215	o	Brooklyn, Stonewall Inn IPA	330	4.6	15
+106201	s	Absolut, Vanilia	700	38	269
+106304	s	Absolut Five, MIX	250	38.8	179
+107235	c	Kopparberg Cider, Cherry	330	6	16
+108412	o	Bron IPA	500	5.9	19
+109512	o	Kapuziner, Hefe-Weissbier	500	5.4	22
+109612	o	Franziskaner, Hefeweizen	500	5	24
+109801	v	Campo Luz, Roble, 2024	750	13.5	109
+113635	o	Oppigårds, Pilsner	330	4.7	18
+115403	o	Corona Extra	330	4.5	19
+115415	o	Corona Extra	330	4.5	18
+115612	o	Leffe Blonde	500	6.6	33
+120003	o	Mariestads Export	330	5.3	15
+120301	o	Mariestads Export	500	5.3	20
+120312	o	Mariestads Export	500	5.3	17
+120315	o	Mariestads Export	330	5.3	14
+121835	o	Oppigårds, Cherry Sour Ale	330	4	26
+122212	o	Sofiero Original	500	5.2	13
+122235	o	Sofiero Original	330	5.2	10
+122335	o	Pripps Blå	330	5	10
+122612	o	Norrlands Djup	500	6.8	18
+124435	c	Koskenkorva Hard Seltzer, Mango Orange	330	4.5	21
+125512	o	Tuborg Grön	330	4.2	10
+126015	o	Guinness, Draught	440	4.2	29
+127332	o	Sofiero Original, Guld	500	7.5	17
+128201	o	Mariestads, Veteöl	500	5.5	20
+128532	o	Tuborg, Classic	500	4.6	15
+129112	o	Carlsberg Sort Guld	500	5.5	17
+129115	o	Carlsberg Sort Guld	330	5.5	14
+129832	o	Pripps Blå Extra	500	6.8	17
+130415	o	Brooklyn, Defender IPA	330	5.5	16
+132515	c	Jack Daniel's & Coca-Cola	330	5	24
+136501	o	Carlsberg Hof, Organic	500	4.2	17
+136503	o	Carlsberg Hof, Organic	330	4.2	14
+136512	o	Carlsberg Hof, Organic	500	4.2	15
+137115	o	Åbro Original, Extra Stark	330	7.3	13
+137901	o	Mariestads Old Ox	500	6.9	20
+137912	o	Mariestads Old Ox	500	6.9	19
+138915	o	Carlsberg Hof, Organic	330	4.2	12
+140003	o	Gotlands Bryggeri, Wisby Klosteröl	330	5	19
+140103	c	Somersby, Piña Colada	330	4.5	17
+140915	o	Carlsberg Export	330	5	12
+141201	o	Norrlands Guld, Export	500	5.3	17
+141203	o	Norrlands Guld, Export	330	5.3	13
+141212	o	Norrlands Guld, Export	500	5.3	16
+141401	o	Bryggmästarens, Premium Gold	500	5.7	18
+141515	o	Oppigårds, Indian Tribute	330	6.6	26
+141803	o	Peroni Nastro Azzurro	330	5	19
+141815	o	Peroni Nastro Azzurro	330	5	17
+142112	o	Spendrups Premium Gold	500	5.9	16
+142335	o	Tuborg Guld	330	5.3	10
+143501	o	Carlsberg Export	500	5	17
+143503	o	Carlsberg Export	330	5	14
+143512	o	Carlsberg Export	500	5	15
+143607	v	Diablo, Golden Chardonnay, 2025	1500	13	169
+143901	o	Zeunerts Höga Kusten	500	5.3	18
+144203	o	Oppigårds Amarillo	330	5.9	24
+144215	o	Oppigårds, Amarillo	330	5.9	25
+144301	s	Glengoyne, Single Malt 16 Years Old	700	48	699
+144412	o	Åbro Lejon	330	5.9	12
+144512	o	Bryggmästarens Premium Gold	500	5.7	16
+144612	o	Kung	500	5.2	14
+145414	o	Pistonhead, Kustom Lager	330	4.9	11
+145735	o	Newcastle Brown Ale	330	4.7	18
+145901	o	Gotlands Bryggeri, Wisby Weisse	500	5.2	25
+146012	o	Dansk Fadøl	330	5	9
+146432	o	Olvi, Export Lager	500	5.2	16
+148003	o	Gotlands Bryggeri, Wisby Lager Eko	330	4.7	20
+148215	o	Griffin Claw, El Rojo	355	6.5	27
+148415	o	Melleruds Paradpilsner	330	6	15
+148615	c	Somersby, Strawberry & Lime	330	4.5	15
+148815	o	Norrlands Ljus, Ekologisk	330	4.7	14
+149015	o	Oppigårds, Golden Ale	330	5.2	23
+150415	o	St Bernardus, Watou Wit	330	5	19
+152503	o	Sierra Nevada, Pale Ale	355	5.6	26
+153301	v	Quinta do Paral, 2024	750	13	129
+153512	o	Paulaner, Hefe-Weissbier	500	5.5	21
+153603	o	Heineken	330	5	15
+153612	o	Heineken	330	5	13
+153803	o	Newcastle Brown Ale	330	4.7	19
+154201	o	Erdinger, Weissbier Dunkel	500	5.3	26
+155803	o	Åbro, Extra Stark	330	7.3	12
+156103	o	Guinness, Extra Stout	330	5	23
+156303	o	Hoegaarden, Wit-Blanche	330	4.9	19
+156503	o	Bitburger, Premium	330	4.8	17
+157003	o	Gotlands Bryggeri, Wisby Pils	330	5	20
+157804	s	Grönstedts, Calvados VSOP	200	40	109
+157903	o	Miller, Genuine Draft	330	4.7	18
+158401	o	Eriksberg	500	5.3	19
+158415	o	Eriksberg	330	5.3	13
+158503	o	San Miguel	330	5.4	18
+159221	o	Bryggmästarens, Bästa Ekologiska	500	5	18
+161703	o	Melleruds, Utmärkta Pilsner	330	4.2	15
+163203	o	Staropramen Dark	330	4.4	18
+165903	o	Leffe, Blonde	330	6.6	25
+166915	o	Bud	330	5	17
+167101	o	St Peter's Cream Stout	500	6.5	38
+167912	o	Staropramen	500	5	19
+167935	o	Staropramen	330	5	14
+168701	o	Franziskaner, Hefeweizen	500	5	25
+169406	v	Inycon, Fiano Chardonnay, 2025	1500	12.5	150
+171601	o	Eriksberg, Mäster	500	5	19
+171635	o	Eriksberg, Mäster	330	5	14
+173102	c	Smirnoff Ice	275	4	23
+176103	c	Smirnoff Ice, Blue	275	4	23
+180932	c	Kopparberg Cider, Naked Apple	500	4.5	17
+181615	a	Stella Artois, Alkoholfri	330		13
+181635	a	Stella Artois, Alkoholfri	355		13
+182342	c	Kopparberg Cider, Pear	500	7	20
+182402	c	Somersby, Pear Cider	330	4.5	17
+182415	c	Somersby, Pear Cider	330	4.5	15
+182832	c	Kopparberg Cider, Apple	500	7	20
+184015	c	Rekorderlig, Jordgubb Lime	330	4.5	15
+184801	c	Boulard Cidre Biologique	750	4.5	69
+188214	c	Rekorderlig Päron	330	4.5	15
+190502	a	Sangre de Toro, Garnacha Tinta Syrah Alcohol Free, 2025	375		40
+191501	a	Richard Juhlin, Non Alcoholic Blanc de Blancs	750		95
+191601	a	Hardys Zero, Alcohol Free Chardonnay, 2024	750		65
+191901	a	Richard Juhlin, Cabernet Sauvignon Syrah Non Alcoholic	750		79
+192014	a	Guinness Draught, Alcohol free	440		22
+192134	a	Chavin, Rosé Sparkling Non Alcoholic	250		29
+192901	a	Rawson's Retreat, Cabernet Sauvignon Alcohol Free, 2013	750		58
+193002	a	Staropramen, Non Alcoholic	330		13
+193404	a	Freixenet, Legero Alcohol Free	200		27
+194015	a	Brooklyn Special Effects IPA, Alkoholfri	330		15
+194101	v	Fontanafredda, BollaCiao	750	12.5	139
+194908	v	Mucho Mas, Organic Syrah, 2024	3000	13	229
+195001	a	Captain Morgan Spiced Gold, Alcohol Free	700		189
+195202	a	Mariestads, Alkoholfri	330		13
+195315	a	Pistonhead, Flat Tire Non Alcoholic	330		11
+196335	a	Fentimans Ginger Beer, Alcohol Free	250		18
+196401	a	Cuvée Madame, Alcohol Free, 2024	750		79
+196815	a	Leitz Eins Zwei Zero, Sparkling Riesling Alcohol Free	250		28
+197415	a	Tanqueray Tonic, Zero Sugar Alcohol Free	250		23
+198502	a	Carlsberg Alcohol Free	330		12
+198515	a	Carlsberg, Alcohol Free	330		12
+198903	a	Carlsberg, Hoppy Lager Alcohol Free	330		12
+199601	v	Cecchi, Toscana Sangiovese, 2024	750	12.5	98
+199801	a	Gordon's, Alcohol Free	700		169
+200808	v	Santa Vittoria, Langhe Rosso, 2025	3000	13	349
+202101	v	Cape Heights, Chenin Blanc Chardonnay, 2024	1000	12	79
+202808	v	Saint Clair Barrel Aged, Pinot Noir, 2025	3000	13	349
+205601	v	Weingut Müller, Kremstal Grüner Veltliner Vom Loess, 2025	750	12.5	139
+205701	v	Sangre de Toro, Organic Garnacha, 2025	750	13.5	80
+205907	v	Barone Montalto, Frappato, 2024	1500	13	159
+206602	v	Jacob's Creek, Organic Shiraz Cabernet, 2025	375	14	59
+206605	v	Jacob's Creek, Organic Shiraz Cabernet, 2024	187	14	39
+206621	v	Jacob's Creek, Shiraz Cabernet Organic, 2023	750	13.5	89
+207501	v	Casillero del Diablo, Chardonnay, 2025	750	12.5	89
+207502	v	Casillero del Diablo, Chardonnay, 2025	375	13	54
+207801	v	Calvet, Saumur-Champigny, 2024	750	12.5	149
+208801	v	Casas Patronales, Rosia Rosé	1000	13	79
+210401	v	Viña Solorca, Crianza, 2022	750	15	139
+210622	v	Lindemans Bin 65, Chardonnay, 2024	375	13.5	55
+213008	v	Casas Patronales Rich, Cabernet sauvignon, carmenère och syrah., 2025	3000	13.5	209
+214211	v	Apothic Red, Winemaker's Blend, 2022	750	13.5	120
+214508	v	SomeZin, Zinfandel, 2024	3000	14	269
+214801	v	Maison Blanche, Rosé, 2025	750	11	109
+215308	v	Inycon, Chardonnay Pinot Grigio, 2025	3000	12	259
+216401	v	Villa Wolf, Grauburgunder, 2025	750	12.5	120
+216807	v	Glen Para, Grenache, 2026	1500	15	149
+218801	v	Saint Clair, Vicar's Choice Barrel Chardonnay, 2022	750	12.5	109
+219801	v	Jean Biecher, Riesling Réserve, 2025	750	12	109
+220301	v	Cuvée Madame, Sélection de Mademoiselle, 2025	750	12.5	139
+221307	v	Piemonte Barbera, Vinchio Vaglio, 2025	2000	14.5	269
+221501	v	Barefoot, White Zinfandel	750	8	89
+222001	v	Saint Auriol, Grand Blanc, 2025	750	12	95
+222101	v	Rocca Guicciarda, Riserva, 2022	750	14	169
+223401	v	Spier Signature, Sauvignon Blanc Sémillon, 2025	750	13.5	89
+224501	v	Sancerre, Les Belles Dames, 2025	750	12.5	245
+224901	v	Hacienda el Espino, Garnacha Tintorera, 2024	750	14	95
+225614	v	Maison Petit Perle, Le Petit Petit Grenache, 2024	250	13	49
+225901	v	Sancerre, Les Pierris, 2025	750	13	239
+226011	v	Spier, Million Trees Cabernet Sauvignon Shiraz, 2023	1000	14	99
+229501	v	Blason de Bourgogne Mâcon-Villages, Chardonnay, 2025	750	12.5	129
+229502	v	Blason de Bourgogne Mâcon-Villages, Chardonnay, 2025	375	12.5	79
+229701	v	Chavin, Sauvignon Blanc Côtes de Gascogne, 2025	750	11.5	99
+230001	v	Villa Antinori, 2023	750	13.5	179
+231001	v	Ruffino, Chianti, 2025	750	13	99
+231002	v	Ruffino, Chianti, 2025	375	12.5	80
+231608	v	Roodeberg, Chenin blanc, 2026	3000	13.5	269
+232001	v	Villa Dauga, Albariño, 2025	750	13	129
+232601	v	Epicuro, Zinfandel, 2024	750	14	99
+233001	v	Barolo Serralunga, Luigi Baudana, 2022	750	15	349
+233201	v	Weingut Landmann, Alpensegler Pinot Noir Organic, 2022	750	13	115
+234501	v	Masi Costasera, Amarone Classico, 2021	750	15	359
+236301	v	Bardolino Chiaretto La Sogara Rosé, Cottini SPA, 2025	750	12.5	99
+238601	v	Masi Modello, Trevenezie, 2025	750	12	99
+238608	v	Masi Modello, Trevenezie, 2025	3000	12	279
+239001	v	Cantina Zaccagnini, Del Tralcetto Montepulciano d’Abruzzo Organic, 2024	750	13	129
+239801	v	Barolo Albe, G.D. Vajra, 2022	750	15	309
+241001	v	Fontana Candida, Frascati, 2025	750	12.5	99
+241006	v	Fontana Candida, Frascati, 2025	1500	12	169
+241301	v	Jacob's Creek Lighter Alcohol, Shiraz, 2024	750	9.5	90
+241501	v	Masi Masianco, Pinot Grigio delle Venezie, 2025	750	12.5	99
+242401	v	Don Simon, Sangría	1000	11	95
+243701	v	Gran Palaza, 2025	1000	13	79
+244208	v	Sangre de Toro, Organic Selection, 2024	3000	14	259
+244601	v	Santa Inés, 2020	750	13.5	79
+244801	v	Saint Mont, Les Cépages Préservés, 2022	750	12	99
+245901	v	Torres Gran Viña Sol, Chardonnay, 2024	750	13	92
+246115	o	Bitburger, Premium Pils	330	4.8	17
+252501	v	Baron de Ley, Reserva, 2022	750	14	129
+252901	v	Stoneleigh Wild Valley, Sauvignon Blanc, 2026	750	13	139
+255801	v	Dom Denise, Organic Crémant de Limoux, 2024	750	12	169
+256501	v	Cigarra, Reserva Shiraz Tinta Barroca, 2024	750	13.5	79
+257101	v	Mateus, Rosé	750	11	89
+257102	v	Mateus, Rosé	375	11	55
+257301	v	Marqués de Riscal, Reserva, 2021	750	14.5	199
+258408	v	Cuvée 33, Coteaux Varois en Provence Rosé Organic, 2025	3000	12.5	299
+259601	v	Casal Garcia, Vinho Verde	750	8.5	79
+259801	v	Coca i Fitó, Natura, 2025	750	14	149
+260301	v	Segredos de São Miguel, Organic, 2025	750	13.5	99
+260801	v	Maison Vialade, Côtes du Roussillon Villages, 2024	750	14	99
+260914	v	GOSA, Organic Rosé, 2024	250	13	49
+262201	v	Grand Vin de Stellenbosch, Heritage Blend, 2025	750	14	149
+262608	v	The Grand Ruby Experience, 2025	3000	13	229
+264501	v	Lomond, Sauvignon Blanc, 2024	750	13.5	149
+264808	v	Maze, Shiraz Cabernet Sauvignon, 2024	3000	14.5	239
+265807	v	Tarapacá Biodiversity, Cabernet Sauvignon Syrah, 2025	1500	13	139
+265901	v	Coto de Imaz, Reserva, 2022	750	14	119
+267604	v	Chablis, By Passy le Clou, 2022	250	12.5	91
+267801	v	Faustino I, Gran Reserva, 2017	750	14	199
+268601	v	Sangre de Toro, Reserva Organic, 2021	750	14	99
+268602	v	Sangre de Toro, Reserva Organic, 2022	375	14	59
+269001	v	Kung Fu Girl, Riesling, 2025	750	11.5	149
+269022	v	Kung Fu Girl, Riesling, 2024	375	12.5	69
+270001	v	Chianti, del Barone Ricasoli, 2024	750	12.5	109
+270401	v	Finca Negra, Reserva Especial, 2023	750	14	119
+270501	v	Brolio, 2024	750	13.5	149
+270502	v	Brolio, 2024	375	13.5	95
+271711	v	Casas Patronales, Crispy Sauvignon Blanc, 2026	1000	12.5	89
+273401	v	Marqués de Cáceres, Crianza, 2022	750	13	99
+273501	v	Cuvée Prestige Rosé Millésime, JM Gobillard & Fils, 2022	750	12.5	381
+273701	v	Finca el Puig, 2023	750	15	229
+274001	v	Amarone della Valpolicella, 2023	750	15	219
+274002	v	Amarone della Valpolicella Classico, 2023	375	15	115
+275007	v	Santa Alicia, Cabernet Sauvignon, 2025	1500	13.5	149
+275401	v	Barbera d'Asti, Terre S.R.L., 2024	750	13.5	119
+275701	v	El Coto, Crianza Organic, 2021	750	13.5	119
+276801	v	Baron de Ley, Gran Reserva, 2019	750	14	229
+278001	v	El Coto, Blanco, 2025	750	12	95
+278002	v	El Coto, Blanco, 2025	375	12	59
+278601	v	Campo Viejo, Crianza, 2022	750	13	99
+279207	v	Casillero del Diablo, Devil’s Carnaval Chardonnay, 2025	1500	13.5	149
+280001	v	Crozes-Hermitage Les Launes, 2023	750	13	229
+280101	v	Ruppertsberger, Imperial Cuvée Organic, 2025	750	12.5	89
+281201	v	Casas Patronales, Gran Reserva Carmenère, 2023	750	14	129
+281501	v	Chavin, Languedoc Blanc, 2023	750	13	79
+281608	v	Chavin, Côtes de Provence Rosé Organic, 2025	2000	12.5	289
+281901	v	Quinta do Cardo, Organic, 2024	750	13.5	99
+284201	v	Cecchi Organic, Chianti Classico, 2024	750	13	169
+287501	v	Richard Crémant du Jura, Brut Nature Blanc de blancs	750	12.5	169
+289901	v	Pinot Gris, Premium Réserve, 2025	750	13.5	125
+293108	v	Viña Maipo, Sauvignon Blanc, 2026	3000	12	219
+296201	v	Casillero del Diablo, Cabernet Sauvignon, 2024	750	13.5	89
+296202	v	Casillero del Diablo, Cabernet Sauvignon, 2024	375	13.5	54
+296204	v	Casillero del Diablo, Cabernet Sauvignon, 2023	250	13.5	39
+297401	v	Ruppertsberger, Imperial Pinot Noir, 2024	750	13	99
+302701	v	Ribera 1 One, 2023	750	14.5	129
+304001	v	Tenuta Vignega, Valpolicella Ripasso Superiore, 2024	750	13.5	159
+306534	v	Grand Sud, Blanc, 2024	250	11	35
+309701	v	Brunello di Montalcino, Fattoi, 2020	750	14.5	299
+393001	v	Gran Passione, Appassimento Organic, 2025	750	14.5	119
+400001	v	Blossa Vinglögg	750	10	99
+410808	v	Chavin, Sauvignon Blanc Côtes de Gascogne, 2025	3000	11.5	249
+450001	v	Saint Auriol Chatelaine, La Clape, 2023	750	14	139
+450002	v	Saint Auriol Chatelaine, La Clape, 2023	375	13.5	79
+450501	v	Dehesa La Granja, 2022	750	14.5	139
+456701	v	Casillero del Diablo, Merlot, 2024	750	12.5	89
+463801	v	Stellenbosch Reserve, Vanderstel, 2023	750	14	149
+464304	v	JP Chenet, Cabernet-Syrah, 2025	250	13	39
+468202	v	Grand Tokaj, Szamorodni, 2023	500	10	169
+469101	v	Gran Bodega, Tempranillo, 2024	1000	13	99
+470308	v	Piccini, Toscana Collezione Privata, 2023	3000	13.5	299
+505901	v	Santa Helena Varietal, Carmenère, 2024	1000	12	89
+512301	v	Masi Campofiorin, 2023	750	13	150
+512302	v	Masi Campofiorin, 2023	375	13	79
+533301	v	Cape Heights, Shiraz Merlot Cabernet, 2024	1000	13.5	79
+533801	v	Sancerre, Domaine de la Villaudière, 2025	750	13.5	249
+535201	v	Casalforte, Ripasso, 2023	750	13.5	119
+535206	v	Casalforte, Ripasso, 2023	1500	13.5	249
+535401	v	Tommasi Graticcio Appassionato, 2023	750	12	119
+535402	v	Tommasi Graticcio Appassionato, 2023	375	12	79
+535408	v	Tommasi Graticcio Appassionato, 2023	3000	12	299
+536101	v	Francois Martenot, Bourgogne Cuvée Prestige Pinot Noir, 2025	750	12	149
+536201	v	Francois Martenot, Bourgogne Cuvée Prestige Chardonnay, 2025	750	12.5	139
+536404	v	Dr Loosen, Riesling Beerenauslese, 2018	187	7.5	159
+544701	v	Olivier Leflaive, Bourgogne Cuvée Margot, 2023	750	13	329
+549402	v	Sancerre, Domaine des Vieux Pruniers, 2025	375	12.5	139
+551401	v	Sancerre Les Roches, Domaine Vacheron, 2025	750	14	339
+556501	v	Chablis Sainte Claire, J M Brocard, 2025	750	12.5	195
+558701	v	Chablis Premier Cru Montée de Tonnerre, J M Brocard, 2023	750	13	459
+559501	v	Chablis Vieilles Vignes Sainte Claire, J M Brocard, 2025	750	12.5	234
+561201	v	Stoneleigh, Pinot Noir Rosé, 2025	750	12	129
+562101	v	Laroche, Bourgogne Réserve, 2025	750	12.5	149
+562608	v	KWV, Sauvignon Blanc, 2026	3000	13	249
+563701	v	Chablis Le Beaunois, Labouré-Roi, 2025	750	12.5	169
+563702	v	Chablis Le Beaunois, Labouré-Roi, 2025	375	12.5	99
+565701	v	Olivier Leflaive, Bourgogne Les Sétilles, 2022	750	13	299
+566001	v	[yellow tail], Moscato, 2026	750	7	75
+581001	v	Kloster Eberbach, Riesling Kabinett, 2025	750	7.5	139
+582201	v	Leitz Eins Zwei Dry, Riesling, 2025	750	12	108
+590101	v	Ruppertsberger Nussbien, Riesling Kabinett, 2025	750	11.5	99
+591401	v	Ruppertsberger Hofstück, Riesling, 2025	750	11.5	89
+600101	v	Marqués de Riscal, Organic, 2025	750	13	99
+600102	v	Marqués de Riscal, Organic, 2025	375	13	69
+602601	v	Marlborough Estate, Reserve Sauvignon Blanc Rosé, 2025	750	9.5	110
+607701	v	Mulderbosch, Rosé, 2026	750	12.5	99
+608301	v	Campo Viejo, Reserva, 2020	750	13.5	119
+614541	v	Lindeman's, Bin 75 Riesling, 2025	750	10.5	89
+623701	v	Chablis Premier Cru, Grande Cuvée, 2022	750	13	299
+624207	v	Casillero del Diablo, Sauvignon Blanc Muscat Riesling, 2024	1500	12	149
+625302	v	Penfolds Koonunga Hill, Shiraz Cabernet, 2025	375	14.5	69
+625701	v	Kloster Eberbach, Riesling Spätlese, 2025	750	7.5	169
+626002	v	Brachetto d´Acqui, Braida, 2025	375	5.5	119
+626501	v	Rua, Pinot Noir, 2024	750	13.5	189
+629708	v	GOSA, Organic Monastrell, 2025	3000	14	229
+630706	v	Chablis, Clotilde Davenne, 2024	1500	12.5	499
+631101	v	Stoneleigh, Sauvignon Blanc, 2025	750	12.5	125
+631102	v	Stoneleigh, Sauvignon Blanc, 2025	375	12.5	79
+634408	v	KWV, Chenin Blanc Muscat d'Alexandrie, 2026	3000	12.5	229
+634608	v	Casalforte, Collezione Campistorti, 2024	3000	13.5	259
+636001	v	Stoneleigh Latitude, Chardonnay, 2024	750	14	159
+636002	v	Stoneleigh Latitude, Chardonnay, 2025	375	14	85
+642001	v	Apothic Red, Winemaker's Blend, 2023	750	13.5	129
+642008	v	Apothic Red, Winemaker's Blend, 2024	3000	13.5	339
+642701	v	Stoneleigh, Chardonnay, 2025	750	13.5	125
+643011	v	Lindemans, Shiraz Cabernet, 2025	750	13.5	79
+645701	v	Crozes-Hermitage, Terrasse Des Chassis, 2024	750	13	199
+646301	v	Penfolds Koonunga Hill, Chardonnay, 2025	750	12.5	109
+647001	v	Mas Louise, 2024	750	13.5	125
+649801	v	Stoneleigh, Riesling, 2025	750	11	119
+657208	v	Casillero del Diablo, Carmenère Cabernet Sauvignon, 2024	3000	13.5	259
+659701	v	Gnarly Head, Old Vine Zinfandel, 2023	750	14.5	119
+662007	v	Santa Inés, Organic Cabernet Malbec Carmenère, 2024	1500	14	189
+667101	v	Viña Maipo, Chardonnay, 2026	750	13	69
+667807	v	Chavin, Chardonnay Organic Cuvée Grande Réserve, 2025	1500	13	179
+668501	v	Viña Maipo, Carmenère, 2023	750	12	69
+676801	v	Ruppertsberger, Riesling Pfalz Organic, 2024	750	12.5	99
+689508	v	Casas Patronales Crisp, Chardonnay Sauvignon Blanc, 2026	3000	13	239
+689608	v	Casas Patronales Rosé, Cabernet Sauvignon och Merlot, 2026	3000	13	229
+694201	v	Rawson's Retreat, Shiraz Cabernet, 2025	750	14	89
+694202	v	Rawson's Retreat, Shiraz Cabernet, 2025	375	14	59
+699601	v	Torres Coronas, Tempranillo, 2023	750	13.5	94
+699604	v	Torres Coronas, Tempranillo, 2022	250	13.5	39
+699801	v	Masi Bonacosta, Valpolicella, 2025	750	12	129
+699802	v	Masi Bonacosta, Valpolicella, 2025	375	12	69
+704601	v	Glen Ellen, Chardonnay Reserve, 2025	750	12.5	89
+705501	v	KWV Chardonnay, 2025	750	13.5	99
+705508	v	KWV Chardonnay, 2026	3000	13.5	279
+712501	v	Chablis Premier Cru Beauroy, J M Brocard, 2022	750	13	299
+714302	v	Chablis, Saint Martin, 2023	375	12.5	100
+721801	v	Dr L, Riesling, 2025	750	10.5	115
+735001	v	Pierre Peters, Cuvée de Réserve	750	12	509
+737201	v	Palmer & Co, La Réserve Brut	750	12	399
+737202	v	Palmer & Co, La Réserve Brut	375	12	239
+741401	v	Nicolas Feuillatte, Collection Organic Extra Brut	750	12	399
+741801	v	Bollinger, Special Cuvée Brut	750	12	679
+741802	v	Bollinger, Special Cuvée Brut	375	12	399
+741806	v	Bollinger, Special Cuvée Brut	1500	12	1499
+742201	v	Taittinger, Brut Réserve	750	12.5	549
+742401	v	Veuve Clicquot, Brut Gula Änkan	750	12.5	589
+742402	v	Veuve Clicquot, Brut Gula Änkan	375	12.5	339
+742801	v	Dom Pérignon, Blanc, 2018	750	12.5	2609
+745108	v	Roodeberg, 2024	3000	14.5	269
+746201	v	La Rioja Alta, Gran Reserva 904, 2016	750	14	745
+746901	v	Königsmosel, Riesling, 2025	750	8.5	79
+746902	v	Königsmosel, Riesling, 2025	375	8.5	59
+746908	v	Königsmosel, Riesling, 2025	3000	8.5	219
+747101	v	Bonnet, Perle Rosée Brut	750	12.5	399
+747102	v	Bonnet, Perle Rosée Brut	375	12	255
+749601	v	Jacob's Creek, Organic Chardonnay, 2024	750	13	89
+749602	v	Jacob's Creek, Organic Chardonnay, 2024	375	13	59
+754801	v	Cuvée Sir Winston Churchill, 2018	750	12.5	2549
+755102	v	Quinta da Devesa, 10 Years Tawny	500	20	231
+755301	v	Palmer & Co, Blanc de Blancs, 2019	750	12	469
+756401	v	Gato Negro, Cabernet Sauvignon, 2025	750	13	69
+756408	v	Gato Negro, Cabernet Sauvignon, 2025	3000	13	209
+756701	v	Rotari, Brut Riserva, 2022	750	12.5	139
+756706	v	Rotari, Brut Riserva, 2020	1500	12.5	299
+757401	v	Cuvée No 7, Brut Blanc de Blancs	750	12	99
+759201	v	Nicolas Feuillatte, Blanc de Blancs Collection Vintage, 2020	750	12	399
+760201	v	Louis Roederer, Collection 247	750	12.5	599
+762801	v	Pongrácz, Brut	750	12	139
+768802	v	Louis Bouillot, Crémant de Bourgogne Brut	375	12	99
+768806	v	Louis Bouillot, Crémant de Bourgogne Brut	1500	12	349
+770101	v	Rotari, Gran Rosé Brut, 2022	750	12.5	139
+770401	v	Gran Passione, Organic Gold Release	750	11	99
+772001	v	Casalforte, Prosecco Extra Dry	750	11	99
+772002	v	Casalforte, Prosecco Extra Dry	375	11	69
+773101	v	Vilarnau, Brut Nature Organic	750	11.5	119
+774901	v	Mionetto, Prosecco Brut	750	11	105
+778101	v	Louis Bouillot, Crémant de Bourgogne Rosé Brut	750	12	159
+778201	v	Campo Viejo, Cava Brut Reserva Organic, 2023	750	11.5	109
+786701	v	Palmer & Co, Vintage Brut, 2016	750	12	479
+787001	v	Prosecco, Pizzolato Organic	750	11	99
+787004	v	Prosecco, Pizzolato Organic	200	11	49
+792501	v	Moscato d'Asti, Gianni Doglia, 2025	750	5	115
+792702	v	Codorníu Ecológica, Brut	375	11.5	69
+793404	v	Gato Negro, Sauvignon Blanc, 2025	250	12.5	38
+793504	v	Gato Negro, Cabernet Sauvignon, 2025	250	13	38
+794301	v	Villa Cardea, Aperitivo	700	11	139
+796902	v	Freixenet, Cordon Negro Brut	375	11.5	69
+796904	v	Freixenet, Cordon Negro Brut	200	11.5	48
+797141	v	Maison Petite Perle, Chardonnay, 2025	1000	13	99
+797201	s	Lagavulin Distillery, 8 Years	700	48	389
+797401	v	Quinta das Maias Tinto, 2024	750	12.5	139
+800001	v	Graham's, Late Bottled Vintage, 2021	750	20	199
+800002	v	Graham's, Late Bottled Vintage, 2021	375	20	129
+804801	v	Kopke, Fine Ruby	750	19.5	159
+806401	v	Sandeman, Invalid Port	750	19.5	139
+806402	v	Sandeman, Invalid Port	375	19.5	85
+806504	v	Graham's, Selection of Finest Ports	1000	20	495
+811902	v	Ruffino, Vinsanto Serelle, 2022	375	15	199
+817801	v	Perlino, Bianco	750	15	89
+822801	v	Bristol Cream	750	17.5	145
+822802	v	Bristol Cream	375	17.5	99
+837601	v	Graham's, Fine Ruby Port	750	19	159
+838102	v	Gérard Bertrand, Rivesaltes Ambré, 2006	375	17	129
+838702	v	Martini Rosso	500	15	89
+838902	v	Martini, Bianco	500	15	89
+839601	v	Dow's, 10 Year Tawny Port	750	20	299
+841601	v	Pimm's No 1	700	25	209
+850501	v	Blossa Starkvinsglögg, Röd	750	15	110
+861001	v	Noilly Prat	750	18	169
+861002	v	Noilly Prat	375	18	89
+868001	v	Martini, Rosso	750	15	129
+868101	v	Martini, Bianco	750	15	129
+868201	v	Martini, Extra Dry	750	15	129
+870401	v	Perlino, Extra Dry	1000	15	109
+1010401	s	Woodford Reserve	700	43.2	449
+1010601	s	Bunnahabhain Mòine	700	46.3	446
+1014402	s	John Lee	350	40	142
+1023901	s	Tanqueray, London Dry Gin	700	43.1	299
+1031001	s	Planteray, Grande Reserve Barbados	700	40	309
+1031002	s	Planteray, Grande Reserve	350	40	170
+1043001	s	Mackmyra, Brukswhisky	700	41.4	599
+1049701	s	Laphroaig, Quarter Cask	700	48	569
+1068603	o	Cuvée des Jacobins, Brouwerij Bockor	330	5.5	39
+1077802	s	Passoã, Passion Drink	350	17	139
+1120801	o	Erdinger, Weissbier Hefe	500	5.3	26
+1126501	s	Arran Sherry Cask, Cask Strength	700	55.8	599
+1137903	o	Stella Artois	330	5	18
+1137915	o	Stella Artois	330	5	17
+1142503	o	Norrlands Ljus, Ekologisk	330	4.7	15
+1142604	s	Planteray, Experience	600	41	500
+1145132	o	Pripps Blå	500	5	14
+1145501	o	Baron Trenck	500	6	24
+1184015	c	Rekorderlig Skogsbär	330	4.5	15
+1184414	c	Rekorderlig Skogsbär, Extra stark	500	7	22
+1190101	a	Leitz Eins Zwei Zero, Riesling Alcohol Free	750		73
+1195201	a	Chavin, Pinot Noir Non Alcoholic	750		79
+1195601	a	Mionetto, Alcohol free	750		89
+1196702	a	Sangre de Toro, Alcohol Free Rosé, 2024	375		40
+1197235	a	Codorniu Sparkling, Alcohol Free	250		26
+1200001	v	Saint Clair, Vicar's Choice Sauvignon Blanc, 2025	750	12.5	109
+1200002	v	Saint Clair, Vicar's Choice Sauvignon Blanc, 2025	375	12.5	69
+1209408	v	Robertson, Chardonnay, 2025	3000	13.5	245
+1209421	v	Robertson, Chardonnay, 2026	750	13.5	79
+1210304	v	JP Chenet, Colombard Sauvignon, 2025	250	11	39
+1212034	o	Melleruds, Utmärkta Pilsner	440	4.2	16
+1212601	v	Beronia, Ecologico, 2023	750	14	99
+1228401	v	Jean Biecher, Riesling Organic Réserve, 2025	750	12	119
+1232401	v	Zenato, Ripassa Superiore, 2021	750	14	249
+1233001	v	Brunello di Montalcino, La Fuga, 2020	750	15	329
+1234301	v	Amarone A, Alpha Zeta, 2023	750	15	229
+1235701	v	Brunello di Montalcino, Col d'Orcia, 2021	750	14.5	299
+1236601	v	Capitel de'Roari, Amarone, 2023	750	15	225
+1236602	v	Capitel de'Roari, Amarone, 2023	375	15	119
+1237901	v	Casalforte, Amarone della Valpolicella, 2021	750	15	229
+1238501	v	Zenato, Valpolicella Classico Superiore, 2022	750	13.5	159
+1241801	v	Inycon, Chardonnay, 2025	750	12	89
+1241901	v	Casal di Serra Classico Superiore, Umani Ronchi, 2025	750	13	109
+1252001	v	Dão, Casal Mor, 2022	750	13	85
+1267001	v	El Coto, Crianza, 2022	750	13.5	99
+1267002	v	El Coto, Crianza, 2022	375	13.5	59
+1279701	v	Castillo de Gredos, Red Wine	1000	13	76
+1279708	v	Castillo de Gredos, Red Wine	3000	13	189
+1279801	v	Castillo de Gredos, White wine	1000	12	76
+1279808	v	Castillo de Gredos, White wine	3000	12	198
+1280808	v	JP Chenet, Cabernet-Syrah, 2025	3000	13	229
+1290502	v	St Stephan's Crown, Tokaji Aszu 5 Puttonyos, 2021	500	10.5	199
+1301901	o	Eriksberg, Pale Ale	500	5.6	20
+1305215	o	Oppigårds, Ruby Ale	330	4.5	22
+1305835	a	Oppigårds Pale Ale, Alkoholfri	330		16
+1306735	c	Pistonhead, Cider Hallon och Svarta vinbär	330	4.5	14
+1306815	c	Rekorderlig Jordgubb-Äpple, Ekologisk	330	4.5	16
+1314002	s	Minttu, Peppermint	500	32	199
+1314912	o	St Pierre, White-Blanche	500	5	20
+1320415	c	Planteray, Rum & Cola	330	5	23
+1328615	c	Pistonhead, Hard Apple Cider	330	6	16
+1406935	c	Kopparberg Cider, Kir-ish	330	4	15
+1601501	v	Saint Clair Origin, Pinot Noir, 2025	750	13.5	119
+1602201	v	Rawson's Retreat, Chardonnay, 2025	750	9.5	89
+1632001	v	Penfolds Bin 28, Shiraz, 2023	750	14.5	299
+1643404	v	Jacob's Creek, Semillon Chardonnay, 2024	187	11.9	39
+1645708	v	Lindemans, Chardonnay, 2026	3000	12.5	269
+1645711	v	Lindemans, Chardonnay, 2026	750	12	79
+1646008	v	Lindemans, Shiraz Cabernet, 2026	3000	13.5	265
+1651001	v	Viña Maipo, Cabernet Sauvignon, 2025	750	12	69
+1651002	v	Viña Maipo, Cabernet Sauvignon, 2025	375	12	49
+1651008	v	Viña Maipo, Cabernet Sauvignon, 2025	3000	12	209
+1655401	v	Trapiche, Malbec Oak Cask, 2025	750	13.5	99
+1804115	o	Carlsberg, Hoppy Lager	330	5.2	12
+1902315	a	Heineken 0.0, Alcohol Free	330		12
+1903615	a	Leffe Blonde, Non Alcoholic	330		14
+1903701	a	JP Chenet So Free, Cabernet-Syrah Alcohol Free	750		62
+1904203	a	Peroni, Nastro Azzurro Non Alcoholic	330		13
+1906235	a	Pistonhead, Haze Lager Alcohol Free	330		10
+1990015	a	Corona Cero, Alcohol Free	330		14
+2004101	v	Lindeman's Bin 50, Shiraz, 2025	750	13.5	89
+2004241	v	Lindemans, Bin 45 Cabernet Sauvignon, 2025	750	13.5	89
+2004321	v	Lindeman's Bin 65, Chardonnay, 2026	750	12.5	89
+2005401	v	Maison Vialade Languedoc, Organic, 2024	750	13	119
+2006141	v	Colle Reale, Rosso, 2024	750	13	119
+2009001	v	Robert Mondavi Winery, Cabernet Sauvignon Napa Valley, 2022	750	15	519
+2009621	v	Glen Para, Shiraz, 2023	750	15	119
+2010521	v	Pinot Noir Réserve, Maison Fortant, 2025	1000	12.5	99
+2014601	v	Maison Petit Perle, Blanc, 2025	750	12.5	109
+2015401	v	Cantina Kurtatsch, Pinot Noir, 2025	750	13	189
+2015801	v	Casas Patronales, Maucho Malbec, 2024	750	13.5	99
+2016621	v	Le Grand Manège, Malbec, 2024	1000	12.5	110
+2017602	s	Don Morella Amaretto, Liqueur	500	15	159
+2018301	v	Castello di Ama, San Lorenzo Gran Selezione, 2022	750	14	349
+2019101	v	Ruppertsberger, Von Wallberg Sauvignon Blanc, 2024	750	13	129
+2019901	v	Jacob's Creek, Organic Shiraz Cabernet, 2024	750	14.5	90
+2030301	v	Tommasi, Le Lusuri Biancolago, 2025	750	12	99
+2030901	v	Ramón Bilbao, Rosado, 2025	750	12.5	129
+2031401	v	Southern Ridge, Shiraz Victoria, 2025	750	14	119
+2032001	v	Castillo Monjardin, Garnacha Organic, 2024	750	13.5	99
+2032801	v	Piemonte Barbera, Appassimento, 2024	750	13.5	119
+2048201	s	Speyburn, Bourbon Cask	700	40	309
+2048502	s	Jura, 12 Years	350	43	265
+2048801	s	Glengoyne, 21 Years	700	43	2299
+2201301	v	Barbaresco, Prunotto, 2023	750	14	309
+2230001	v	Fontanafredda Ebbio, Langhe Nebbiolo, 2025	750	13.5	149
+2231001	v	Lambrusco Reggiano, Dolce	750	7	89
+2232001	v	Bolla Le Poiane, Ripasso, 2021	750	14	139
+2232801	v	Villa Puccini, Chianti Classico Riserva, 2018	750	13	159
+2235001	v	Tommasi, Amarone della Valpolicella Classico, 2022	750	15	359
+2235002	v	Tommasi, Amarone della Valpolicella Classico, 2022	375	15	199
+2266201	v	Faustino VII, 2024	750	13.5	99
+2266202	v	Faustino VII, 2023	375	13.5	59
+2267401	v	Viña Albali, Reserva, 2019	750	13	89
+2307101	v	Barbera d'Alba, Superiore, 2024	750	14.5	235
+3004802	s	Hernö, Old Tom Gin	500	43	358
+3126635	o	Oppigårds, Utah DIPA	330	8	30
+3190135	o	Gotlands Bryggeri, Peachy Bulldog	330	5	19
+3214501	v	Zenato Amarone, della Valpolicella Classico, 2021	750	16.5	549
+3215201	v	Tignanello, 2022	750	14	1399
+3225301	v	Sancerre, Les Baronnes, 2025	750	13.5	249
+3236401	v	Mauro, Primitivo Alberello, 2025	750	14.5	89
+3236402	v	Mauro, Primitivo Alberello, 2025	375	14.5	64
+3236408	v	Mauro, Primitivo Alberello, 2025	3000	14.5	249
+3241701	v	Villa Puccini, 2021	750	12.5	99
+3241702	v	Villa Puccini, 2021	375	12.5	59
+3241706	v	Villa Puccini, 2021	1500	12.5	195
+4033701	s	Roku, Gin	700	43	379
+4131301	s	Loch Avon, Peated Whisky	700	40	249
+4131302	s	Loch Avon, Peated Whisky	350	40	135
+4140501	s	Koskenkorva Vodka, Organic	700	37.5	238
+4175301	s	Aberlour, a'bunadh	700	58.9	749
+4230201	v	Brunello di Montalcino, Val di Suga, 2021	750	14	279
+5023301	s	Villa Cardea, Limoncello	700	25	179
+5025001	s	Citadelle Gin Original	700	44	309
+5038002	s	Koskenkorva, Rhubarb	500	21	179
+5096401	v	Don Simon, Bio Sangria	1000	7	70
+5127201	v	Saint Louis, Chardonnay, 2025	1000	13	99
+5142501	v	Rioja Santiago, Gran Reserva, 2018	750	14	149
+5158207	v	Hardys Crest, Cabernet Shiraz Merlot, 2024	1500	14	139
+5207701	v	Nicolas Brobergière, Brut	750	12	269
+5233202	s	Xanté, Latte & Pear	500	17	197
+5234001	v	Mucho Mas	750	13.5	99
+5289902	s	Negroni Rosa	500	26	259
+5293502	c	Smirnoff Ice, Raspberry	275	4	23
+5295303	v	Bottega, Lemon Spritz	200	5.4	59
+5300801	v	Barolo, Piccole Vigne, 2021	750	15	269
+5301401	v	Jean Vidérue, Châteauneuf-du-Pape, 2024	750	15	259
+5309901	o	Oppigårds, Thurbo Triple IPA	750	11	89
+5319301	s	Don Papa, Baroko	700	40	429
+5328801	v	Luna di Mezzanotte, Barolo, 2020	750	14	209
+5329001	v	Luna di Mezzanotte, Barbera d'Alba Superiore, 2021	750	14	139
+5380201	v	Don Simon, Nature Chardonnay	750	11.5	70
+5408902	s	Agitator, The Swedish Malt	500	43	489
+5417701	s	Shanky's Whip	700	33	339
+5489308	v	Fontanafredda, Piemonte Barbera Nebbiolo, 2025	3000	13.5	299
+5506201	v	Il Barone, Cava	750	11.5	97
+5531301	s	Råstoff, Pure Liquorice	700	16.4	219
+5555702	s	Koskenkorva, Salmiakki Raspberry	500	30	195
+5641001	v	Gran Feudo, Reserva, 2021	750	14	119
+5673901	s	Gibson's, Blood Orange Gin	700	37.5	236
+5742801	v	Ruppertsberger, Von Wallberg Riesling Trocken, 2025	750	13.5	129
+5938702	s	Minttu, Cream Chocolate & Mint	500	16	199
+7013101	v	Jean-Claude Boisset, Bourgogne Chardonnay Les Ursulines, 2025	750	12.5	189
+7021501	v	Bolla Le Poiane, Amarone, 2021	750	15	289
+7022701	v	Barolo Fontanafredda, 2022	750	14.5	229
+7029701	v	Cantina Zaccagnini, Dal Tralcetto Pecorino, 2025	750	12	99
+7038001	v	Louis Massing, Brut	750	12.5	259
+7045101	v	François Martenot, Crémant de Bourgogne Brut, 2024	750	11.5	139
+7062401	s	Gammel Opland Aquavit	700	41.5	429
+7062601	v	Leitz Magic Mountain, Rüdesheimer Riesling Trocken, 2025	750	13	168
+7063101	v	Chablis Le Finage, La Chablisienne, 2025	750	12.5	195
+7087001	v	Jaume Serra, Cava Brut Nature Vintage, 2021	750	11.5	108
+7150301	o	Bryggmästarens, Premium Dark	500	5	19
+7161001	v	KWV, Cuvée Rosé	750	7	79
+7172601	v	Villa Wolf, Riesling, 2025	750	12	129
+7174706	v	Mulderbosch, Cabernet Sauvignon Rosé, 2026	1500	12.5	215
+7181501	v	Philipp Kuhn, Pinot Noir Tradition, 2024	750	13	199
+7201001	v	Finca Almendral, Reserva, 2019	750	14	89
+7201901	v	Piemonte Bianco, Enzo Bartoli, 2025	750	11.5	99
+7203741	v	Grand Sud, Sauvignon Blanc, 2025	1000	11	97
+7206101	v	Lucia De Maio Ripasso, Valpolicella, 2023	750	13.5	129
+7218508	v	Viña Maipo, Chardonnay, 2026	3000	12	219
+7230201	v	Cigarra Gran Passo, Touriga Nacional Cabernet Sauvignon, 2023	750	14	99
+7239901	v	Enzo Bartoli, Barolo, 2022	750	13.5	239
+7255601	v	Lucia De Maio, Rosato Organic, 2025	750	12	99
+7278201	v	Piemonte, Barbera, 2024	750	13.5	129
+7283508	v	Ruppertsberger, Imperial Riesling, 2025	2000	12.5	239
+7291401	v	Gérard Bertrand, Cigalus Rouge, 2022	750	15	389
+7314201	v	Gérard Bertrand, Château L'Hospitalet La Réserve Rouge, 2024	750	15	219
+7317101	v	Bodega Dorado, 2013	750	14	129
+7342201	v	Gérard Bertrand, Corbières, 2023	750	14	139
+7366301	v	Enzo Bartoli, Langhe Nebbiolo, 2024	750	13.5	149
+7403301	v	Monte Santi, Fruttisecco Ice Apple	750	8	90
+7405008	v	Mulderbosch, Cabernet Sauvignon Rosé, 2026	3000	12.5	279
+7412501	v	Chavin, Côtes de Provence Rosé, 2025	750	12.5	139
+7439704	v	JP Chenet, Peach	200	10	42
+7444702	v	Casalforte, Moscato	375	7	65
+7445508	v	Villa Brichot, Gros Manseng, 2025	3000	12	239
+7470601	v	Piemonte Rosso, Enzo Bartoli, 2023	750	13.5	99
+7477501	v	Maison Francoise, Bordeaux, 2017	750	13	109
+7492008	v	Il Barone, Organic Rosé, 2025	3000	11.5	215
+7494401	v	Grand Sud, Merlot, 2024	1000	13.5	97
+7513101	v	Chablis, Bouchard Aîné & Fils, 2025	750	12.5	179
+7518401	v	Villa Righetti, Amarone, 2023	750	15	239
+7525301	v	Pol Rémy, Gala Brut	750	11	75
+7541601	v	Barone Montalto, Passivento, 2024	750	13	109
+7571001	v	Maison Blanche, Côtes du Roussillon-Villages Organic, 2025	750	14.5	99
+7592301	v	Cerro Tinto	1000	12.5	75
+7603501	v	Rotari Easy King, Brut Blanc de Blancs	750	12.5	119
+7605508	v	Enzo Bartoli, Piemonte, 2025	3000	13.5	299
+7606001	v	JP Chenet, ICE Sparkling Rosé	750	11	99
+7606004	v	JP Chenet, ICE Sparkling Rosé	200	11	40
+7615801	v	Lillet Blanc	750	17	199
+7641301	v	Finca Almendral, Gran Reserva, 2018	750	13.5	109
+7650901	v	Coste di Moro, Montepulciano d' Abruzzo, 2025	750	14	129
+7651208	v	Il Barone, Ecologico Organic White, 2025	3000	11.5	199
+7651301	v	Enzo Bartoli, Dolcetto, 2024	750	13	119
+7656001	v	Barolo, Giacosa Fratelli, 2021	750	14.5	219
+7661001	v	François Martenot, Petit Chablis Les Ammonites, 2025	750	12	159
+7678802	v	Villa Wolf, Pinot Noir, 2024	375	13	79
+7693401	v	Hans Baer, Riesling Trocken, 2025	750	11.5	99
+7714101	v	Pierre Olivier, Blanc de Blancs Prestige Brut	750	11	85
+7715201	v	Rotari, Blanc de Blancs Extra Brut, 2021	750	12.5	159
+7749301	v	Louis Jadot, Santenay, 2023	750	13.5	339
+7763301	v	Monte Santi, Fruttisecco Smultron	750	10	90
+7779601	v	Jean Vidérue, Côtes du Rhône, 2022	750	13.5	79
+7786501	v	Louis Bouillot, Crémant de Bourgogne Brut Grand Millésimé, 2023	750	12	169
+7790901	v	Mulderbosch, Sparkling Rosé, 2023	750	12.5	119
+7794001	v	Enzo Bartoli, Rosato, 2025	750	12	139
+7794008	v	Enzo Bartoli, Rosato, 2025	3000	12	269
+7861401	v	Jean-Claude Boisset, Bourgogne Pinot Noir Les Ursulines, 2024	750	12.5	199
+7895101	v	Maison Blanche, Sauvignon Blanc Chardonnay, 2025	750	12.5	99
+7896307	v	Hardys Nottage Hill, Cabernet Shiraz, 2025	1500	14	159
+7896407	v	Hardys Nottage Hill, Chardonnay, 2025	1500	13.5	159
+7897901	v	Richard Juhlin, Blanc de Blancs Brut	750	12	129
+7903901	v	Saint Louis, Pinot Noir, 2025	1000	12.5	99
+7908808	v	Appassinero, Appassimento	3000	14.5	201
+7917501	v	Gérard Bertrand, Picpoul de Pinet, 2025	750	12.5	129
+7918701	v	Lucia De Maio, Amarone, 2022	750	15	219
+7922008	v	Cigarra, Reserva Shiraz Touriga Nacional, 2024	3000	13.5	259
+7937401	v	Boekenhoutskloof, Syrah, 2022	750	13.5	399
+7959901	v	Maison Blanche, Chardonnay	1000	12.5	99
+7960001	v	Enzo Bartoli, Barbera d'Asti Superiore, 2022	750	14	159
+7967101	v	Maison Bonjour, Chardonnay Reserve de la Cave, 2025	1000	12.5	99
+7987501	v	Villa Cetrus, Limoncello Spritz	750	7	109
+7989201	v	Pasqua Desire Lush & Zin, Primitivo Puglia, 2024	750	13.5	119
+7990701	v	Maison Francoise, Chardonnay	1000	12.5	109
+7992501	v	Laroche Chablis, 2025	750	12	190
+8000802	s	Koskenkorva, Lemon	500	21	179
+8015701	s	Hennessy, XO	700	40	1999
+8021404	v	JP Chenet, Apple	200	10	39
+8043802	s	Koskenkorva, Salmiakki	500	30	195
+8052401	s	Planteray Pineapple	700	40	375
+8056901	s	Braastad, VSOP	700	40	399
+8080301	s	Sourz, Raspberry	700	15	179
+8140101	v	Jean Biecher Pinot Gris, Organic Réserve, 2025	750	13	117
+8163701	s	Bumbu, The Original	700	40	449
+8167901	s	Hendrick's, Gin	700	41.4	479
+8190001	s	Tamnavulin, Double Cask Speyside Single Malt	700	40	359
+8201115	o	Gotlands Bryggeri, Hazy Bulldog APA	330	5.7	19
+8211001	s	Planteray, Isle of Fiji	700	40	389
+8289102	s	Jägermeister, Orange	500	33	229
+8291015	o	Oppigårds, Norn Pale Ale	330	5.6	25
+8298301	s	Italicus, Rosolio Di Bergamotto	700	20	299
+8300103	o	Lindemans Apple	250	4	26
+8310601	s	Glen Moray, Classic Chardonnay Cask Finish	700	40	314
+8313035	o	Brutal Brewing, A Ship Full of IPA	330	5.8	16
+8315602	s	Minttu, Twist Polka	500	16	199
+8330001	s	Aberlour, Casg Annamh	700	48	649
+8400001	s	Bailey's, Mint chocolate	700	17	249
+8425304	s	Talisker, 10 Years	200	45.8	161
+8532901	v	Sarti, Rosa	700	14	219
+8551501	s	Talisker Skye	700	45.8	402
+8559122	s	Mackmyra, Mack	500	40	299
+8606701	s	Ardbeg, An Oa	700	46.6	609
+8640201	s	Råstoff, Salty Caramel	700	16.4	210
+8671501	s	Diplomático, Single Vintage, 2008	700	43	1399
+8677501	s	Planteray, 3 Stars White Rum	700	41.2	299
+8692702	s	Hernö, Gin	500	40.5	338
+8709401	s	Patron, Silver	700	40	559
+8731602	s	Grappa Sassicaia	500	40	809
+8743604	s	Tamdhu, Tasting Pack	200	47.9	299
+8776601	s	Frangelico	700	20	299
+8791401	v	Perrier-Jouët, Belle Epoque Brut, 2018	750	12.5	1899
+8805202	c	Smirnoff Ice, Double Black	275	4.7	24
+8849201	s	Johnnie Walker, Black Label	700	40	381
+8856701	s	Don Papa, Rum	700	40	499
+8874103	c	Somersby, Sparkling Rosé	330	4.5	17
+8875201	o	Bryggmästarens, Bästa Pilsner	500	5	17
+8875203	o	Bryggmästarens, Bästa Pilsner	330	5	15
+8875235	o	Bryggmästarens, Bästa Pilsner	330	5	11
+8900403	o	Peroni Nastro Azzurro, Gluten Free	330	5	19
+8906103	o	Kopparberg Fruit Lager, Lemon & Lime	330	5	18
+8906715	o	Pistonhead, Haze Lager	330	5.1	11
+8920515	o	Gotlands Bryggeri, Sitting Bulldog	330	6.4	23
+8928315	o	Oppigårds, Everyday IPA	330	4.6	22
+8945603	c	Somersby, Sparkling Secco	330	4.5	17
+8958903	o	Gotlands Bryggeri, Wisby Stout	330	5	24
+8971232	o	Zeunerts, Höga Kusten	500	5.3	17
+8974602	s	Chambord, Black Raspberry	500	16.5	259
+8985803	o	Köstritzer, Schwarzbier	330	4.8	19
+8989115	o	Oppigårds, New Sweden IPA	330	6.2	27
+8992335	o	Gotlands Bryggeri, Sleepy Bulldog Pale Ale	330	4.8	16
+8993703	o	Eriksberg, Karaktär	330	5.4	15
+9315902	s	Koskenkorva, Strawberry	500	21	169
+9398102	s	Koskenkorva, Passionfruit	500	21	174

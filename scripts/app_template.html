@@ -1,0 +1,564 @@
+<title>Fehmarnshopping</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one working column — settings, basket (totals + split list), then a searchable catalogue of every drink */
+:root{
+  --bg:#f3f6f7; --surface:#ffffff; --ink:#14262e; --muted:#5d7079; --line:#d6e0e4;
+  --accent:#0b6e82; --accent-soft:#dcedf1; --best:#1d7a47; --best-soft:#e0f2e7; --warn:#9a5b00;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1a1f; --surface:#15252c; --ink:#e4eef1; --muted:#93a8b1; --line:#28404a;
+  --accent:#4fb8cc; --accent-soft:#183b44; --best:#5fcf8f; --best-soft:#173a29; --warn:#e0a44a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a1f; --surface:#15252c; --ink:#e4eef1; --muted:#93a8b1; --line:#28404a;
+  --accent:#4fb8cc; --accent-soft:#183b44; --best:#5fcf8f; --best-soft:#173a29; --warn:#e0a44a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:24px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:2.4rem;font-weight:700;letter-spacing:.01em}
+h2{font-size:1.35rem;font-weight:600}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:start}
+.head>div{min-width:0}
+.lede{color:var(--muted);max-width:68ch;margin:6px 0 0}
+.pending{color:var(--warn);font-size:.9rem;margin:6px 0 0;max-width:68ch}
+.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.manual{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+.langs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.langs button{font:inherit;font-size:.85rem;font-weight:600;border:0;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer}
+.langs button+button{border-left:1px solid var(--line)}
+.langs button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.controls label,.filters label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
+select,input[type=number],input[type=search]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+input[type=number]{width:6.5em;font-variant-numeric:tabular-nums}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label.check{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:.9rem!important}
+.btn{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+
+/* basket */
+.basket{display:grid;gap:12px}
+.basket .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tot{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px;min-width:0}
+.tot.win{border-color:var(--best);background:var(--best-soft)}
+.tot .name{font-family:var(--display);font-weight:600;font-size:1.15rem}
+.tot .where{font-size:.78rem;color:var(--muted)}
+.tot .sum{font-family:var(--display);font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:6px}
+.tot .diff{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tot.win .diff{color:var(--best);font-weight:600}
+.tot .gap{font-size:.8rem;color:var(--warn)}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.list{border-top:3px solid var(--accent);background:var(--surface);border-radius:0 0 10px 10px;padding:12px 16px;display:grid;gap:6px;align-content:start;min-width:0}
+.list h3{margin:0;font-family:var(--display);font-size:1.05rem;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.list h3 span{font-variant-numeric:tabular-nums}
+.list ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.88rem}
+.list li{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.list li span:first-child{min-width:0;overflow-wrap:anywhere}
+.list .empty{color:var(--muted);font-size:.85rem}
+.splitsum{font-size:.95rem;font-variant-numeric:tabular-nums}
+.splitsum b{color:var(--best)}
+.list a{color:inherit;text-decoration-color:var(--line);text-underline-offset:2px}
+.list a:hover{text-decoration-color:var(--accent)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+a.btn{text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.how{margin:0;font-size:.78rem;color:var(--muted)}
+.copied{font-size:.85rem;color:var(--best);font-weight:600}
+#copybox{width:100%;min-height:9em;font:inherit;font-size:.85rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px}
+.pc a.sl{text-decoration:none;color:var(--muted)}
+.pc a.sl:hover{color:var(--accent);text-decoration:underline}
+.hint{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:.92rem}
+
+/* catalogue */
+.cat{display:grid;gap:14px}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0;font-size:1.05rem;padding:10px 12px;background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+.count{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rows{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--cols,3),8.6em) 7.4em;gap:10px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.inbasket{background:var(--accent-soft)}
+.prod{font-weight:500;overflow-wrap:anywhere}
+.meta{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pc{display:grid;gap:1px;font-variant-numeric:tabular-nums;border-radius:6px;padding:4px 6px;min-width:0}
+.pc .sl{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.pc .v{font-weight:600;white-space:nowrap}
+.pc .orig{font-size:.74rem;color:var(--muted)}
+.pc .note{font-size:.74rem;color:var(--accent)}
+.pc.na .v{color:var(--line);font-weight:400}
+.pc.best{background:var(--best-soft)}
+.pc.best .v{color:var(--best)}
+.pc.sb{border:1px dashed var(--line)}
+.pc.sb .note.good{color:var(--best)}
+.pc.sb .note.bad{color:var(--warn)}
+.rows.withsb{--cols:4}
+.pill{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:0 5px;background:var(--best);color:var(--surface);width:max-content}
+.qty{display:flex;align-items:center;gap:4px;justify-self:end}
+.qty button{font:inherit;font-weight:700;width:2em;height:2em;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;line-height:1}
+.qty button:hover{border-color:var(--accent)}
+.qty input{width:2.8em;text-align:center;padding:4px 2px}
+.more{justify-self:center}
+.none{padding:24px 16px;color:var(--muted);text-align:center}
+.notes{font-size:.85rem;color:var(--muted);display:grid;gap:6px;max-width:75ch}
+.notes a{color:var(--accent)}
+.notes ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+@media (max-width:860px){
+  .row{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));}
+  .row .info{grid-column:1/-1}
+  .row .qty{grid-column:1/-1;justify-self:start}
+  .lists{grid-template-columns:1fr}
+}
+@media (max-width:520px){.rows.withsb .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){h1{font-size:1.9rem}.totals{grid-template-columns:1fr}.tot .sum{font-size:1.5rem}}
+@media (prefers-reduced-motion:no-preference){.tot{transition:background .2s,border-color .2s}}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div>
+      <div class="tag" data-t="tag"></div>
+      <h1>Fehmarnshopping</h1>
+      <p class="lede" data-t="lede"></p>
+      <p class="manual" data-t="manual"></p>
+      <p class="pending" id="pending" hidden></p>
+    </div>
+    <div class="langs" role="group" aria-label="Språk / Sprog / Sprache" id="langs">
+      <button type="button" data-lang="sv">SV</button><button type="button" data-lang="da">DA</button><button type="button" data-lang="no">NO</button><button type="button" data-lang="de">DE</button>
+    </div>
+  </header>
+
+  <section class="controls">
+    <label for="cur"><span data-t="curL"></span>
+      <select id="cur"><option value="SEK">SEK</option><option value="NOK">NOK</option><option value="DKK">DKK</option><option value="EUR">EUR</option></select>
+    </label>
+    <label for="rateDKK">1 EUR = DKK <input id="rateDKK" type="number" step="0.01" min="1" value="7.46"></label>
+    <label for="rateSEK">1 EUR = SEK <input id="rateSEK" type="number" step="0.01" min="1" value="11.00"></label>
+    <label for="rateNOK">1 EUR = NOK <input id="rateNOK" type="number" step="0.01" min="1" value="11.70"></label>
+    <label class="check" for="multi"><input id="multi" type="checkbox" checked> <span data-t="multi"></span></label>
+  </section>
+
+  <section class="basket">
+    <div class="top"><h2 data-t="basketH"></h2><div class="acts"><button type="button" class="btn" id="copyAll" data-t="copyAll"></button><button type="button" class="btn" id="clear" data-t="clear"></button></div></div>
+    <div class="copied" id="copied" aria-live="polite"></div>
+    <textarea id="copybox" readonly hidden></textarea>
+    <div class="hint" id="hint" data-t="hint"></div>
+    <div class="totals" id="totals"></div>
+    <div class="lists" id="lists"></div>
+    <div class="splitsum" id="splitsum"></div>
+    <div class="splitsum" id="sbsum" hidden></div>
+  </section>
+
+  <section class="cat">
+    <h2 data-t="catH"></h2>
+    <div class="search"><input type="search" id="q" autocomplete="off"></div>
+    <div class="chips" role="group" id="chips"></div>
+    <div class="filters">
+      <label for="sub" id="subWrap"><span data-t="subL"></span><select id="sub"></select></label>
+      <label for="shop"><span data-t="shopL"></span><select id="shop"></select></label>
+      <label for="sort"><span data-t="sortL"></span><select id="sort"></select></label>
+      <label class="check" for="multiOnly"><input id="multiOnly" type="checkbox"> <span data-t="multiOnly"></span></label>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="rows" id="rows"></div>
+    <button type="button" class="btn more" id="more"></button>
+  </section>
+
+  <section class="notes">
+    <h2 data-t="notesH"></h2>
+    <ul id="notes"></ul>
+  </section>
+</div>
+
+<script>
+const D=__DATA__;
+const SRC='<a href="https://www.bordershop.com/sv/puttgarden/" target="_blank" rel="noopener">bordershop.com</a>, <a href="https://nielsen.discount/sv" target="_blank" rel="noopener">nielsen.discount</a>, <a href="https://www.calle.dk/da-dk" target="_blank" rel="noopener">calle.dk</a>, <a href="https://www.systembolaget.se/" target="_blank" rel="noopener">systembolaget.se</a>';
+const L={
+ sv:{loc:"sv-SE",cur:"SEK",
+  tag:"Gränshandel · Fehmarn · priser uppdaterade __DATE_SV__",
+  manual:"Hämtat för hand: Calle __CALLE_SV__ · Systembolaget __SB_SV__",
+  lede:"Alla drycker hos BorderShop i Puttgarden, Nielsen's i Burg och Calle i Burg. Sök fram det du vill köpa och lägg det i korgen, så ser du var det blir billigast.",
+  pending:"Nielsen's priser är inte inlästa ännu. Just nu jämförs bara BorderShop och Calle.",
+  curL:"Visa i valuta",multi:"Räkna med mängdrabatter (t.ex. 3 för)",
+  basketH:"Din inköpslista",clear:"Töm korgen",hint:"Korgen är tom. Tryck + vid en dryck i listan nedan för att lägga till den.",
+  catH:"Alla drycker",search:"Sök dryck, märke eller storlek, t.ex. ”tuborg 24” eller ”gin 1 l”",
+  all:"Alla",subL:"Sort",allSub:"Alla sorter",shopL:"Butik",allShops:"Alla butiker",has:s=>`Finns hos ${s}`,
+  sortL:"Sortera",sorts:{price:"Lägsta pris",liter:"Literpris",save:"Störst prisskillnad",name:"Namn"},
+  multiOnly:"Bara varor som finns i flera butiker",
+  count:(n,m)=>`${n.toLocaleString("sv-SE")} drycker · ${m.toLocaleString("sv-SE")} finns i flera butiker`,
+  more:n=>`Visa fler (${n.toLocaleString("sv-SE")} kvar)`,none:"Inga drycker matchar sökningen.",
+  cats:{ol:"Öl",cider:"Cider",lask:"Läsk & vatten",vin:"Vin",sprit:"Sprit & likör"},
+  subs:{ol:"Öl",cider:"Cider",lask:"Läsk",vatten:"Vatten",energi:"Energidryck",mixer:"Mixers & sirap",rott:"Rött vin",vitt:"Vitt vin",rose:"Rosé",mouss:"Mousserande",stark:"Starkvin & portvin",whisky:"Whisky",gin:"Gin",vodka:"Vodka",rom:"Rom",cognac:"Cognac & brandy",akvavit:"Akvavit & snaps",tequila:"Tequila",likor:"Likör & bitter",ovr:"Övrigt"},
+  ferry:"Puttgarden, vid färjeläget",best:"Billigast",inStore:"i butiken",ord:"Ord.",perL:"/l",from:"från",
+  gap:n=>`${n} ${n===1?"vara":"varor"} i korgen finns inte här`,
+  win:x=>`Billigast · sparar ${x} mot dyraste`,more2:x=>`+ ${x} mot billigast`,
+  listH:"Köp varje vara där den är billigast",nothing:"Inget att köpa här",
+  splitsum:(t,s,st)=>`Delad korg totalt: <b>${t}</b>. Du sparar ${s} jämfört med att handla allt hos ${st}.`,
+  splitSame:(t,st)=>`Delad korg totalt: <b>${t}</b>. Det blir lika billigt att handla allt hos ${st}.`,
+  splitOnly:t=>`Delad korg totalt: <b>${t}</b>.`,
+  multiN:(n,p)=>`${n} för ${p}`,max:n=>`max ${n} per kund`,te:"Travel Edition",
+  copy:"Kopiera lista",copyAll:"Kopiera hela listan",copied:"Listan är kopierad. Klistra in den i sms, mejl eller anteckningar.",copyFail:"Kunde inte kopiera automatiskt. Markera texten nedan och kopiera den.",
+  cartN:"Öppna i Nielsen's kassa",cartNnote:"Öppnar Nielsen's webbkassa med varorna ifyllda. Välj hämtning i butik och slutför beställningen där.",cartNmissing:n=>`${n} ${n===1?"vara":"varor"} får du lägga till för hand.`,
+  orderB:"BorderShop har förbeställning med hämtning (Click & Collect). Öppna varorna via länkarna och lägg dem i korgen på bordershop.com. Du betalar när du hämtar.",
+  orderC:"Calle har Click & Collect. Öppna varorna via länkarna och lägg dem i korgen på calle.dk.",
+  textHead:s=>`Inköpslista – ${s}`,total:"Summa",open:s=>`Öppna hos ${s}`,
+  qtyL:"Antal",add:"Lägg till en",rem:"Ta bort en",
+  sbName:"Systembolaget",sbSort:"Störst besparing mot Systembolaget",
+  sbConv:(v,p)=>`omräknat från ${v} à ${p}`,sbSize:v=>`flaska ${v}`,
+  sbCheaper:p=>`${p} % billigare här`,sbDearer:p=>`${p} % billigare på Systemet`,
+  sbBasket:(n,x,s)=>`${n===1?"Samma vara kostar":`Samma ${n} varor kostar`} ungefär <b>${x}</b> på Systembolaget. Du sparar ungefär ${s} på Fehmarn.`,
+  sbBasketNo:(n,x)=>`${n===1?"Samma vara kostar":`Samma ${n} varor kostar`} ungefär ${x} på Systembolaget, alltså mindre än här.`,
+  sbMissing:n=>`${n} ${n===1?"vara":"varor"} i korgen går inte att jämföra med Systembolaget.`,
+  sbNote:"Systembolagets priser är hämtade för hand från det fasta sortimentet, senast __SB_SV__, och visas bara som jämförelse. Har Systembolaget en annan flaskstorlek räknas priset om till samma mängd. Tryck på Systembolaget i en rad för att öppna varan där.",
+  notesH:"Om priserna",
+  notes:["Listan innehåller alla drycker som de tre butikerna visar på sina webbsidor. Samma vara i flera butiker visas på en rad. Varor som bara finns i en butik är också med.",
+   "Varor paras ihop automatiskt på namn, storlek och alkoholhalt. Håll pekaren över ett pris för att se butikens eget produktnamn. Kontrollera gärna i butiken.",
+   "BorderShop och Calle anger priser i danska kronor, Nielsen's i euro. Allt räknas om med kurserna ovan. DKK är knuten till euron (cirka 7,46). Kurserna för SEK och NOK är uppskattningar, så ändra dem till dagens kurs.",
+   "BorderShop och Nielsen's uppdateras automatiskt varje natt. Calles priser uppdateras för hand, senast __CALLE_SV__.",
+   "Kampanjpriser visas med det ordinarie priset under. Priser i butik kan skilja sig från webben. Pant ingår inte.",
+   "Källor: "+SRC+"."]},
+ de:{loc:"de-DE",cur:"EUR",
+  tag:"Grenzhandel · Fehmarn · Preise aktualisiert am __DATE_DE__",
+  manual:"Von Hand erfasst: Calle am __CALLE_DE__ · Systembolaget am __SB_DE__",
+  lede:"Alle Getränke bei BorderShop in Puttgarden, Nielsen's in Burg und Calle in Burg. Suchen Sie, was Sie kaufen möchten, und legen Sie es in den Warenkorb – dann sehen Sie, wo es am günstigsten ist.",
+  pending:"Die Preise von Nielsen's sind noch nicht eingelesen. Derzeit werden nur BorderShop und Calle verglichen.",
+  curL:"Währung",multi:"Mengenrabatte einrechnen (z. B. 3 für)",
+  basketH:"Ihre Einkaufsliste",clear:"Warenkorb leeren",hint:"Der Warenkorb ist leer. Tippen Sie unten bei einem Getränk auf +, um es hinzuzufügen.",
+  catH:"Alle Getränke",search:"Getränk, Marke oder Größe suchen, z. B. „tuborg 24“ oder „gin 1 l“",
+  all:"Alle",subL:"Sorte",allSub:"Alle Sorten",shopL:"Geschäft",allShops:"Alle Geschäfte",has:s=>`Erhältlich bei ${s}`,
+  sortL:"Sortieren",sorts:{price:"Niedrigster Preis",liter:"Literpreis",save:"Größter Preisunterschied",name:"Name"},
+  multiOnly:"Nur Artikel, die es in mehreren Geschäften gibt",
+  count:(n,m)=>`${n.toLocaleString("de-DE")} Getränke · ${m.toLocaleString("de-DE")} in mehreren Geschäften`,
+  more:n=>`Mehr anzeigen (noch ${n.toLocaleString("de-DE")})`,none:"Keine Getränke passen zur Suche.",
+  cats:{ol:"Bier",cider:"Cider",lask:"Softdrinks & Wasser",vin:"Wein",sprit:"Spirituosen & Likör"},
+  subs:{ol:"Bier",cider:"Cider",lask:"Softdrinks",vatten:"Wasser",energi:"Energydrinks",mixer:"Mixer & Sirup",rott:"Rotwein",vitt:"Weißwein",rose:"Rosé",mouss:"Schaumwein",stark:"Likörwein & Portwein",whisky:"Whisky",gin:"Gin",vodka:"Wodka",rom:"Rum",cognac:"Cognac & Brandy",akvavit:"Aquavit & Schnaps",tequila:"Tequila",likor:"Likör & Bitter",ovr:"Sonstiges"},
+  ferry:"Puttgarden, am Fährhafen",best:"Am günstigsten",inStore:"im Geschäft",ord:"Normal",perL:"/l",from:"ab",
+  gap:n=>`${n} Artikel im Warenkorb gibt es hier nicht`,
+  win:x=>`Am günstigsten · spart ${x} gegenüber dem teuersten`,more2:x=>`+ ${x} gegenüber dem günstigsten`,
+  listH:"Jeden Artikel dort kaufen, wo er am günstigsten ist",nothing:"Hier nichts zu kaufen",
+  splitsum:(t,s,st)=>`Aufgeteilter Einkauf gesamt: <b>${t}</b>. Sie sparen ${s} gegenüber dem Einkauf von allem bei ${st}.`,
+  splitSame:(t,st)=>`Aufgeteilter Einkauf gesamt: <b>${t}</b>. Alles bei ${st} zu kaufen ist genauso günstig.`,
+  splitOnly:t=>`Aufgeteilter Einkauf gesamt: <b>${t}</b>.`,
+  multiN:(n,p)=>`${n} für ${p}`,max:n=>`max. ${n} pro Kunde`,te:"Travel Edition",
+  copy:"Liste kopieren",copyAll:"Ganze Liste kopieren",copied:"Die Liste ist kopiert. Fügen Sie sie in eine SMS, E-Mail oder Notiz ein.",copyFail:"Automatisches Kopieren nicht möglich. Markieren Sie den Text unten und kopieren Sie ihn.",
+  cartN:"In Nielsen's Kasse öffnen",cartNnote:"Öffnet Nielsen's Online-Kasse mit den Artikeln. Wählen Sie Abholung im Geschäft und schließen Sie die Bestellung dort ab.",cartNmissing:n=>`${n} Artikel müssen Sie selbst hinzufügen.`,
+  orderB:"BorderShop bietet Vorbestellung mit Abholung (Click & Collect). Öffnen Sie die Artikel über die Links und legen Sie sie auf bordershop.com in den Warenkorb. Bezahlt wird bei Abholung.",
+  orderC:"Calle bietet Click & Collect. Öffnen Sie die Artikel über die Links und legen Sie sie auf calle.dk in den Warenkorb.",
+  textHead:s=>`Einkaufsliste – ${s}`,total:"Summe",open:s=>`Bei ${s} öffnen`,
+  qtyL:"Anzahl",add:"Einen hinzufügen",rem:"Einen entfernen",
+  sbName:"Systembolaget",sbSort:"Größte Ersparnis gegenüber Systembolaget",
+  sbConv:(v,p)=>`umgerechnet von ${v} à ${p}`,sbSize:v=>`Flasche ${v}`,
+  sbCheaper:p=>`${p} % günstiger hier`,sbDearer:p=>`${p} % günstiger bei Systembolaget`,
+  sbBasket:(n,x,s)=>`${n===1?"Derselbe Artikel kostet":`Dieselben ${n} Artikel kosten`} bei Systembolaget etwa <b>${x}</b>. Sie sparen auf Fehmarn etwa ${s}.`,
+  sbBasketNo:(n,x)=>`${n===1?"Derselbe Artikel kostet":`Dieselben ${n} Artikel kosten`} bei Systembolaget etwa ${x}, also weniger als hier.`,
+  sbMissing:n=>`${n} Artikel im Warenkorb ${n===1?"lässt":"lassen"} sich nicht mit Systembolaget vergleichen.`,
+  sbNote:"Systembolaget ist das staatliche Alkoholmonopol in Schweden. Die Preise wurden am __SB_DE__ von Hand aus dem festen Sortiment übernommen und dienen nur zum Vergleich. Hat Systembolaget eine andere Flaschengröße, wird der Preis auf dieselbe Menge umgerechnet.",
+  notesH:"Über die Preise",
+  notes:["Die Liste enthält alle Getränke, die die drei Geschäfte auf ihren Websites zeigen. Derselbe Artikel in mehreren Geschäften steht in einer Zeile. Artikel, die es nur in einem Geschäft gibt, sind ebenfalls dabei.",
+   "Artikel werden automatisch nach Name, Größe und Alkoholgehalt zusammengeführt. Halten Sie den Zeiger über einen Preis, um den Produktnamen des Geschäfts zu sehen. Prüfen Sie im Zweifel im Geschäft.",
+   "BorderShop und Calle nennen Preise in dänischen Kronen, Nielsen's in Euro. Alles wird mit den Kursen oben umgerechnet. Die DKK ist an den Euro gebunden (etwa 7,46). Die Kurse für SEK und NOK sind Schätzungen – passen Sie sie an den Tageskurs an.",
+   "BorderShop und Nielsen's werden jede Nacht automatisch aktualisiert. Die Preise von Calle werden von Hand aktualisiert, zuletzt am __CALLE_DE__.",
+   "Aktionspreise werden mit dem Normalpreis darunter angezeigt. Preise im Geschäft können von der Website abweichen. Pfand ist nicht enthalten.",
+   "Quellen: "+SRC+"."]},
+ da:{loc:"da-DK",cur:"DKK",
+  tag:"Grænsehandel · Fehmarn · priser opdateret __DATE_DA__",
+  manual:"Hentet manuelt: Calle __CALLE_DA__ · Systembolaget __SB_DA__",
+  lede:"Alle drikkevarer hos BorderShop i Puttgarden, Nielsen's i Burg og Calle i Burg. Søg det frem, du vil købe, og læg det i kurven, så kan du se, hvor det er billigst.",
+  pending:"Nielsen's priser er ikke hentet endnu. Lige nu sammenlignes kun BorderShop og Calle.",
+  curL:"Vis i valuta",multi:"Medregn mængderabatter (f.eks. 3 for)",
+  basketH:"Din indkøbsliste",clear:"Tøm kurven",hint:"Kurven er tom. Tryk + ved en drik i listen nedenfor for at lægge den i kurven.",
+  catH:"Alle drikkevarer",search:"Søg drik, mærke eller størrelse, f.eks. ”tuborg 24” eller ”gin 1 l”",
+  all:"Alle",subL:"Type",allSub:"Alle typer",shopL:"Butik",allShops:"Alle butikker",has:s=>`Findes hos ${s}`,
+  sortL:"Sortér",sorts:{price:"Laveste pris",liter:"Literpris",save:"Største prisforskel",name:"Navn"},
+  multiOnly:"Kun varer, der findes i flere butikker",
+  count:(n,m)=>`${n.toLocaleString("da-DK")} drikkevarer · ${m.toLocaleString("da-DK")} findes i flere butikker`,
+  more:n=>`Vis flere (${n.toLocaleString("da-DK")} tilbage)`,none:"Ingen drikkevarer matcher søgningen.",
+  cats:{ol:"Øl",cider:"Cider",lask:"Sodavand & vand",vin:"Vin",sprit:"Spiritus & likør"},
+  subs:{ol:"Øl",cider:"Cider",lask:"Sodavand",vatten:"Vand",energi:"Energidrik",mixer:"Mixere & sirup",rott:"Rødvin",vitt:"Hvidvin",rose:"Rosé",mouss:"Mousserende",stark:"Hedvin & portvin",whisky:"Whisky",gin:"Gin",vodka:"Vodka",rom:"Rom",cognac:"Cognac & brandy",akvavit:"Akvavit & snaps",tequila:"Tequila",likor:"Likør & bitter",ovr:"Øvrigt"},
+  ferry:"Puttgarden, ved færgelejet",best:"Billigst",inStore:"i butikken",ord:"Norm.",perL:"/l",from:"fra",
+  gap:n=>`${n} ${n===1?"vare":"varer"} i kurven findes ikke her`,
+  win:x=>`Billigst · sparer ${x} i forhold til dyreste`,more2:x=>`+ ${x} i forhold til billigst`,
+  listH:"Køb hver vare der, hvor den er billigst",nothing:"Intet at købe her",
+  splitsum:(t,s,st)=>`Delt kurv i alt: <b>${t}</b>. Du sparer ${s} i forhold til at købe alt hos ${st}.`,
+  splitSame:(t,st)=>`Delt kurv i alt: <b>${t}</b>. Det er lige så billigt at købe alt hos ${st}.`,
+  splitOnly:t=>`Delt kurv i alt: <b>${t}</b>.`,
+  multiN:(n,p)=>`${n} for ${p}`,max:n=>`maks. ${n} pr. kunde`,te:"Travel Edition",
+  copy:"Kopiér liste",copyAll:"Kopiér hele listen",copied:"Listen er kopieret. Indsæt den i en sms, mail eller noter.",copyFail:"Kunne ikke kopiere automatisk. Markér teksten nedenfor, og kopiér den.",
+  cartN:"Åbn i Nielsen's kasse",cartNnote:"Åbner Nielsen's webkasse med varerne udfyldt. Vælg afhentning i butikken, og gennemfør bestillingen der.",cartNmissing:n=>`${n} ${n===1?"vare":"varer"} skal du tilføje manuelt.`,
+  orderB:"BorderShop har forudbestilling med afhentning (Click & Collect). Åbn varerne via linkene, og læg dem i kurven på bordershop.com. Du betaler ved afhentning.",
+  orderC:"Calle har Click & Collect. Åbn varerne via linkene, og læg dem i kurven på calle.dk.",
+  textHead:s=>`Indkøbsliste – ${s}`,total:"I alt",open:s=>`Åbn hos ${s}`,
+  qtyL:"Antal",add:"Tilføj én",rem:"Fjern én",
+  sbName:"Systembolaget",sbSort:"Største besparelse mod Systembolaget",
+  sbConv:(v,p)=>`omregnet fra ${v} à ${p}`,sbSize:v=>`flaske ${v}`,
+  sbCheaper:p=>`${p} % billigere her`,sbDearer:p=>`${p} % billigere i Systembolaget`,
+  sbBasket:(n,x,s)=>`${n===1?"Den samme vare koster":`De samme ${n} varer koster`} ca. <b>${x}</b> i Systembolaget. Du sparer ca. ${s} på Fehmarn.`,
+  sbBasketNo:(n,x)=>`${n===1?"Den samme vare koster":`De samme ${n} varer koster`} ca. ${x} i Systembolaget, altså mindre end her.`,
+  sbMissing:n=>`${n} ${n===1?"vare":"varer"} i kurven kan ikke sammenlignes med Systembolaget.`,
+  sbNote:"Systembolaget er det svenske statslige alkoholmonopol. Priserne er hentet manuelt fra det faste sortiment, senest __SB_DA__, og vises kun til sammenligning. Har Systembolaget en anden flaskestørrelse, omregnes prisen til samme mængde.",
+  notesH:"Om priserne",
+  notes:["Listen indeholder alle drikkevarer, som de tre butikker viser på deres hjemmesider. Den samme vare i flere butikker vises på én linje. Varer, der kun findes i én butik, er også med.",
+   "Varer parres automatisk på navn, størrelse og alkoholprocent. Hold markøren over en pris for at se butikkens eget varenavn. Tjek gerne i butikken.",
+   "BorderShop og Calle angiver priser i danske kroner, Nielsen's i euro. Alt omregnes med kurserne ovenfor. DKK er bundet til euroen (ca. 7,46). Kurserne for SEK og NOK er skøn, så ret dem til dagens kurs.",
+   "BorderShop og Nielsen's opdateres automatisk hver nat. Calles priser opdateres manuelt, senest __CALLE_DA__.",
+   "Tilbudspriser vises med normalprisen nedenunder. Priserne i butikken kan afvige fra nettet. Pant er ikke medregnet.",
+   "Kilder: "+SRC+"."]},
+ no:{loc:"nb-NO",cur:"NOK",
+  tag:"Grensehandel · Fehmarn · priser oppdatert __DATE_NO__",
+  manual:"Hentet manuelt: Calle __CALLE_NO__ · Vinmonopolet __VM_NO__",
+  lede:"All drikke hos BorderShop i Puttgarden, Nielsen's i Burg og Calle i Burg. Søk opp det du vil kjøpe og legg det i handlekurven, så ser du hvor det blir billigst.",
+  pending:"Prisene fra Nielsen's er ikke lest inn ennå. Akkurat nå sammenlignes bare BorderShop og Calle.",
+  curL:"Vis i valuta",multi:"Regn med mengderabatter (f.eks. 3 for)",
+  basketH:"Din handleliste",clear:"Tøm handlekurven",hint:"Handlekurven er tom. Trykk + ved en drikk i listen nedenfor for å legge den til.",
+  catH:"All drikke",search:"Søk drikke, merke eller størrelse, f.eks. ”tuborg 24” eller ”gin 1 l”",
+  all:"Alle",subL:"Type",allSub:"Alle typer",shopL:"Butikk",allShops:"Alle butikker",has:s=>`Finnes hos ${s}`,
+  sortL:"Sorter",sorts:{price:"Laveste pris",liter:"Literpris",save:"Største prisforskjell",name:"Navn"},
+  multiOnly:"Bare varer som finnes i flere butikker",
+  count:(n,m)=>`${n.toLocaleString("nb-NO")} drikkevarer · ${m.toLocaleString("nb-NO")} finnes i flere butikker`,
+  more:n=>`Vis flere (${n.toLocaleString("nb-NO")} igjen)`,none:"Ingen drikkevarer passer til søket.",
+  cats:{ol:"Øl",cider:"Cider",lask:"Brus & vann",vin:"Vin",sprit:"Brennevin & likør"},
+  subs:{ol:"Øl",cider:"Cider",lask:"Brus",vatten:"Vann",energi:"Energidrikk",mixer:"Miksere & sirup",rott:"Rødvin",vitt:"Hvitvin",rose:"Rosé",mouss:"Musserende",stark:"Hetvin & portvin",whisky:"Whisky",gin:"Gin",vodka:"Vodka",rom:"Rom",cognac:"Konjakk & brandy",akvavit:"Akevitt & snaps",tequila:"Tequila",likor:"Likør & bitter",ovr:"Annet"},
+  ferry:"Puttgarden, ved fergeleiet",best:"Billigst",inStore:"i butikken",ord:"Ord.",perL:"/l",from:"fra",
+  gap:n=>`${n} ${n===1?"vare":"varer"} i handlekurven finnes ikke her`,
+  win:x=>`Billigst · sparer ${x} mot dyreste`,more2:x=>`+ ${x} mot billigst`,
+  listH:"Kjøp hver vare der den er billigst",nothing:"Ingenting å kjøpe her",
+  splitsum:(t,s,st)=>`Delt handlekurv totalt: <b>${t}</b>. Du sparer ${s} sammenlignet med å handle alt hos ${st}.`,
+  splitSame:(t,st)=>`Delt handlekurv totalt: <b>${t}</b>. Det blir like billig å handle alt hos ${st}.`,
+  splitOnly:t=>`Delt handlekurv totalt: <b>${t}</b>.`,
+  multiN:(n,p)=>`${n} for ${p}`,max:n=>`maks ${n} per kunde`,te:"Travel Edition",
+  copy:"Kopier liste",copyAll:"Kopier hele listen",copied:"Listen er kopiert. Lim den inn i en SMS, e-post eller notater.",copyFail:"Kunne ikke kopiere automatisk. Merk teksten nedenfor og kopier den.",
+  cartN:"Åpne i Nielsen's kasse",cartNnote:"Åpner Nielsen's nettkasse med varene fylt inn. Velg henting i butikk og fullfør bestillingen der.",cartNmissing:n=>`${n} ${n===1?"vare":"varer"} må du legge til selv.`,
+  orderB:"BorderShop har forhåndsbestilling med henting (Click & Collect). Åpne varene via lenkene og legg dem i handlekurven på bordershop.com. Du betaler når du henter.",
+  orderC:"Calle har Click & Collect. Åpne varene via lenkene og legg dem i handlekurven på calle.dk.",
+  textHead:s=>`Handleliste – ${s}`,total:"Sum",open:s=>`Åpne hos ${s}`,
+  qtyL:"Antall",add:"Legg til én",rem:"Fjern én",
+  ref:"V",sbName:"Vinmonopolet",sbSort:"Største besparelse mot Vinmonopolet",
+  sbConv:(v,p)=>`regnet om fra ${v} à ${p}`,sbSize:v=>`flaske ${v}`,
+  sbCheaper:p=>`${p} % billigere her`,sbDearer:p=>`${p} % billigere på Vinmonopolet`,
+  sbBasket:(n,x,s)=>`${n===1?"Den samme varen koster":`De samme ${n} varene koster`} omtrent <b>${x}</b> på Vinmonopolet. Du sparer omtrent ${s} på Fehmarn.`,
+  sbBasketNo:(n,x)=>`${n===1?"Den samme varen koster":`De samme ${n} varene koster`} omtrent ${x} på Vinmonopolet, altså mindre enn her.`,
+  sbMissing:n=>`${n} ${n===1?"vare":"varer"} i handlekurven kan ikke sammenlignes med Vinmonopolet.`,
+  sbNote:"Vinmonopolets priser er hentet manuelt fra <a href=\"https://www.vinmonopolet.no\" target=\"_blank\" rel=\"noopener\">vinmonopolet.no</a>, sist __VM_NO__, og vises bare til sammenligning. Øl over 4,7 % selges bare på Vinmonopolet, svakere øl finnes i dagligvare. Har Vinmonopolet en annen flaskestørrelse, regnes prisen om til samme mengde. Trykk på Vinmonopolet i en rad for å åpne varen der.",
+  notesH:"Om prisene",
+  notes:["Listen inneholder all drikke som de tre butikkene viser på nettsidene sine. Samme vare i flere butikker vises på én linje. Varer som bare finnes i én butikk, er også med.",
+   "Varer pares automatisk på navn, størrelse og alkoholprosent. Hold pekeren over en pris for å se butikkens eget produktnavn. Sjekk gjerne i butikken.",
+   "BorderShop og Calle oppgir priser i danske kroner, Nielsen's i euro. Alt regnes om med kursene ovenfor. DKK er knyttet til euroen (ca. 7,46). Kursene for SEK og NOK er anslag, så endre dem til dagens kurs.",
+   "BorderShop og Nielsen's oppdateres automatisk hver natt. Calles priser oppdateres manuelt, sist __CALLE_NO__.",
+   "Tilbudspriser vises med ordinær pris under. Prisene i butikken kan avvike fra nettet. Pant er ikke inkludert.",
+   "Kilder: "+SRC+"."]}
+};
+const STORES=[{id:"B",name:"BorderShop",cur:"DKK",where:t=>t.ferry},{id:"N",name:"Nielsen's",cur:"EUR",where:()=>"Burg auf Fehmarn"},{id:"C",name:"Calle",cur:"DKK",where:()=>"Burg auf Fehmarn"}];
+const CUR={B:"DKK",N:"EUR",C:"DKK"};
+const CATS=["ol","cider","lask","vin","sprit"];
+const SUBORDER=["lask","vatten","energi","mixer","rott","vitt","rose","mouss","stark","whisky","gin","vodka","rom","cognac","akvavit","tequila","likor","ovr","ol","cider"];
+const PAGE=50;
+
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fold=s=>s.toLowerCase().replace(/ø/g,"o").replace(/æ/g,"ae").replace(/å/g,"a").replace(/ß/g,"ss").normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/,/g,".");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// prepare groups
+const byKey=new Map();
+D.forEach(g=>{
+  const lead=g.B||g.N||g.C;
+  g.n=lead[5];g.sh=STORES.filter(s=>g[s.id]).map(s=>s.id);
+  g.k=(g.B?"B":g.N?"N":"C")+":"+g.n;
+  g.t=fold(g.sh.map(id=>g[id][5]).join(" ")+" "+(g.v?String(g.v):""));
+  byKey.set(g.k,g);
+});
+const hasN=D.some(g=>g.N);
+// reference monopoly shown per language: Systembolaget (S, SEK) by default, Vinmonopolet (V, NOK) for Norwegian
+const REFS={S:{cur:"SEK",url:e=>"https://www.systembolaget.se/sok/?textQuery="+encodeURIComponent(e[6])},
+  V:{cur:"NOK",url:e=>"https://www.vinmonopolet.no"+e[6]}};
+const HAS={S:D.some(g=>g.S),V:D.some(g=>g.V)};
+const R=()=>T().ref||"S",hasRef=()=>HAS[R()];
+const nMulti=D.filter(g=>g.sh.length>1).length;
+
+function pickLang(){const s=store.get("fp-lang");if(s&&L[s])return s;const n=(navigator.language||"sv").toLowerCase();
+  if(n.startsWith("da"))return "da";if(/^(nb|nn|no)/.test(n))return "no";if(n.startsWith("de"))return "de";return "sv"}
+let lang=pickLang();const T=()=>L[lang];
+let st={cat:"all",sub:"all",shop:"all",sort:"price",multiOnly:false,q:"",shown:PAGE};
+try{Object.assign(st,JSON.parse(store.get("fp-filters")||"{}"),{q:"",shown:PAGE})}catch(e){}
+let basket={};try{const b=JSON.parse(store.get("fp-basket")||"{}");for(const k in b)if(byKey.has(k)&&b[k]>0)basket[k]=b[k]}catch(e){}
+$("cur").value=store.get("fp-cur")||T().cur;
+["SEK","NOK"].forEach(c=>{const v=store.get("fp-"+c);if(v)$("rate"+c).value=v});
+
+function rates(){return{EUR:1,DKK:+$("rateDKK").value||7.46,SEK:+$("rateSEK").value||11,NOK:+$("rateNOK").value||11.7}}
+function conv(v,from){const r=rates();return v/r[from]*r[$("cur").value]}
+function unit(g,id){return conv(g[id][0],CUR[id])}
+function lineCost(g,id,q){const e=g[id];if(!q)return 0;
+  if($("multi").checked&&e[2]>1&&q>=e[2]){const n=Math.floor(q/e[2]);return conv(n*e[3]+(q-n*e[2])*e[0],CUR[id])}
+  return conv(q*e[0],CUR[id])}
+// effective unit price used for "cheapest": honour a multibuy deal when it is on
+function effUnit(g,id){const e=g[id];return $("multi").checked&&e[2]>1?conv(e[3]/e[2],CUR[id]):unit(g,id)}
+function fmt(v){const c=$("cur").value;return v.toLocaleString(T().loc,{minimumFractionDigits:2,maximumFractionDigits:2})+(c==="EUR"?" €":" "+c)}
+function fmtOrig(v,c){return v.toLocaleString(T().loc,{minimumFractionDigits:2,maximumFractionDigits:2})+(c==="EUR"?" €":" "+c)}
+function vol(v){if(!v)return "";return v<1?(Math.round(v*1000)/10).toLocaleString(T().loc)+" cl":(Math.round(v*1000)/1000).toLocaleString(T().loc)+" l"}
+function minEff(g){return Math.min(...g.sh.map(id=>effUnit(g,id)))}
+// reference (Systembolaget / Vinmonopolet) price for the same amount as the Fehmarn product, in the shown currency; null if sizes are unknown
+// sizes more than 2.5× apart (miniature vs bottle, bag-in-box vs bottle) are not compared
+function sbEq(g){const e=g[R()];if(!(e&&g.v&&e[7]))return null;const r=e[7]/g.v;return r>2.5||r<0.4?null:conv(e[0]/e[7]*g.v,REFS[R()].cur)}
+function sbSave(g){const x=sbEq(g);return x==null?-Infinity:x-minEff(g)}
+function spread(g){if(g.sh.length<2)return -1;const u=g.sh.map(id=>effUnit(g,id));return Math.max(...u)-Math.min(...u)}
+
+// links into each shop's own website; ref is entry[6]
+function link(g,id){const r=g[id]&&g[id][6];if(!r)return "";
+  if(id==="B")return "https://www.bordershop.com"+r;
+  if(id==="N")return "https://nielsen.discount/sv/products/"+r.split("|")[0];
+  return "https://www.calle.dk/da-dk/p-"+r}
+function nVid(g){return ((g.N&&g.N[6])||"").split("|")[1]||""}
+let lastGroups={};
+// plain-text list in the shop's own currency, for copying into sms / mail / notes
+function listText(id){
+  const t=T(),s=STORES.find(x=>x.id===id),rows=lastGroups[id]||[];if(!rows.length)return "";
+  const r=rates(),back=v=>v/r[$("cur").value]*r[s.cur];let sum=0;
+  const lines=rows.map(([g,q,c])=>{const v=back(c);sum+=v;return `${q} × ${g[id][5]} — ${fmtOrig(v,s.cur)}`});
+  return `${t.textHead(s.name)}\n${lines.join("\n")}\n${t.total}: ${fmtOrig(sum,s.cur)}`;
+}
+function copyText(txt){
+  const t=T(),done=()=>{$("copied").textContent=t.copied;$("copybox").hidden=true};
+  const fail=()=>{$("copied").textContent=t.copyFail;const b=$("copybox");b.value=txt;b.hidden=false;b.focus();b.select()};
+  try{navigator.clipboard.writeText(txt).then(done,fail)}catch(e){fail()}
+}
+function saveBasket(){store.set("fp-basket",JSON.stringify(basket))}
+function saveFilters(){const{q,shown,...f}=st;store.set("fp-filters",JSON.stringify(f))}
+
+function renderStatic(){
+  const t=T();document.documentElement.lang=lang==="no"?"nb":lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t[el.dataset.t]});
+  document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("pending").hidden=hasN;$("pending").textContent=t.pending;
+  $("q").placeholder=t.search;$("q").setAttribute("aria-label",t.catH);
+  $("shop").innerHTML=`<option value="all">${t.allShops}</option>`+STORES.map(s=>`<option value="${s.id}">${t.has(s.name)}</option>`).join("");
+  $("shop").value=st.shop;
+  $("sort").innerHTML=Object.entries(hasRef()?{...t.sorts,sb:t.sbSort}:t.sorts).map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+  $("sort").value=st.sort;$("multiOnly").checked=st.multiOnly;
+  $("notes").innerHTML=t.notes.slice(0,-1).concat(hasRef()?[t.sbNote]:[],t.notes.slice(-1)).map(n=>`<li>${n}</li>`).join("");
+  $("rows").classList.toggle("withsb",hasRef());
+}
+function renderChips(){
+  const t=T();
+  $("chips").innerHTML=[["all",t.all],...CATS.map(c=>[c,t.cats[c]])].map(([k,l])=>`<button type="button" data-cat="${k}" aria-pressed="${k===st.cat}">${l}</button>`).join("");
+  const subs=st.cat==="all"?[]:SUBORDER.filter(s=>D.some(g=>g.c===st.cat&&g.s===s));
+  $("subWrap").hidden=subs.length<2;
+  if(!subs.includes(st.sub))st.sub="all";
+  $("sub").innerHTML=`<option value="all">${t.allSub}</option>`+subs.map(s=>`<option value="${s}">${t.subs[s]}</option>`).join("");
+  $("sub").value=st.sub;
+}
+function filtered(){
+  const words=fold(st.q).split(/\s+/).filter(Boolean);
+  let r=D.filter(g=>(st.cat==="all"||g.c===st.cat)&&(st.sub==="all"||g.s===st.sub)&&(st.shop==="all"||g[st.shop])&&(!st.multiOnly||g.sh.length>1)&&words.every(w=>g.t.includes(w)));
+  const by={
+    price:(a,b)=>minEff(a)-minEff(b),
+    liter:(a,b)=>(a.v?minEff(a)/a.v:Infinity)-(b.v?minEff(b)/b.v:Infinity),
+    save:(a,b)=>spread(b)-spread(a)||a.n.localeCompare(b.n),
+    name:(a,b)=>a.n.localeCompare(b.n,T().loc),
+    sb:(a,b)=>{const x=sbSave(b),y=sbSave(a);return (x===y?0:x-y)||a.n.localeCompare(b.n)}}[st.sort]||((a,b)=>minEff(a)-minEff(b));
+  return r.sort(by);
+}
+function priceCell(g,s,best){
+  const t=T(),e=g[s.id];
+  if(!e)return `<div class="pc na"><span class="sl">${s.name}</span><span class="v">–</span></div>`;
+  const c=CUR[s.id],note=[];
+  if(e[2]>1)note.push(t.multiN(e[2],fmtOrig(e[3],c)));
+  if(/^max\d+/.test(e[4]))note.push(t.max(e[4].slice(3)));
+  if(e[4]==="te")note.push(t.te);
+  const orig=$("cur").value!==c?`<span class="orig">${fmtOrig(e[0],c)} ${t.inStore}</span>`:"";
+  const u=link(g,s.id);
+  return `<div class="pc${best?" best":""}" title="${esc(s.name+": "+e[5])}">${u?`<a class="sl" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(t.open(s.name)+": "+e[5])}">${s.name} ↗</a>`:`<span class="sl">${s.name}</span>`}<span class="v">${fmt(unit(g,s.id))}</span>${best?`<span class="pill">${t.best}</span>`:""}${orig}${e[1]?`<span class="orig">${t.ord} ${fmtOrig(e[1],c)}</span>`:""}${note.length?`<span class="note">${note.join(" · ")}</span>`:""}</div>`;
+}
+function sbCell(g){
+  const t=T(),e=g[R()],rc=REFS[R()].cur;
+  if(!e)return `<div class="pc sb na"><span class="sl">${t.sbName}</span><span class="v">–</span></div>`;
+  const eq=sbEq(g),sub=[];let v,note="",cls="";
+  if(eq!=null){v=fmt(eq);
+    if(Math.abs(e[7]-g.v)/g.v>0.03)sub.push(t.sbConv(vol(e[7]),fmtOrig(e[0],rc)));
+    else if($("cur").value!==rc)sub.push(`${fmtOrig(e[0],rc)} ${t.inStore}`);
+    const p=Math.round((1-minEff(g)/eq)*100);
+    if(p>0){note=t.sbCheaper(p);cls="good"}else if(p<0){note=t.sbDearer(-p);cls="bad"}
+  }else{v=fmt(conv(e[0],rc));if(e[7])sub.push(t.sbSize(vol(e[7])))}
+  const u=REFS[R()].url(e);
+  return `<div class="pc sb" title="${esc(t.sbName+": "+e[5])}"><a class="sl" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(t.open(t.sbName)+": "+e[5])}">${t.sbName} ↗</a><span class="v">${v}</span>${sub.map(x=>`<span class="orig">${x}</span>`).join("")}${note?`<span class="note ${cls}">${note}</span>`:""}</div>`;
+}
+function rowHTML(g){
+  const t=T(),q=basket[g.k]||0,m=minEff(g);
+  const meta=[t.subs[g.s]||t.cats[g.c],vol(g.v),g.v?`${t.from} ${fmt(m/g.v)}${t.perL}`:""].filter(Boolean).join(" · ");
+  return `<div class="row${q?" inbasket":""}"><div class="info"><div class="prod">${esc(g.n)}</div><div class="meta">${meta}</div></div>${
+    STORES.map(s=>priceCell(g,s,g.sh.length>1&&g[s.id]&&Math.abs(effUnit(g,s.id)-m)<0.005)).join("")}${hasRef()?sbCell(g):""}
+    <div class="qty"><button type="button" data-k="${esc(g.k)}" data-d="-1" aria-label="${t.rem}: ${esc(g.n)}">−</button><input type="number" min="0" step="1" value="${q}" data-k="${esc(g.k)}" aria-label="${t.qtyL}: ${esc(g.n)}"><button type="button" data-k="${esc(g.k)}" data-d="1" aria-label="${t.add}: ${esc(g.n)}">+</button></div></div>`;
+}
+function renderRows(){
+  const t=T(),r=filtered();
+  $("count").textContent=t.count(r.length,r.filter(g=>g.sh.length>1).length);
+  $("rows").innerHTML=r.length?r.slice(0,st.shown).map(rowHTML).join(""):`<div class="none">${t.none}</div>`;
+  const left=r.length-st.shown;$("more").hidden=left<=0;if(left>0)$("more").textContent=t.more(left);
+}
+function renderBasket(){
+  const t=T(),items=Object.entries(basket).filter(([,q])=>q>0).map(([k,q])=>[byKey.get(k),q]);
+  const empty=!items.length;
+  $("hint").hidden=!empty;$("clear").hidden=empty;$("copyAll").hidden=empty;$("totals").hidden=empty;$("lists").hidden=empty;$("splitsum").hidden=empty;
+  $("sbsum").hidden=empty||!hasRef();
+  if(empty)return;
+  const sums=STORES.map(s=>items.reduce((a,[g,q])=>a+(g[s.id]?lineCost(g,s.id,q):0),0));
+  const gaps=STORES.map(s=>items.filter(([g])=>!g[s.id]).length);
+  const full=STORES.map((s,i)=>!gaps[i]);
+  const fullSums=sums.filter((x,i)=>full[i]);
+  const min=fullSums.length?Math.min(...fullSums):null,max=fullSums.length?Math.max(...fullSums):null;
+  $("totals").innerHTML=STORES.map((s,i)=>{
+    const win=full[i]&&fullSums.length>1&&Math.abs(sums[i]-min)<0.005;
+    const diff=!full[i]?"":win?t.win(fmt(max-min)):fullSums.length>1?t.more2(fmt(sums[i]-min)):"";
+    return `<div class="tot${win?" win":""}"><span class="name">${s.name}</span><span class="where">${s.where(t)}</span>
+      <span class="sum">${fmt(sums[i])}</span>${diff?`<span class="diff">${diff}</span>`:""}${gaps[i]?`<span class="gap">${t.gap(gaps[i])}</span>`:""}</div>`;
+  }).join("");
+  const groups=Object.fromEntries(STORES.map(s=>[s.id,[]]));let split=0;
+  for(const [g,q] of items){let bid=null,bc=Infinity;for(const id of g.sh){const c=lineCost(g,id,q);if(c<bc-0.005){bc=c;bid=id}}groups[bid].push([g,q,bc]);split+=bc}
+  lastGroups=groups;
+  if(hasRef()){let n=0,sb=0,here=0,miss=0;
+    for(const [g,q] of items){const x=sbEq(g);if(x==null){miss++;continue}
+      n++;sb+=x*q;here+=Math.min(...g.sh.map(id=>lineCost(g,id,q)))}
+    $("sbsum").innerHTML=(n?(sb-here>0.005?t.sbBasket(n,fmt(sb),fmt(sb-here)):t.sbBasketNo(n,fmt(sb))):"")+(miss?(n?" ":"")+t.sbMissing(miss):"");}
+  $("lists").innerHTML=STORES.map(s=>{const g=groups[s.id],sub=g.reduce((a,x)=>a+x[2],0);
+    let act="";
+    if(g.length){
+      act=`<div class="acts"><button type="button" class="btn" data-copy="${s.id}">${t.copy}</button>`;
+      if(s.id==="N"){const v=g.filter(([x])=>nVid(x));
+        if(v.length)act+=`<a class="btn primary" href="${esc("https://nielsen.discount/cart/"+v.map(([x,q])=>nVid(x)+":"+q).join(","))}" target="_blank" rel="noopener">${t.cartN}</a>`;
+        act+=`</div><p class="how">${v.length?t.cartNnote:""}${v.length<g.length?" "+t.cartNmissing(g.length-v.length):""}</p>`;
+      }else act+=`</div><p class="how">${s.id==="B"?t.orderB:t.orderC}</p>`;
+    }
+    return `<div class="list"><h3>${s.name}<span>${g.length?fmt(sub):""}</span></h3>${g.length?`<ul>${g.map(([x,q,c])=>{const u=link(x,s.id),nm=esc(x[s.id][5]);
+      return `<li><span>${q} × ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${nm}</a>`:nm}</span><span>${fmt(c)}</span></li>`}).join("")}</ul>${act}`:`<span class="empty">${t.nothing}</span>`}</div>`}).join("");
+  if(min==null){$("splitsum").innerHTML=t.splitOnly(fmt(split));return}
+  const bi=sums.findIndex((x,i)=>full[i]&&Math.abs(x-min)<0.005),name=STORES[bi].name;
+  $("splitsum").innerHTML=min-split>0.005?t.splitsum(fmt(split),fmt(min-split),name):t.splitSame(fmt(split),name);
+}
+function renderAll(){renderStatic();renderChips();renderRows();renderBasket()}
+
+function setQty(k,q){q=Math.max(0,Math.min(999,q|0));if(q)basket[k]=q;else delete basket[k];saveBasket();renderBasket();
+  document.querySelectorAll(`#rows input[data-k="${CSS.escape(k)}"]`).forEach(i=>{if(+i.value!==q)i.value=q;i.closest(".row").classList.toggle("inbasket",q>0)})}
+$("rows").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;setQty(b.dataset.k,(basket[b.dataset.k]||0)+ +b.dataset.d)});
+$("rows").addEventListener("input",e=>{const i=e.target;if(i.dataset.k)setQty(i.dataset.k,parseInt(i.value)||0)});
+$("clear").addEventListener("click",()=>{basket={};saveBasket();$("copied").textContent="";$("copybox").hidden=true;renderBasket();renderRows()});
+$("lists").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b)copyText(listText(b.dataset.copy))});
+$("copyAll").addEventListener("click",()=>copyText(STORES.map(s=>listText(s.id)).filter(Boolean).join("\n\n")));
+$("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const prev=T().cur;lang=b.dataset.lang;store.set("fp-lang",lang);
+  if(!store.get("fp-cur")||$("cur").value===prev)$("cur").value=T().cur;renderAll()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.cat=b.dataset.cat;st.sub="all";st.shown=PAGE;saveFilters();renderChips();renderRows()});
+let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=$("q").value;st.shown=PAGE;renderRows()},120)});
+[["sub","sub"],["shop","shop"],["sort","sort"]].forEach(([id,k])=>$(id).addEventListener("input",()=>{st[k]=$(id).value;st.shown=PAGE;saveFilters();renderRows()}));
+$("multiOnly").addEventListener("input",()=>{st.multiOnly=$("multiOnly").checked;st.shown=PAGE;saveFilters();renderRows()});
+$("more").addEventListener("click",()=>{st.shown+=PAGE*2;renderRows()});
+$("cur").addEventListener("input",()=>{store.set("fp-cur",$("cur").value);renderRows();renderBasket()});
+["rateDKK","rateSEK","rateNOK","multi"].forEach(id=>$(id).addEventListener("input",()=>{store.set("fp-SEK",$("rateSEK").value);store.set("fp-NOK",$("rateNOK").value);renderRows();renderBasket()}));
+renderAll();
+</script>
