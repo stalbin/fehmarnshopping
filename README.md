@@ -18,6 +18,10 @@ scripts/build.py          parar ihop samma vara i butikerna och lägger till mon
 scripts/make_app.py       fyller i mallen med data och datum → site/index.html
 scripts/app_template.html själva sidan (HTML, CSS, JS och alla språk)
 scripts/manual/           hjälpskript för priser som hämtas för hand
+scripts/make_icons.py     ritar appikonen (webb och Android)
+web/                      PWA-filer som kopieras till site/: manifest, service worker, ikoner, integritetspolicy
+android/                  Android-appen (Trusted Web Activity) för Google Play
+assetlinks/               innehållet till repot stalbin.github.io (verifierar appen mot webbplatsen)
 data/                     alla insamlade priser
 .github/workflows/nightly.yml  nattlig uppdatering och publicering på GitHub Pages
 ```
@@ -57,7 +61,9 @@ python3 -I scripts/build.py data cat.json
 python3 -I scripts/make_app.py cat.json scripts/app_template.html site/index.html data/calle_date.txt data/systembolaget_date.txt data/vinmonopolet_date.txt
 ```
 
-Öppna sedan `site/index.html` i en webbläsare. Om du vill hämta BorderShop och Nielsen's själv kör du `python3 -I scripts/scrape.py bordershop data` och `python3 -I scripts/scrape.py nielsen data`. Varje hämtning tar en stund, eftersom skriptet frågar långsamt.
+Öppna sedan `site/index.html` i en webbläsare. Service workern och installationen fungerar bara via http, till exempel med `python3 -m http.server -d site`.
+
+`make_app.py` skriver ett komplett HTML-dokument och kopierar filerna i `web/`. Med `FRAGMENT=1` skrivs i stället bara själva sidan, utan `<head>`, vilket behövs för kopian på claude.ai. Om du vill hämta BorderShop och Nielsen's själv kör du `python3 -I scripts/scrape.py bordershop data` och `python3 -I scripts/scrape.py nielsen data`. Varje hämtning tar en stund, eftersom skriptet frågar långsamt.
 
 ## Priser som hämtas för hand
 
@@ -106,3 +112,38 @@ Automatisk parning kan bli fel. Hovra över ett pris på sidan för att se butik
 ## Växelkurser
 
 Standardkurserna är 1 EUR = 7,46 DKK, 11 SEK och 11,7 NOK. De kan ändras på sidan, och varje besökares val sparas i hens egen webbläsare.
+
+## Android-appen (Google Play)
+
+Appen är en *Trusted Web Activity*. Den öppnar `https://stalbin.github.io/fehmarnshopping/` i helskärm i Chrome. Priserna uppdateras därför varje natt utan att appen behöver uppdateras. Paketnamnet är `io.github.stalbin.fehmarnshopping`.
+
+Sidan fungerar också som installerbar webbapp (PWA) och visar de senast hämtade priserna när mobilen saknar nät.
+
+### 1. Verifiera webbplatsen (en gång)
+För att adressfältet ska försvinna i appen måste Chrome kunna läsa `https://stalbin.github.io/.well-known/assetlinks.json`.
+
+1. Skapa ett publikt repo på GitHub som heter exakt **`stalbin.github.io`**.
+2. Kör signeringen i steg 2. Den skriver `assetlinks/.well-known/assetlinks.json` med din nyckels fingeravtryck.
+3. Lägg upp hela innehållet i mappen `assetlinks/` i det repot, alltså `.nojekyll`, `index.html` och `.well-known/assetlinks.json`. Filen `.nojekyll` behövs, annars publicerar GitHub inte mappar som börjar med punkt.
+4. Kontrollera att https://stalbin.github.io/.well-known/assetlinks.json visas i webbläsaren.
+
+### 2. Bygga och signera AAB-filen
+Du behöver Java 17 och Android SDK (finns på datorn där appen byggdes).
+
+```bash
+android/sign.sh
+```
+
+Första gången skapar skriptet din **uppladdningsnyckel**, `~/fehmarnshopping-upload-key.jks`, och frågar efter ett lösenord som du hittar på. **Spara både nyckelfilen och lösenordet säkert**, till exempel i en lösenordshanterare och en säkerhetskopia. Utan dem kan du inte ladda upp nya versioner. Nyckeln ska aldrig in i git.
+
+Skriptet bygger och signerar `android/fehmarnshopping-<versionCode>.aab` och skriver `assetlinks.json`.
+
+### 3. Play Console
+1. Skapa appen och välj **Play App Signing** (förvalt). Ladda upp AAB-filen till **Testning → Sluten testning**.
+2. Google signerar om appen med en egen nyckel. Gå till **Test och release → Appintegritet** och kopiera *App signing key certificate → SHA-256*. Lägg till det som ett andra värde i listan `sha256_cert_fingerprints` i `assetlinks.json` i repot `stalbin.github.io`. Utan det värdet visar appen från Play ett adressfält.
+3. Integritetspolicy: `https://stalbin.github.io/fehmarnshopping/privacy.html`
+4. Innehållsklassificering: svara ja på frågan om alkohol (appen visar alkoholpriser men säljer inget).
+5. Nya privata utvecklarkonton måste köra ett slutet test med **minst 12 testare i 14 dagar** innan appen får publiceras för alla.
+
+### Ny version
+Höj `versionCode` (och gärna `versionName`) i `android/app/build.gradle`, kör `android/sign.sh` igen och ladda upp den nya filen. Det behövs bara om själva appskalet ändras, till exempel ikonen eller namnet. Priser och utseende kommer från webbsidan.
