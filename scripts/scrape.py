@@ -1,5 +1,7 @@
 import json, re, sys, time, html, os
 import urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script dir off sys.path
+import bs_names
 
 def save(name, res):
     """Replace data/<name> only if the new result is not much smaller than the old one."""
@@ -167,6 +169,24 @@ def bordershop():
                 break
     save("bordershop.json", res)
     print("bordershop done", len(res), flush=True)
+    bordershop_descriptions(res)
+
+def bordershop_descriptions(res, limit=150):
+    """For products listed under a marketing sentence instead of a name, keep the product page's
+    description (the real name is usually at its start). Cached, so only new products are fetched."""
+    path = os.path.join(OUT, "bordershop_desc.json")
+    try:
+        cache = json.load(open(path))
+    except Exception:
+        cache = {}
+    todo = [x for x in res if bs_names.is_desc(x["name"]) and x["id"] not in cache and x.get("url")][:limit]
+    for x in todo:
+        h = get("https://www.bordershop.com" + x["url"], tries=3)
+        if h:
+            cache[x["id"]] = bs_names.fetch_description(h)
+        time.sleep(3)
+    json.dump(dict(sorted(cache.items())), open(path, "w"), ensure_ascii=False, indent=0)
+    print("bordershop descriptions fetched", len(todo), "cached", len(cache), flush=True)
 
 if __name__ == "__main__":
     {"nielsen": nielsen, "bordershop": bordershop}[sys.argv[1]]()

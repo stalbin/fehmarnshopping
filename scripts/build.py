@@ -118,7 +118,14 @@ for x in (json.load(open(os.path.join(D, "nielsen.json"))) if os.path.getsize(os
     disp = (x["name"] + " " + x.get("pack", "")).strip()
     items.append(dict(shop="N", id=x["id"], name=disp, base=x["name"], cat=c, sub=s, vol=vol, p=x["p"], o=x.get("o"), m=None, cur="EUR",
                       note="", abv=num(x["alc"]) if x.get("alc") else None, ean=x.get("ean", ""), ref=f'{x["id"]}|{x.get("vid", "")}'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script dir off sys.path
+import bs_names
+try:
+    BS_DESC = json.load(open(os.path.join(D, "bordershop_desc.json")))
+except Exception:
+    BS_DESC = {}
 for x in json.load(open(os.path.join(D, "bordershop.json"))):
+    x = dict(x, name=bs_names.fix(x, BS_DESC.get(x["id"]))[0])   # a real name instead of a marketing sentence
     vol = round(x["p"] / x["up"], 3) if x.get("up") and x.get("uu") == "l" else volume_from_text(x["name"])
     c, s = bs_cat(x)
     items.append(dict(shop="B", id=x["id"], name=x["name"], base=x["name"], cat=c, sub=s, vol=vol, p=x["p"], o=x.get("o"), m=x.get("m"), cur="DKK",
