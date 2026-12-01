@@ -28,12 +28,19 @@ h2{font-size:1.35rem;font-weight:600}
 .pending{color:var(--warn);font-size:.9rem;margin:6px 0 0;max-width:68ch}
 .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
 .manual{font-size:.8rem;color:var(--muted);margin:4px 0 0}
-.langs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
-.langs button{font:inherit;font-size:.85rem;font-weight:600;border:0;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer}
-.langs button+button{border-left:1px solid var(--line)}
-.langs button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
-.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.controls label,.filters label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
+.head{position:relative;padding-right:52px}
+.menuBtn{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
+.menuBtn:hover,.menuBtn[aria-expanded="true"]{background:var(--accent-soft)}
+.menu{position:absolute;top:48px;right:0;z-index:20;width:min(300px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:14px 16px;display:grid;gap:14px}
+.menu .sec{display:grid;gap:6px}
+.menu .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.langs button{font:inherit;font-size:.9rem;font-weight:500;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);padding:8px 10px;cursor:pointer;text-align:left}
+.langs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.menu .rates{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.menu .rates input{width:100%}
+.menu select{width:100%}
+.filters label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
 select,input[type=number],input[type=search]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 input[type=number]{width:6.5em;font-variant-numeric:tabular-nums}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -132,20 +139,26 @@ a.btn{text-decoration:none;display:inline-block}
       <p class="manual" data-t="manual"></p>
       <p class="pending" id="pending" hidden></p>
     </div>
-    <div class="langs" role="group" aria-label="Språk / Sprog / Sprache" id="langs">
-      <button type="button" data-lang="sv">SV</button><button type="button" data-lang="da">DA</button><button type="button" data-lang="no">NO</button><button type="button" data-lang="de">DE</button>
+    <button type="button" class="menuBtn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu">⋮</button>
+    <div class="menu" id="menu" hidden>
+      <div class="sec"><div class="lbl" data-t="langL"></div>
+        <div class="langs" role="group" id="langs">
+          <button type="button" data-lang="sv">Svenska</button><button type="button" data-lang="da">Dansk</button><button type="button" data-lang="no">Norsk</button><button type="button" data-lang="de">Deutsch</button>
+        </div>
+      </div>
+      <label class="sec" for="cur"><span class="lbl" data-t="curL"></span>
+        <select id="cur"><option value="SEK">SEK</option><option value="NOK">NOK</option><option value="DKK">DKK</option><option value="EUR">EUR</option></select>
+      </label>
+      <div class="sec"><div class="lbl" data-t="ratesL"></div>
+        <div class="rates">
+          <label for="rateDKK">1 EUR = DKK</label><input id="rateDKK" type="number" step="0.01" min="1" value="7.46">
+          <label for="rateSEK">1 EUR = SEK</label><input id="rateSEK" type="number" step="0.01" min="1" value="11.00">
+          <label for="rateNOK">1 EUR = NOK</label><input id="rateNOK" type="number" step="0.01" min="1" value="11.70">
+        </div>
+      </div>
+      <label class="check" for="multi"><input id="multi" type="checkbox" checked> <span data-t="multi"></span></label>
     </div>
   </header>
-
-  <section class="controls">
-    <label for="cur"><span data-t="curL"></span>
-      <select id="cur"><option value="SEK">SEK</option><option value="NOK">NOK</option><option value="DKK">DKK</option><option value="EUR">EUR</option></select>
-    </label>
-    <label for="rateDKK">1 EUR = DKK <input id="rateDKK" type="number" step="0.01" min="1" value="7.46"></label>
-    <label for="rateSEK">1 EUR = SEK <input id="rateSEK" type="number" step="0.01" min="1" value="11.00"></label>
-    <label for="rateNOK">1 EUR = NOK <input id="rateNOK" type="number" step="0.01" min="1" value="11.70"></label>
-    <label class="check" for="multi"><input id="multi" type="checkbox" checked> <span data-t="multi"></span></label>
-  </section>
 
   <section class="basket">
     <div class="top"><h2 data-t="basketH"></h2><div class="acts"><button type="button" class="btn" id="copyAll" data-t="copyAll"></button><button type="button" class="btn" id="clear" data-t="clear"></button></div></div>
@@ -188,7 +201,7 @@ const L={
   manual:"Hämtat för hand: Calle __CALLE_SV__ · Systembolaget __SB_SV__",
   lede:"Alla drycker hos BorderShop i Puttgarden, Nielsen's i Burg och Calle i Burg. Sök fram det du vill köpa och lägg det i korgen, så ser du var det blir billigast.",
   pending:"Nielsen's priser är inte inlästa ännu. Just nu jämförs bara BorderShop och Calle.",
-  curL:"Visa i valuta",multi:"Räkna med mängdrabatter (t.ex. 3 för)",
+  curL:"Valuta",langL:"Språk",ratesL:"Växelkurser",menu:"Inställningar",multi:"Räkna med mängdrabatter (t.ex. 3 för)",
   basketH:"Din inköpslista",clear:"Töm korgen",hint:"Korgen är tom. Tryck + vid en dryck i listan nedan för att lägga till den.",
   catH:"Alla drycker",search:"Sök dryck, märke eller storlek, t.ex. ”tuborg 24” eller ”gin 1 l”",
   all:"Alla",subL:"Sort",allSub:"Alla sorter",shopL:"Butik",allShops:"Alla butiker",has:s=>`Finns hos ${s}`,
@@ -231,7 +244,7 @@ const L={
   manual:"Von Hand erfasst: Calle am __CALLE_DE__ · Systembolaget am __SB_DE__",
   lede:"Alle Getränke bei BorderShop in Puttgarden, Nielsen's in Burg und Calle in Burg. Suchen Sie, was Sie kaufen möchten, und legen Sie es in den Warenkorb – dann sehen Sie, wo es am günstigsten ist.",
   pending:"Die Preise von Nielsen's sind noch nicht eingelesen. Derzeit werden nur BorderShop und Calle verglichen.",
-  curL:"Währung",multi:"Mengenrabatte einrechnen (z. B. 3 für)",
+  curL:"Währung",langL:"Sprache",ratesL:"Wechselkurse",menu:"Einstellungen",multi:"Mengenrabatte einrechnen (z. B. 3 für)",
   basketH:"Ihre Einkaufsliste",clear:"Warenkorb leeren",hint:"Der Warenkorb ist leer. Tippen Sie unten bei einem Getränk auf +, um es hinzuzufügen.",
   catH:"Alle Getränke",search:"Getränk, Marke oder Größe suchen, z. B. „tuborg 24“ oder „gin 1 l“",
   all:"Alle",subL:"Sorte",allSub:"Alle Sorten",shopL:"Geschäft",allShops:"Alle Geschäfte",has:s=>`Erhältlich bei ${s}`,
@@ -274,7 +287,7 @@ const L={
   manual:"Hentet manuelt: Calle __CALLE_DA__ · Systembolaget __SB_DA__",
   lede:"Alle drikkevarer hos BorderShop i Puttgarden, Nielsen's i Burg og Calle i Burg. Søg det frem, du vil købe, og læg det i kurven, så kan du se, hvor det er billigst.",
   pending:"Nielsen's priser er ikke hentet endnu. Lige nu sammenlignes kun BorderShop og Calle.",
-  curL:"Vis i valuta",multi:"Medregn mængderabatter (f.eks. 3 for)",
+  curL:"Valuta",langL:"Sprog",ratesL:"Valutakurser",menu:"Indstillinger",multi:"Medregn mængderabatter (f.eks. 3 for)",
   basketH:"Din indkøbsliste",clear:"Tøm kurven",hint:"Kurven er tom. Tryk + ved en drik i listen nedenfor for at lægge den i kurven.",
   catH:"Alle drikkevarer",search:"Søg drik, mærke eller størrelse, f.eks. ”tuborg 24” eller ”gin 1 l”",
   all:"Alle",subL:"Type",allSub:"Alle typer",shopL:"Butik",allShops:"Alle butikker",has:s=>`Findes hos ${s}`,
@@ -317,7 +330,7 @@ const L={
   manual:"Hentet manuelt: Calle __CALLE_NO__ · Vinmonopolet __VM_NO__",
   lede:"All drikke hos BorderShop i Puttgarden, Nielsen's i Burg og Calle i Burg. Søk opp det du vil kjøpe og legg det i handlekurven, så ser du hvor det blir billigst.",
   pending:"Prisene fra Nielsen's er ikke lest inn ennå. Akkurat nå sammenlignes bare BorderShop og Calle.",
-  curL:"Vis i valuta",multi:"Regn med mengderabatter (f.eks. 3 for)",
+  curL:"Valuta",langL:"Språk",ratesL:"Valutakurser",menu:"Innstillinger",multi:"Regn med mengderabatter (f.eks. 3 for)",
   basketH:"Din handleliste",clear:"Tøm handlekurven",hint:"Handlekurven er tom. Trykk + ved en drikk i listen nedenfor for å legge den til.",
   catH:"All drikke",search:"Søk drikke, merke eller størrelse, f.eks. ”tuborg 24” eller ”gin 1 l”",
   all:"Alle",subL:"Type",allSub:"Alle typer",shopL:"Butikk",allShops:"Alle butikker",has:s=>`Finnes hos ${s}`,
@@ -384,8 +397,13 @@ const HAS={S:D.some(g=>g.S),V:D.some(g=>g.V)};
 const R=()=>T().ref||"S",hasRef=()=>HAS[R()];
 const nMulti=D.filter(g=>g.sh.length>1).length;
 
-function pickLang(){const s=store.get("fp-lang");if(s&&L[s])return s;const n=(navigator.language||"sv").toLowerCase();
-  if(n.startsWith("da"))return "da";if(/^(nb|nn|no)/.test(n))return "no";if(n.startsWith("de"))return "de";return "sv"}
+// language of the phone: first a preferred language we have, then the country (en-NO -> Norwegian), else Swedish
+function pickLang(){const s=store.get("fp-lang");if(s&&L[s])return s;
+  const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(x=>String(x).toLowerCase());
+  const byLang={sv:"sv",da:"da",nb:"no",nn:"no",no:"no",de:"de"},byRegion={se:"sv",fi:"sv",dk:"da",no:"no",de:"de",at:"de",ch:"de"};
+  for(const x of ls){const l=byLang[x.split("-")[0]];if(l)return l}
+  for(const x of ls){const r=byRegion[(x.split("-")[1]||"")];if(r)return r}
+  return "sv"}
 let lang=pickLang();const T=()=>L[lang];
 let st={cat:"all",sub:"all",shop:"all",sort:"price",multiOnly:false,q:"",shown:PAGE};
 try{Object.assign(st,JSON.parse(store.get("fp-filters")||"{}"),{q:"",shown:PAGE})}catch(e){}
@@ -437,6 +455,7 @@ function renderStatic(){
   const t=T();document.documentElement.lang=lang==="no"?"nb":lang;
   document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t[el.dataset.t]});
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("menuBtn").setAttribute("aria-label",t.menu);$("menuBtn").title=t.menu;$("langs").setAttribute("aria-label",t.langL);
   $("pending").hidden=hasN;$("pending").textContent=t.pending;
   $("q").placeholder=t.search;$("q").setAttribute("aria-label",t.catH);
   $("shop").innerHTML=`<option value="all">${t.allShops}</option>`+STORES.map(s=>`<option value="${s.id}">${t.has(s.name)}</option>`).join("");
@@ -553,6 +572,10 @@ $("lists").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");
 $("copyAll").addEventListener("click",()=>copyText(STORES.map(s=>listText(s.id)).filter(Boolean).join("\n\n")));
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const prev=T().cur;lang=b.dataset.lang;store.set("fp-lang",lang);
   if(!store.get("fp-cur")||$("cur").value===prev)$("cur").value=T().cur;renderAll()});
+function menu(open){$("menu").hidden=!open;$("menuBtn").setAttribute("aria-expanded",open)}
+$("menuBtn").addEventListener("click",e=>{e.stopPropagation();menu($("menu").hidden)});
+document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu"))menu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden){menu(false);$("menuBtn").focus()}});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.cat=b.dataset.cat;st.sub="all";st.shown=PAGE;saveFilters();renderChips();renderRows()});
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=$("q").value;st.shown=PAGE;renderRows()},120)});
 [["sub","sub"],["shop","shop"],["sort","sort"]].forEach(([id,k])=>$(id).addEventListener("input",()=>{st[k]=$(id).value;st.shown=PAGE;saveFilters();renderRows()}));
