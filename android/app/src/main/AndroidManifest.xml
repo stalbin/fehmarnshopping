@@ -8,6 +8,7 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="true"
         android:supportsRtl="true"
+        android:manageSpaceActivity="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
         android:theme="@android:style/Theme.Translucent.NoTitleBar">
 
         <!-- proves to Chrome that the app and stalbin.github.io belong together (see .well-known/assetlinks.json) -->
@@ -32,6 +33,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="stalbin.github.io" android:pathPrefix="/fehmarnshopping" />
             </intent-filter>
+        </activity>
+        <!-- required by LauncherActivity: it adds a "site settings" shortcut and opens Chrome's data settings -->
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
+            android:enabled="false"
+            android:exported="true">
+            <meta-data android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL" android:value="@string/launch_url" />
         </activity>
     </application>
 
