@@ -105,7 +105,9 @@ Skriptet sparar sina framsteg i webbläsaren. Om sidan laddas om kan du klistra 
 - Fristående nummer måste stämma (No.1 är inte No.3).
 - Årgångar får skilja högst tre år. För colheita och vintage måste året vara exakt.
 
-Om monopolet har en annan flaskstorlek räknas priset om till samma mängd. Är storlekarna mer än 2,5 gånger olika, som en miniatyr mot en flaska eller en bag-in-box mot en flaska, jämförs priserna inte alls.
+Om monopolet har en annan flaskstorlek räknas priset om till samma mängd. Säljs varan på Fehmarn i flak eller back, till exempel 24 × 33 cl, jämförs en burk med monopolets styckpris, som sedan gångras med antalet. Antalet läses ur produktnamnet (`pack_count` i `build.py`). Är storlekarna mer än 2,5 gånger olika, som en miniatyr mot en flaska eller en bag-in-box mot en flaska, jämförs priserna inte alls.
+
+I katalogen kan man filtrera på storlek per flaska eller burk: upp till 35 cl, 36–50, 51–69, 70–99, 100–150 och från 151 cl.
 
 Automatisk parning kan bli fel. Hovra över ett pris på sidan för att se butikens eget produktnamn.
 

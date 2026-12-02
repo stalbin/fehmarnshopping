@@ -177,6 +177,7 @@ a.btn{text-decoration:none;display:inline-block}
     <div class="chips" role="group" id="chips"></div>
     <div class="filters">
       <label for="sub" id="subWrap"><span data-t="subL"></span><select id="sub"></select></label>
+      <label for="size"><span data-t="sizeL"></span><select id="size"></select></label>
       <label for="shop"><span data-t="shopL"></span><select id="shop"></select></label>
       <label for="sort"><span data-t="sortL"></span><select id="sort"></select></label>
       <label class="check" for="multiOnly"><input id="multiOnly" type="checkbox"> <span data-t="multiOnly"></span></label>
@@ -204,7 +205,7 @@ const L={
   curL:"Valuta",langL:"Språk",ratesL:"Växelkurser",menu:"Inställningar",multi:"Räkna med mängdrabatter (t.ex. 3 för)",
   basketH:"Din inköpslista",clear:"Töm korgen",hint:"Korgen är tom. Tryck + vid en dryck i listan nedan för att lägga till den.",
   catH:"Alla drycker",search:"Sök dryck, märke eller storlek, t.ex. ”tuborg 24” eller ”gin 1 l”",
-  all:"Alla",subL:"Sort",allSub:"Alla sorter",shopL:"Butik",allShops:"Alla butiker",has:s=>`Finns hos ${s}`,
+  all:"Alla",subL:"Sort",allSub:"Alla sorter",sizeL:"Storlek per flaska/burk",allSize:"Alla storlekar",shopL:"Butik",allShops:"Alla butiker",has:s=>`Finns hos ${s}`,
   sortL:"Sortera",sorts:{price:"Lägsta pris",liter:"Literpris",save:"Störst prisskillnad",name:"Namn"},
   multiOnly:"Bara varor som finns i flera butiker",
   count:(n,m)=>`${n.toLocaleString("sv-SE")} drycker · ${m.toLocaleString("sv-SE")} finns i flera butiker`,
@@ -231,7 +232,7 @@ const L={
   sbBasket:(n,x,s)=>`${n===1?"Samma vara kostar":`Samma ${n} varor kostar`} ungefär <b>${x}</b> på Systembolaget. Du sparar ungefär ${s} på Fehmarn.`,
   sbBasketNo:(n,x)=>`${n===1?"Samma vara kostar":`Samma ${n} varor kostar`} ungefär ${x} på Systembolaget, alltså mindre än här.`,
   sbMissing:n=>`${n} ${n===1?"vara":"varor"} i korgen går inte att jämföra med Systembolaget.`,
-  sbNote:"Systembolagets priser är hämtade för hand från det fasta sortimentet, senast __SB_SV__, och visas bara som jämförelse. Har Systembolaget en annan flaskstorlek räknas priset om till samma mängd. Tryck på Systembolaget i en rad för att öppna varan där.",
+  sbNote:"Systembolagets priser är hämtade för hand från det fasta sortimentet, senast __SB_SV__, och visas bara som jämförelse. Har Systembolaget en annan flaskstorlek räknas priset om till samma mängd. Säljs varan i flak eller back, till exempel 24 burkar, gångras Systembolagets styckpris med antalet. Tryck på Systembolaget i en rad för att öppna varan där.",
   notesH:"Om priserna",
   notes:["Listan innehåller alla drycker som de tre butikerna visar på sina webbsidor. Samma vara i flera butiker visas på en rad. Varor som bara finns i en butik är också med.",
    "Varor paras ihop automatiskt på namn, storlek och alkoholhalt. Håll pekaren över ett pris för att se butikens eget produktnamn. Kontrollera gärna i butiken.",
@@ -247,7 +248,7 @@ const L={
   curL:"Währung",langL:"Sprache",ratesL:"Wechselkurse",menu:"Einstellungen",multi:"Mengenrabatte einrechnen (z. B. 3 für)",
   basketH:"Ihre Einkaufsliste",clear:"Warenkorb leeren",hint:"Der Warenkorb ist leer. Tippen Sie unten bei einem Getränk auf +, um es hinzuzufügen.",
   catH:"Alle Getränke",search:"Getränk, Marke oder Größe suchen, z. B. „tuborg 24“ oder „gin 1 l“",
-  all:"Alle",subL:"Sorte",allSub:"Alle Sorten",shopL:"Geschäft",allShops:"Alle Geschäfte",has:s=>`Erhältlich bei ${s}`,
+  all:"Alle",subL:"Sorte",allSub:"Alle Sorten",sizeL:"Größe je Flasche/Dose",allSize:"Alle Größen",shopL:"Geschäft",allShops:"Alle Geschäfte",has:s=>`Erhältlich bei ${s}`,
   sortL:"Sortieren",sorts:{price:"Niedrigster Preis",liter:"Literpreis",save:"Größter Preisunterschied",name:"Name"},
   multiOnly:"Nur Artikel, die es in mehreren Geschäften gibt",
   count:(n,m)=>`${n.toLocaleString("de-DE")} Getränke · ${m.toLocaleString("de-DE")} in mehreren Geschäften`,
@@ -274,7 +275,7 @@ const L={
   sbBasket:(n,x,s)=>`${n===1?"Derselbe Artikel kostet":`Dieselben ${n} Artikel kosten`} bei Systembolaget etwa <b>${x}</b>. Sie sparen auf Fehmarn etwa ${s}.`,
   sbBasketNo:(n,x)=>`${n===1?"Derselbe Artikel kostet":`Dieselben ${n} Artikel kosten`} bei Systembolaget etwa ${x}, also weniger als hier.`,
   sbMissing:n=>`${n} Artikel im Warenkorb ${n===1?"lässt":"lassen"} sich nicht mit Systembolaget vergleichen.`,
-  sbNote:"Systembolaget ist das staatliche Alkoholmonopol in Schweden. Die Preise wurden am __SB_DE__ von Hand aus dem festen Sortiment übernommen und dienen nur zum Vergleich. Hat Systembolaget eine andere Flaschengröße, wird der Preis auf dieselbe Menge umgerechnet.",
+  sbNote:"Systembolaget ist das staatliche Alkoholmonopol in Schweden. Die Preise wurden am __SB_DE__ von Hand aus dem festen Sortiment übernommen und dienen nur zum Vergleich. Hat Systembolaget eine andere Flaschengröße, wird der Preis auf dieselbe Menge umgerechnet. Bei Paletten oder Kästen, etwa 24 Dosen, wird der Einzelpreis von Systembolaget mit der Stückzahl multipliziert.",
   notesH:"Über die Preise",
   notes:["Die Liste enthält alle Getränke, die die drei Geschäfte auf ihren Websites zeigen. Derselbe Artikel in mehreren Geschäften steht in einer Zeile. Artikel, die es nur in einem Geschäft gibt, sind ebenfalls dabei.",
    "Artikel werden automatisch nach Name, Größe und Alkoholgehalt zusammengeführt. Halten Sie den Zeiger über einen Preis, um den Produktnamen des Geschäfts zu sehen. Prüfen Sie im Zweifel im Geschäft.",
@@ -290,7 +291,7 @@ const L={
   curL:"Valuta",langL:"Sprog",ratesL:"Valutakurser",menu:"Indstillinger",multi:"Medregn mængderabatter (f.eks. 3 for)",
   basketH:"Din indkøbsliste",clear:"Tøm kurven",hint:"Kurven er tom. Tryk + ved en drik i listen nedenfor for at lægge den i kurven.",
   catH:"Alle drikkevarer",search:"Søg drik, mærke eller størrelse, f.eks. ”tuborg 24” eller ”gin 1 l”",
-  all:"Alle",subL:"Type",allSub:"Alle typer",shopL:"Butik",allShops:"Alle butikker",has:s=>`Findes hos ${s}`,
+  all:"Alle",subL:"Type",allSub:"Alle typer",sizeL:"Størrelse pr. flaske/dåse",allSize:"Alle størrelser",shopL:"Butik",allShops:"Alle butikker",has:s=>`Findes hos ${s}`,
   sortL:"Sortér",sorts:{price:"Laveste pris",liter:"Literpris",save:"Største prisforskel",name:"Navn"},
   multiOnly:"Kun varer, der findes i flere butikker",
   count:(n,m)=>`${n.toLocaleString("da-DK")} drikkevarer · ${m.toLocaleString("da-DK")} findes i flere butikker`,
@@ -317,7 +318,7 @@ const L={
   sbBasket:(n,x,s)=>`${n===1?"Den samme vare koster":`De samme ${n} varer koster`} ca. <b>${x}</b> i Systembolaget. Du sparer ca. ${s} på Fehmarn.`,
   sbBasketNo:(n,x)=>`${n===1?"Den samme vare koster":`De samme ${n} varer koster`} ca. ${x} i Systembolaget, altså mindre end her.`,
   sbMissing:n=>`${n} ${n===1?"vare":"varer"} i kurven kan ikke sammenlignes med Systembolaget.`,
-  sbNote:"Systembolaget er det svenske statslige alkoholmonopol. Priserne er hentet manuelt fra det faste sortiment, senest __SB_DA__, og vises kun til sammenligning. Har Systembolaget en anden flaskestørrelse, omregnes prisen til samme mængde.",
+  sbNote:"Systembolaget er det svenske statslige alkoholmonopol. Priserne er hentet manuelt fra det faste sortiment, senest __SB_DA__, og vises kun til sammenligning. Har Systembolaget en anden flaskestørrelse, omregnes prisen til samme mængde. Sælges varen som ramme eller kasse, f.eks. 24 dåser, ganges Systembolagets stykpris med antallet.",
   notesH:"Om priserne",
   notes:["Listen indeholder alle drikkevarer, som de tre butikker viser på deres hjemmesider. Den samme vare i flere butikker vises på én linje. Varer, der kun findes i én butik, er også med.",
    "Varer parres automatisk på navn, størrelse og alkoholprocent. Hold markøren over en pris for at se butikkens eget varenavn. Tjek gerne i butikken.",
@@ -333,7 +334,7 @@ const L={
   curL:"Valuta",langL:"Språk",ratesL:"Valutakurser",menu:"Innstillinger",multi:"Regn med mengderabatter (f.eks. 3 for)",
   basketH:"Din handleliste",clear:"Tøm handlekurven",hint:"Handlekurven er tom. Trykk + ved en drikk i listen nedenfor for å legge den til.",
   catH:"All drikke",search:"Søk drikke, merke eller størrelse, f.eks. ”tuborg 24” eller ”gin 1 l”",
-  all:"Alle",subL:"Type",allSub:"Alle typer",shopL:"Butikk",allShops:"Alle butikker",has:s=>`Finnes hos ${s}`,
+  all:"Alle",subL:"Type",allSub:"Alle typer",sizeL:"Størrelse per flaske/boks",allSize:"Alle størrelser",shopL:"Butikk",allShops:"Alle butikker",has:s=>`Finnes hos ${s}`,
   sortL:"Sorter",sorts:{price:"Laveste pris",liter:"Literpris",save:"Største prisforskjell",name:"Navn"},
   multiOnly:"Bare varer som finnes i flere butikker",
   count:(n,m)=>`${n.toLocaleString("nb-NO")} drikkevarer · ${m.toLocaleString("nb-NO")} finnes i flere butikker`,
@@ -360,7 +361,7 @@ const L={
   sbBasket:(n,x,s)=>`${n===1?"Den samme varen koster":`De samme ${n} varene koster`} omtrent <b>${x}</b> på Vinmonopolet. Du sparer omtrent ${s} på Fehmarn.`,
   sbBasketNo:(n,x)=>`${n===1?"Den samme varen koster":`De samme ${n} varene koster`} omtrent ${x} på Vinmonopolet, altså mindre enn her.`,
   sbMissing:n=>`${n} ${n===1?"vare":"varer"} i handlekurven kan ikke sammenlignes med Vinmonopolet.`,
-  sbNote:"Vinmonopolets priser er hentet manuelt fra <a href=\"https://www.vinmonopolet.no\" target=\"_blank\" rel=\"noopener\">vinmonopolet.no</a>, sist __VM_NO__, og vises bare til sammenligning. Øl over 4,7 % selges bare på Vinmonopolet, svakere øl finnes i dagligvare. Har Vinmonopolet en annen flaskestørrelse, regnes prisen om til samme mengde. Trykk på Vinmonopolet i en rad for å åpne varen der.",
+  sbNote:"Vinmonopolets priser er hentet manuelt fra <a href=\"https://www.vinmonopolet.no\" target=\"_blank\" rel=\"noopener\">vinmonopolet.no</a>, sist __VM_NO__, og vises bare til sammenligning. Øl over 4,7 % selges bare på Vinmonopolet, svakere øl finnes i dagligvare. Har Vinmonopolet en annen flaskestørrelse, regnes prisen om til samme mengde. Selges varen som brett eller kasse, for eksempel 24 bokser, ganges Vinmonopolets stykkpris med antallet. Trykk på Vinmonopolet i en rad for å åpne varen der.",
   notesH:"Om prisene",
   notes:["Listen inneholder all drikke som de tre butikkene viser på nettsidene sine. Samme vare i flere butikker vises på én linje. Varer som bare finnes i én butikk, er også med.",
    "Varer pares automatisk på navn, størrelse og alkoholprosent. Hold pekeren over en pris for å se butikkens eget produktnavn. Sjekk gjerne i butikken.",
@@ -405,7 +406,7 @@ function pickLang(){const s=store.get("fp-lang");if(s&&L[s])return s;
   for(const x of ls){const r=byRegion[(x.split("-")[1]||"")];if(r)return r}
   return "sv"}
 let lang=pickLang();const T=()=>L[lang];
-let st={cat:"all",sub:"all",shop:"all",sort:"price",multiOnly:false,q:"",shown:PAGE};
+let st={cat:"all",sub:"all",size:"all",shop:"all",sort:"price",multiOnly:false,q:"",shown:PAGE};
 try{Object.assign(st,JSON.parse(store.get("fp-filters")||"{}"),{q:"",shown:PAGE})}catch(e){}
 let basket={};try{const b=JSON.parse(store.get("fp-basket")||"{}");for(const k in b)if(byKey.has(k)&&b[k]>0)basket[k]=b[k]}catch(e){}
 $("cur").value=store.get("fp-cur")||T().cur;
@@ -425,7 +426,7 @@ function vol(v){if(!v)return "";return v<1?(Math.round(v*1000)/10).toLocaleStrin
 function minEff(g){return Math.min(...g.sh.map(id=>effUnit(g,id)))}
 // reference (Systembolaget / Vinmonopolet) price for the same amount as the Fehmarn product, in the shown currency; null if sizes are unknown
 // sizes more than 2.5× apart (miniature vs bottle, bag-in-box vs bottle) are not compared
-function sbEq(g){const e=g[R()];if(!(e&&g.v&&e[7]))return null;const r=e[7]/g.v;return r>2.5||r<0.4?null:conv(e[0]/e[7]*g.v,REFS[R()].cur)}
+function sbEq(g){const e=g[R()];if(!(e&&g.v&&e[7]))return null;const r=e[7]/unitL(g);return r>2.5||r<0.4?null:conv(e[0]/e[7]*g.v,REFS[R()].cur)}
 function sbSave(g){const x=sbEq(g);return x==null?-Infinity:x-minEff(g)}
 function spread(g){if(g.sh.length<2)return -1;const u=g.sh.map(id=>effUnit(g,id));return Math.max(...u)-Math.min(...u)}
 
@@ -460,6 +461,8 @@ function renderStatic(){
   $("q").placeholder=t.search;$("q").setAttribute("aria-label",t.catH);
   $("shop").innerHTML=`<option value="all">${t.allShops}</option>`+STORES.map(s=>`<option value="${s.id}">${t.has(s.name)}</option>`).join("");
   $("shop").value=st.shop;
+  $("size").innerHTML=`<option value="all">${t.allSize}</option>`+SIZES.map(z=>`<option value="${z[0]}">${sizeLabel(z)}</option>`).join("");
+  $("size").value=st.size;
   $("sort").innerHTML=Object.entries(hasRef()?{...t.sorts,sb:t.sbSort}:t.sorts).map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
   $("sort").value=st.sort;$("multiOnly").checked=st.multiOnly;
   $("notes").innerHTML=t.notes.slice(0,-1).concat(hasRef()?[t.sbNote]:[],t.notes.slice(-1)).map(n=>`<li>${n}</li>`).join("");
@@ -474,9 +477,14 @@ function renderChips(){
   $("sub").innerHTML=`<option value="all">${t.allSub}</option>`+subs.map(s=>`<option value="${s}">${t.subs[s]}</option>`).join("");
   $("sub").value=st.sub;
 }
+// size of one bottle/can in cl; a 24-pack of 33 cl counts as 33 cl
+const SIZES=[["s35",0,35],["s50",36,50],["s69",51,69],["s99",70,99],["s150",100,150],["s151",151,1e9]];
+const unitL=g=>g.v/(g.u||1),unitCl=g=>Math.round(unitL(g)*100);
+const sizeLabel=([,a,b])=>a===0?`≤ ${b} cl`:b>1e8?`≥ ${a} cl`:`${a}–${b} cl`;
+function sizeOk(g){if(st.size==="all")return true;const z=SIZES.find(x=>x[0]===st.size);if(!z||!g.v)return !z;const c=unitCl(g);return c>=z[1]&&c<=z[2]}
 function filtered(){
   const words=fold(st.q).split(/\s+/).filter(Boolean);
-  let r=D.filter(g=>(st.cat==="all"||g.c===st.cat)&&(st.sub==="all"||g.s===st.sub)&&(st.shop==="all"||g[st.shop])&&(!st.multiOnly||g.sh.length>1)&&words.every(w=>g.t.includes(w)));
+  let r=D.filter(g=>(st.cat==="all"||g.c===st.cat)&&(st.sub==="all"||g.s===st.sub)&&(st.shop==="all"||g[st.shop])&&sizeOk(g)&&(!st.multiOnly||g.sh.length>1)&&words.every(w=>g.t.includes(w)));
   const by={
     price:(a,b)=>minEff(a)-minEff(b),
     liter:(a,b)=>(a.v?minEff(a)/a.v:Infinity)-(b.v?minEff(b)/b.v:Infinity),
@@ -501,7 +509,9 @@ function sbCell(g){
   if(!e)return `<div class="pc sb na"><span class="sl">${t.sbName}</span><span class="v">–</span></div>`;
   const eq=sbEq(g),sub=[];let v,note="",cls="";
   if(eq!=null){v=fmt(eq);
-    if(Math.abs(e[7]-g.v)/g.v>0.03)sub.push(t.sbConv(vol(e[7]),fmtOrig(e[0],rc)));
+    const n=g.u||1,same=Math.abs(e[7]-unitL(g))/unitL(g)<=0.03;
+    if(n>1)sub.push(`${n} × ${fmt(eq/n)}`);
+    if(!same)sub.push(t.sbConv(vol(e[7]),fmtOrig(e[0],rc)));
     else if($("cur").value!==rc)sub.push(`${fmtOrig(e[0],rc)} ${t.inStore}`);
     const p=Math.round((1-minEff(g)/eq)*100);
     if(p>0){note=t.sbCheaper(p);cls="good"}else if(p<0){note=t.sbDearer(-p);cls="bad"}
@@ -578,7 +588,7 @@ document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden){menu(false);$("menuBtn").focus()}});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.cat=b.dataset.cat;st.sub="all";st.shown=PAGE;saveFilters();renderChips();renderRows()});
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=$("q").value;st.shown=PAGE;renderRows()},120)});
-[["sub","sub"],["shop","shop"],["sort","sort"]].forEach(([id,k])=>$(id).addEventListener("input",()=>{st[k]=$(id).value;st.shown=PAGE;saveFilters();renderRows()}));
+[["sub","sub"],["size","size"],["shop","shop"],["sort","sort"]].forEach(([id,k])=>$(id).addEventListener("input",()=>{st[k]=$(id).value;st.shown=PAGE;saveFilters();renderRows()}));
 $("multiOnly").addEventListener("input",()=>{st.multiOnly=$("multiOnly").checked;st.shown=PAGE;saveFilters();renderRows()});
 $("more").addEventListener("click",()=>{st.shown+=PAGE*2;renderRows()});
 $("cur").addEventListener("input",()=>{store.set("fp-cur",$("cur").value);renderRows();renderBasket()});

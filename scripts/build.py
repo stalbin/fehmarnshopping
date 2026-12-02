@@ -33,6 +33,17 @@ def volume_from_text(t):
         return v * {"cl": .01, "ml": .001}.get(u, 1)
     return None
 
+PACK = [re.compile(r"(\d+)\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:cl|ml|l)\b"),
+        re.compile(r"\b(?:bricka|platta|fack|kartong|karton|tray|kasse|kasten)\s*(\d+)\b"),
+        re.compile(r"\b(\d+)\s*(?:-?pack|burkar|flaskor|daser|dosen|flaschen|stk)\b")]
+def pack_count(t):
+    """Number of cans/bottles in a pack (24 x 33 cl -> 24), 1 for a single item."""
+    t = fold(t)
+    for p in PACK:
+        m = p.search(t)
+        if m and 1 < int(m.group(1)) <= 48: return int(m.group(1))
+    return 1
+
 STOP = set("""
 torr torrt torra rott rod rot rodvin vitt vit hvid hvidvin rose rosevin mousserande sparkling sot sott halvtorr halvsot medium
 vin wine wein dry sweet red white l cl ml liter flaska fl ds burk burkar daase dase dose dosen bricka kartong tray pack st stk a x och og and the
@@ -313,7 +324,8 @@ def sb_entry(s):
 out = []
 for g in groups:
     lead = g.get("B") or g.get("N") or g.get("C")
-    out.append({"c": lead["cat"], "s": lead["sub"], "v": lead["vol"] or 0,
+    n = pack_count(lead["name"]) if lead["vol"] else 1
+    out.append({"c": lead["cat"], "s": lead["sub"], "v": lead["vol"] or 0, **({"u": n} if n > 1 else {}),
                 **{k: (sb_entry(v) if k in ("S", "V") else entry(v)) for k, v in g.items()}})
 stats = defaultdict(int)
 for g in groups: stats[len([k for k in g if k not in ("S", "V")])] += 1
