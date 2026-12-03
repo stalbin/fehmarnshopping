@@ -381,13 +381,15 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const fold=s=>s.toLowerCase().replace(/ø/g,"o").replace(/æ/g,"ae").replace(/å/g,"a").replace(/ß/g,"ss").normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/,/g,".");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+const words=s=>" "+fold(s).replace(/[^a-z0-9.]+/g," ").trim()+" ";
 // prepare groups
 const byKey=new Map();
 D.forEach(g=>{
   const lead=g.B||g.N||g.C;
   g.n=lead[5];g.sh=STORES.filter(s=>g[s.id]).map(s=>s.id);
   g.k=(g.B?"B":g.N?"N":"C")+":"+g.n;
-  g.t=fold(g.sh.map(id=>g[id][5]).join(" ")+" "+(g.v?String(g.v):""));
+  // searchable words: every shop's name for it, the shop names, and its kind in all four languages
+  g.t=words(g.sh.map(id=>g[id][5]+" "+STORES.find(s=>s.id===id).name).join(" ")+" "+Object.values(L).map(l=>l.cats[g.c]+" "+(l.subs[g.s]||"")).join(" "));
   byKey.set(g.k,g);
 });
 const hasN=D.some(g=>g.N);
@@ -482,9 +484,19 @@ const SIZES=[["s35",0,35],["s50",36,50],["s69",51,69],["s99",70,99],["s150",100,
 const unitL=g=>g.v/(g.u||1),unitCl=g=>Math.round(unitL(g)*100);
 const sizeLabel=([,a,b])=>a===0?`≤ ${b} cl`:b>1e8?`≥ ${a} cl`:`${a}–${b} cl`;
 function sizeOk(g){if(st.size==="all")return true;const z=SIZES.find(x=>x[0]===st.size);if(!z||!g.v)return !z;const c=unitCl(g);return c>=z[1]&&c<=z[2]}
+// a search is words plus sizes: "gin 70 cl", "whisky 0,7", "tuborg 24".
+// Words match the start of a word in the name (short ones the whole word); a size matches one bottle/can or the whole pack.
+function parseQuery(q){
+  let t=fold(q);const sizes=[];
+  t=t.replace(/(\d+(?:\.\d+)?)\s*(cl|ml|liter|litre|l)\b/g,(m,n,u)=>{sizes.push(+n*({cl:.01,ml:.001}[u]||1));return " "});
+  t=t.replace(/(^|\s)(\d*\.\d+)(?=\s|$)/g,(m,a,n)=>{if(+n>0&&+n<10)sizes.push(+n);return " "});
+  return{w:t.replace(/[^a-z0-9.]+/g," ").trim().split(" ").filter(Boolean),sizes}}
+function matches(g,p){
+  return p.w.every(w=>g.t.includes(w.length<=2?" "+w+" ":" "+w))&&
+    p.sizes.every(x=>g.v&&(Math.abs(unitL(g)-x)/x<0.03||Math.abs(g.v-x)/x<0.03))}
 function filtered(){
-  const words=fold(st.q).split(/\s+/).filter(Boolean);
-  let r=D.filter(g=>(st.cat==="all"||g.c===st.cat)&&(st.sub==="all"||g.s===st.sub)&&(st.shop==="all"||g[st.shop])&&sizeOk(g)&&(!st.multiOnly||g.sh.length>1)&&words.every(w=>g.t.includes(w)));
+  const p=parseQuery(st.q);
+  let r=D.filter(g=>(st.cat==="all"||g.c===st.cat)&&(st.sub==="all"||g.s===st.sub)&&(st.shop==="all"||g[st.shop])&&sizeOk(g)&&(!st.multiOnly||g.sh.length>1)&&matches(g,p));
   const by={
     price:(a,b)=>minEff(a)-minEff(b),
     liter:(a,b)=>(a.v?minEff(a)/a.v:Infinity)-(b.v?minEff(b)/b.v:Infinity),
@@ -521,7 +533,7 @@ function sbCell(g){
 }
 function rowHTML(g){
   const t=T(),q=basket[g.k]||0,m=minEff(g);
-  const meta=[t.subs[g.s]||t.cats[g.c],vol(g.v),g.v?`${t.from} ${fmt(m/g.v)}${t.perL}`:""].filter(Boolean).join(" · ");
+  const meta=[t.subs[g.s]||t.cats[g.c],g.u>1?`${g.u} × ${vol(unitCl(g)/100)}`:vol(g.v),g.v?`${t.from} ${fmt(m/g.v)}${t.perL}`:""].filter(Boolean).join(" · ");
   return `<div class="row${q?" inbasket":""}"><div class="info"><div class="prod">${esc(g.n)}</div><div class="meta">${meta}</div></div>${
     STORES.map(s=>priceCell(g,s,g.sh.length>1&&g[s.id]&&Math.abs(effUnit(g,s.id)-m)<0.005)).join("")}${hasRef()?sbCell(g):""}
     <div class="qty"><button type="button" data-k="${esc(g.k)}" data-d="-1" aria-label="${t.rem}: ${esc(g.n)}">−</button><input type="number" min="0" step="1" value="${q}" data-k="${esc(g.k)}" aria-label="${t.qtyL}: ${esc(g.n)}"><button type="button" data-k="${esc(g.k)}" data-d="1" aria-label="${t.add}: ${esc(g.n)}">+</button></div></div>`;

@@ -16,32 +16,51 @@ def fold(s):
 def num(x):
     return float(x.replace(",", "."))
 
+def size_num(x):
+    """A size figure; "033" (as in 24x033l) means 0.33."""
+    return float("0." + x[1:]) if len(x) > 1 and x[0] == "0" and x[1].isdigit() else num(x)
+
 def volume_from_text(t):
     """Total volume in litres from a product text, or None."""
     t = fold(t)
     m = re.search(r"(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*(cl|ml|l)\b", t)
     if m:
-        n, v, u = int(m.group(1)), num(m.group(2)), m.group(3)
+        n, v, u = int(m.group(1)), size_num(m.group(2)), m.group(3)
         return n * v * {"cl": .01, "ml": .001, "l": 1}[u]
     m = re.search(r"(?:bricka|kartong|tray|pack|forpackning|24-pack|pack)\s*(\d+)\s*\(?\s*(\d+(?:[.,]\d+)?)\s*(cl|ml|l)", t)
     if m:
-        n, v, u = int(m.group(1)), num(m.group(2)), m.group(3)
+        n, v, u = int(m.group(1)), size_num(m.group(2)), m.group(3)
         return n * v * {"cl": .01, "ml": .001, "l": 1}[u]
     m = re.search(r"(\d+(?:[.,]\d+)?)\s*(cl|ml|liter|litre|l)\b\.?", t)
     if m:
-        v, u = num(m.group(1)), m.group(2)
+        v, u = size_num(m.group(1)), m.group(2)
         return v * {"cl": .01, "ml": .001}.get(u, 1)
     return None
 
-PACK = [re.compile(r"(\d+)\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:cl|ml|l)\b"),
-        re.compile(r"\b(?:bricka|platta|fack|kartong|karton|tray|kasse|kasten)\s*(\d+)\b"),
-        re.compile(r"\b(\d+)\s*(?:-?pack|burkar|flaskor|daser|dosen|flaschen|stk)\b")]
-def pack_count(t):
-    """Number of cans/bottles in a pack (24 x 33 cl -> 24), 1 for a single item."""
-    t = fold(t)
-    for p in PACK:
-        m = p.search(t)
-        if m and 1 < int(m.group(1)) <= 48: return int(m.group(1))
+SIZE_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(cl|ml|liter|litre|l)\b")
+PACK_RE = [re.compile(r"(\d+)\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:cl|ml|l)\b"),
+           re.compile(r"\b(?:bricka|platta|fack|kartong|karton|tray|kasse|kasten|kiste|pack)\s*(\d+)\b"),
+           re.compile(r"\b(\d+)\s*(?:-?pack|st\b\.?|stk|burkar|flaskor|daser|dosen|flaschen)")]
+def pack_count(names, vol):
+    """Cans/bottles in a pack. 1) a count written in a name (24 x 33 cl, BRICKA 24, 6 st.);
+    2) a name that states the whole volume (3l BIB) means a single item;
+    3) else the total volume divided by a can size in a name (7.92 l and "0,33 l" -> 24)."""
+    folded = [fold(t) for t in names]
+    sizes = [size_num(m.group(1)) * {"cl": .01, "ml": .001}.get(m.group(2), 1) for t in folded for m in SIZE_RE.finditer(t)]
+    sizes = [u for u in sizes if u > 0]
+    whole = any(abs(u - vol) / vol < 0.03 for u in sizes)
+    for t in folded:
+        for p in PACK_RE:
+            m = p.search(t)
+            if not (m and 1 < int(m.group(1)) <= 48): continue
+            n = int(m.group(1))
+            # "KARTONG 4 (3L BIB)" priced as one 3 l box: the count is not what the price covers
+            if whole and not any(abs(n * u - vol) / vol < 0.1 for u in sizes): continue
+            return n
+    if whole: return 1
+    for u in sizes:
+        n = vol / u; r = round(n)
+        if 2 <= r <= 48 and abs(n - r) / r < 0.03: return r
     return 1
 
 STOP = set("""
@@ -324,7 +343,7 @@ def sb_entry(s):
 out = []
 for g in groups:
     lead = g.get("B") or g.get("N") or g.get("C")
-    n = pack_count(lead["name"]) if lead["vol"] else 1
+    n = pack_count([v["name"] for k, v in g.items() if k not in ("S", "V")], lead["vol"]) if lead["vol"] else 1
     out.append({"c": lead["cat"], "s": lead["sub"], "v": lead["vol"] or 0, **({"u": n} if n > 1 else {}),
                 **{k: (sb_entry(v) if k in ("S", "V") else entry(v)) for k, v in g.items()}})
 stats = defaultdict(int)
