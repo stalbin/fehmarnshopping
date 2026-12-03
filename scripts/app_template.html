@@ -212,7 +212,7 @@ const L={
   more:n=>`Visa fler (${n.toLocaleString("sv-SE")} kvar)`,none:"Inga drycker matchar sökningen.",
   cats:{ol:"Öl",cider:"Cider",lask:"Läsk & vatten",vin:"Vin",sprit:"Sprit & likör"},
   subs:{ol:"Öl",cider:"Cider",lask:"Läsk",vatten:"Vatten",energi:"Energidryck",mixer:"Mixers & sirap",rott:"Rött vin",vitt:"Vitt vin",rose:"Rosé",mouss:"Mousserande",stark:"Starkvin & portvin",whisky:"Whisky",gin:"Gin",vodka:"Vodka",rom:"Rom",cognac:"Cognac & brandy",akvavit:"Akvavit & snaps",tequila:"Tequila",likor:"Likör & bitter",ovr:"Övrigt"},
-  ferry:"Puttgarden, vid färjeläget",best:"Billigast",inStore:"i butiken",ord:"Ord.",perL:"/l",from:"från",
+  ferry:"Puttgarden, vid färjeläget",best:"Billigast",bestN:n=>`Billigast vid ${n} st`,each:"/st",inStore:"i butiken",ord:"Ord.",perL:"/l",from:"från",
   gap:n=>`${n} ${n===1?"vara":"varor"} i korgen finns inte här`,
   win:x=>`Billigast · sparar ${x} mot dyraste`,more2:x=>`+ ${x} mot billigast`,
   listH:"Köp varje vara där den är billigast",nothing:"Inget att köpa här",
@@ -255,7 +255,7 @@ const L={
   more:n=>`Mehr anzeigen (noch ${n.toLocaleString("de-DE")})`,none:"Keine Getränke passen zur Suche.",
   cats:{ol:"Bier",cider:"Cider",lask:"Softdrinks & Wasser",vin:"Wein",sprit:"Spirituosen & Likör"},
   subs:{ol:"Bier",cider:"Cider",lask:"Softdrinks",vatten:"Wasser",energi:"Energydrinks",mixer:"Mixer & Sirup",rott:"Rotwein",vitt:"Weißwein",rose:"Rosé",mouss:"Schaumwein",stark:"Likörwein & Portwein",whisky:"Whisky",gin:"Gin",vodka:"Wodka",rom:"Rum",cognac:"Cognac & Brandy",akvavit:"Aquavit & Schnaps",tequila:"Tequila",likor:"Likör & Bitter",ovr:"Sonstiges"},
-  ferry:"Puttgarden, am Fährhafen",best:"Am günstigsten",inStore:"im Geschäft",ord:"Normal",perL:"/l",from:"ab",
+  ferry:"Puttgarden, am Fährhafen",best:"Am günstigsten",bestN:n=>`Am günstigsten ab ${n} Stück`,each:"/Stk.",inStore:"im Geschäft",ord:"Normal",perL:"/l",from:"ab",
   gap:n=>`${n} Artikel im Warenkorb gibt es hier nicht`,
   win:x=>`Am günstigsten · spart ${x} gegenüber dem teuersten`,more2:x=>`+ ${x} gegenüber dem günstigsten`,
   listH:"Jeden Artikel dort kaufen, wo er am günstigsten ist",nothing:"Hier nichts zu kaufen",
@@ -298,7 +298,7 @@ const L={
   more:n=>`Vis flere (${n.toLocaleString("da-DK")} tilbage)`,none:"Ingen drikkevarer matcher søgningen.",
   cats:{ol:"Øl",cider:"Cider",lask:"Sodavand & vand",vin:"Vin",sprit:"Spiritus & likør"},
   subs:{ol:"Øl",cider:"Cider",lask:"Sodavand",vatten:"Vand",energi:"Energidrik",mixer:"Mixere & sirup",rott:"Rødvin",vitt:"Hvidvin",rose:"Rosé",mouss:"Mousserende",stark:"Hedvin & portvin",whisky:"Whisky",gin:"Gin",vodka:"Vodka",rom:"Rom",cognac:"Cognac & brandy",akvavit:"Akvavit & snaps",tequila:"Tequila",likor:"Likør & bitter",ovr:"Øvrigt"},
-  ferry:"Puttgarden, ved færgelejet",best:"Billigst",inStore:"i butikken",ord:"Norm.",perL:"/l",from:"fra",
+  ferry:"Puttgarden, ved færgelejet",best:"Billigst",bestN:n=>`Billigst ved ${n} stk.`,each:"/stk.",inStore:"i butikken",ord:"Norm.",perL:"/l",from:"fra",
   gap:n=>`${n} ${n===1?"vare":"varer"} i kurven findes ikke her`,
   win:x=>`Billigst · sparer ${x} i forhold til dyreste`,more2:x=>`+ ${x} i forhold til billigst`,
   listH:"Køb hver vare der, hvor den er billigst",nothing:"Intet at købe her",
@@ -341,7 +341,7 @@ const L={
   more:n=>`Vis flere (${n.toLocaleString("nb-NO")} igjen)`,none:"Ingen drikkevarer passer til søket.",
   cats:{ol:"Øl",cider:"Cider",lask:"Brus & vann",vin:"Vin",sprit:"Brennevin & likør"},
   subs:{ol:"Øl",cider:"Cider",lask:"Brus",vatten:"Vann",energi:"Energidrikk",mixer:"Miksere & sirup",rott:"Rødvin",vitt:"Hvitvin",rose:"Rosé",mouss:"Musserende",stark:"Hetvin & portvin",whisky:"Whisky",gin:"Gin",vodka:"Vodka",rom:"Rom",cognac:"Konjakk & brandy",akvavit:"Akevitt & snaps",tequila:"Tequila",likor:"Likør & bitter",ovr:"Annet"},
-  ferry:"Puttgarden, ved fergeleiet",best:"Billigst",inStore:"i butikken",ord:"Ord.",perL:"/l",from:"fra",
+  ferry:"Puttgarden, ved fergeleiet",best:"Billigst",bestN:n=>`Billigst ved ${n} stk.`,each:"/stk.",inStore:"i butikken",ord:"Ord.",perL:"/l",from:"fra",
   gap:n=>`${n} ${n===1?"vare":"varer"} i handlekurven finnes ikke her`,
   win:x=>`Billigst · sparer ${x} mot dyreste`,more2:x=>`+ ${x} mot billigst`,
   listH:"Kjøp hver vare der den er billigst",nothing:"Ingenting å kjøpe her",
@@ -418,10 +418,12 @@ function rates(){return{EUR:1,DKK:+$("rateDKK").value||7.46,SEK:+$("rateSEK").va
 function conv(v,from){const r=rates();return v/r[from]*r[$("cur").value]}
 function unit(g,id){return conv(g[id][0],CUR[id])}
 function lineCost(g,id,q){const e=g[id];if(!q)return 0;
-  if($("multi").checked&&e[2]>1&&q>=e[2]){const n=Math.floor(q/e[2]);return conv(n*e[3]+(q-n*e[2])*e[0],CUR[id])}
+  if($("multi").checked&&e[2]>1&&q>=e[2]&&e[3]/e[2]<e[0]){const n=Math.floor(q/e[2]);return conv(n*e[3]+(q-n*e[2])*e[0],CUR[id])}
   return conv(q*e[0],CUR[id])}
 // effective unit price used for "cheapest": honour a multibuy deal when it is on
-function effUnit(g,id){const e=g[id];return $("multi").checked&&e[2]>1?conv(e[3]/e[2],CUR[id]):unit(g,id)}
+// (a deal that is dearer per item than the single price is ignored)
+function dealUnit(g,id){const e=g[id];return e[2]>1&&e[3]>0?conv(e[3]/e[2],CUR[id]):Infinity}
+function effUnit(g,id){return $("multi").checked?Math.min(unit(g,id),dealUnit(g,id)):unit(g,id)}
 function fmt(v){const c=$("cur").value;return v.toLocaleString(T().loc,{minimumFractionDigits:2,maximumFractionDigits:2})+(c==="EUR"?" €":" "+c)}
 function fmtOrig(v,c){return v.toLocaleString(T().loc,{minimumFractionDigits:2,maximumFractionDigits:2})+(c==="EUR"?" €":" "+c)}
 function vol(v){if(!v)return "";return v<1?(Math.round(v*1000)/10).toLocaleString(T().loc)+" cl":(Math.round(v*1000)/1000).toLocaleString(T().loc)+" l"}
@@ -509,12 +511,13 @@ function priceCell(g,s,best){
   const t=T(),e=g[s.id];
   if(!e)return `<div class="pc na"><span class="sl">${s.name}</span><span class="v">–</span></div>`;
   const c=CUR[s.id],note=[];
-  if(e[2]>1)note.push(t.multiN(e[2],fmtOrig(e[3],c)));
+  const deal=dealUnit(g,s.id),viaDeal=best&&$("multi").checked&&deal<unit(g,s.id);
+  if(e[2]>1)note.push(`${t.multiN(e[2],fmtOrig(e[3],c))} (${fmt(deal)}${t.each})`);
   if(/^max\d+/.test(e[4]))note.push(t.max(e[4].slice(3)));
   if(e[4]==="te")note.push(t.te);
   const orig=$("cur").value!==c?`<span class="orig">${fmtOrig(e[0],c)} ${t.inStore}</span>`:"";
   const u=link(g,s.id);
-  return `<div class="pc${best?" best":""}" title="${esc(s.name+": "+e[5])}">${u?`<a class="sl" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(t.open(s.name)+": "+e[5])}">${s.name} ↗</a>`:`<span class="sl">${s.name}</span>`}<span class="v">${fmt(unit(g,s.id))}</span>${best?`<span class="pill">${t.best}</span>`:""}${orig}${e[1]?`<span class="orig">${t.ord} ${fmtOrig(e[1],c)}</span>`:""}${note.length?`<span class="note">${note.join(" · ")}</span>`:""}</div>`;
+  return `<div class="pc${best?" best":""}" title="${esc(s.name+": "+e[5])}">${u?`<a class="sl" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(t.open(s.name)+": "+e[5])}">${s.name} ↗</a>`:`<span class="sl">${s.name}</span>`}<span class="v">${fmt(unit(g,s.id))}</span>${best?`<span class="pill">${viaDeal?t.bestN(e[2]):t.best}</span>`:""}${orig}${e[1]?`<span class="orig">${t.ord} ${fmtOrig(e[1],c)}</span>`:""}${note.length?`<span class="note">${note.join(" · ")}</span>`:""}</div>`;
 }
 function sbCell(g){
   const t=T(),e=g[R()],rc=REFS[R()].cur;
