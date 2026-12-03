@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.stalbin.fehmarnshopping",
+    "sha256_cert_fingerprints": ["CF:70:7E:4E:1F:A6:F4:B8:8D:96:D9:04:73:03:FC:A5:84:04:D5:A2:F1:B7:16:E9:C8:13:77:7B:2C:F0:60:3F"]
+  }
+}]

@@ -35,16 +35,17 @@ jarsigner -verify "$SIGNED" >/dev/null && echo "Signed: android/$SIGNED"
 FP=$(keytool -exportcert -keystore "$KEY" -alias "$ALIAS" -storepass:env PW | sha256sum | cut -d' ' -f1 | tr a-f A-F | sed 's/../&:/g; s/:$//')
 unset PW
 mkdir -p ../assetlinks/.well-known
-cat > ../assetlinks/.well-known/assetlinks.json <<JSON
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "io.github.stalbin.fehmarnshopping",
-    "sha256_cert_fingerprints": ["$FP"]
-  }
-}]
-JSON
+# add the key to the list, keeping fingerprints already there (the debug key of test builds, Play's app-signing key)
+python3 -I - "$FP" ../assetlinks/.well-known/assetlinks.json <<'PY'
+import json, os, sys
+fp, path = sys.argv[1], sys.argv[2]
+data = json.load(open(path)) if os.path.exists(path) else [{
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {"namespace": "android_app", "package_name": "io.github.stalbin.fehmarnshopping", "sha256_cert_fingerprints": []}}]
+fps = data[0]["target"]["sha256_cert_fingerprints"]
+if fp not in fps: fps.append(fp)
+json.dump(data, open(path, "w"), indent=2)
+PY
 echo "Upload key fingerprint: $FP"
 echo "Wrote assetlinks/.well-known/assetlinks.json. After the first upload, also add the"
 echo "'App signing key' SHA-256 from Play Console (Test and release > App integrity) to that list."
