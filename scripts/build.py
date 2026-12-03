@@ -71,8 +71,10 @@ returglas pet bib bag box in travel edition specialerbjudande ks pk bk ps gl kar
 olika old ny new edition limited
 """.split())
 
+AGE = re.compile(r"\b(\d{1,2})\s*-?\s*(?:years?|yrs?|yo|y|ar|arig|ariga|ars|aar|arsgammal|jahre|j)\b(?:\s*(?:old|gammal))?")
 def tokens(name):
     t = fold(name)
+    t = AGE.sub(r" \1y ", t)   # 12y, 12 yo, 12-arig, 12 ar, 12 Years -> one word "12y"
     t = re.sub(r"\d+(?:[.,]\d+)?\s*%", " ", t)
     t = re.sub(r"\d+\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:cl|ml|l)\b", " ", t)
     t = re.sub(r"\d+(?:[.,]\d+)?\s*(?:cl|ml|liter|l)\b", " ", t)
@@ -260,7 +262,8 @@ single malt scotch irish cream tequila years year yo lager pilsner pils beer ol 
 reserve reserva rosso tinto pet kombipack multipack ekologisk eko oko bio cl bitter dram aquavit akvavit
 blandad skotsk irlandsk kanadensisk amerikansk ortlikor spritdryck lagerol
 akevitt sider brennevin vin rodvin hvitvin rosevin musserende boks flaske
-rosado rosato blanco bianco blanc rouge red white""".split())
+rosado rosato blanco bianco blanc rouge red white
+kentucky straight tennessee blended distillers distiller select selection gp present presentkartong presentask""".split())
 KIND = {"gin": "gin", "vodka": "vodka", "whisky": "whisky", "whiskey": "whisky", "bourbon": "whisky", "scotch": "whisky",
         "rum": "rum", "rom": "rum", "cognac": "cognac", "tequila": "tequila",
         "aquavit": "akv", "akvavit": "akv", "akevitt": "akv"}
@@ -292,7 +295,10 @@ def sb_sim(it, s):
     if s["fizz"] is not None and it["sub"] in ("rott", "vitt", "rose", "mouss") and s["fizz"] != (it["sub"] == "mouss"): return 0   # sparkling is not still
     j = len(A & B) / len(A | B)
     # every word that differs must be a plain description, so "Pinot Noir" never meets "Riesling"
-    if (A ^ B) - SB_IGN: return 0
+    # an age in the shop's name only is fine (Bushmills Original 5 YO = Bushmills Original); an age only the
+    # monopoly gives is fine up to 5 years (Kilbeggan 4 Years is the plain bottle) but not Loch Lomond 21; 12y vs 18y is caught by nums()
+    if {w for w in (A ^ B) - SB_IGN if not re.fullmatch(r"\d+y", w)}: return 0
+    if any(re.fullmatch(r"\d+y", w) and int(w[:-1]) > 5 for w in B - A): return 0
     # "Export" is often just a label (Norrlands Guld Export) but can be a different beer (Carlsberg Export): let the strength decide
     if "export" in A ^ B and not (s["abv"] and it["abv"]): return 0
     return j or 0.01

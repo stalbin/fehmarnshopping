@@ -103,6 +103,7 @@ Skriptet sparar sina framsteg i webbläsaren. Om sidan laddas om kan du klistra 
 - Vinets färg måste stämma, liksom om vinet är mousserande eller stilla.
 - Spritsorten måste stämma (rom är inte vodka).
 - Fristående nummer måste stämma (No.1 är inte No.3).
+- Åldern skrivs på många sätt (*12y*, *12 YO*, *12-årig*, *12 år*, *12 Years*) och räknas som samma ord. 12 år möter aldrig 18 år. Står åldern bara hos butiken går det bra (*Bushmills Original 5 YO* = *Bushmills Original*), men står den bara hos monopolet får den vara högst fem år, så vanlig *Loch Lomond* aldrig jämförs med *Loch Lomond 21 YO*.
 - Årgångar får skilja högst tre år. För colheita och vintage måste året vara exakt.
 
 Om monopolet har en annan flaskstorlek räknas priset om till samma mängd. Säljs varan på Fehmarn i flak eller back, till exempel 24 × 33 cl, jämförs en burk med monopolets styckpris, som sedan gångras med antalet. Är storlekarna mer än 2,5 gånger olika, som en miniatyr mot en flaska eller en bag-in-box mot en flaska, jämförs priserna inte alls.
