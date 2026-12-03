@@ -381,7 +381,8 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const fold=s=>s.toLowerCase().replace(/ø/g,"o").replace(/æ/g,"ae").replace(/å/g,"a").replace(/ß/g,"ss").normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/,/g,".");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-const words=s=>" "+fold(s).replace(/[^a-z0-9.]+/g," ").trim()+" ";
+// " word word " with a dot kept only inside a word (0.7, no.1), so "Gin." is the word "gin"
+const words=s=>" "+fold(s).replace(/[^a-z0-9.]+/g," ").replace(/\.(?=\s|$)|(^|\s)\./g,"$1").trim()+" ";
 // prepare groups
 const byKey=new Map();
 D.forEach(g=>{
@@ -487,18 +488,21 @@ const unitL=g=>g.v/(g.u||1),unitCl=g=>Math.round(unitL(g)*100);
 const sizeLabel=([,a,b])=>a===0?`≤ ${b} cl`:b>1e8?`≥ ${a} cl`:`${a}–${b} cl`;
 function sizeOk(g){if(st.size==="all")return true;const z=SIZES.find(x=>x[0]===st.size);if(!z||!g.v)return !z;const c=unitCl(g);return c>=z[1]&&c<=z[2]}
 // a search is words plus sizes: "gin 70 cl", "whisky 0,7", "tuborg 24".
-// Words match the start of a word in the name (short ones the whole word); a size matches one bottle/can or the whole pack.
+// Words must stand alone in the name: "gin" finds gin, not ginger or original. If nothing matches that way
+// (a word still being typed, "tubo"), words may match the start of a word instead. A size matches one bottle/can or the whole pack.
 function parseQuery(q){
   let t=fold(q);const sizes=[];
   t=t.replace(/(\d+(?:\.\d+)?)\s*(cl|ml|liter|litre|l)\b/g,(m,n,u)=>{sizes.push(+n*({cl:.01,ml:.001}[u]||1));return " "});
   t=t.replace(/(^|\s)(\d*\.\d+)(?=\s|$)/g,(m,a,n)=>{if(+n>0&&+n<10)sizes.push(+n);return " "});
-  return{w:t.replace(/[^a-z0-9.]+/g," ").trim().split(" ").filter(Boolean),sizes}}
-function matches(g,p){
-  return p.w.every(w=>g.t.includes(w.length<=2?" "+w+" ":" "+w))&&
+  return{w:words(t).trim().split(" ").filter(Boolean),sizes}}
+function matches(g,p,whole){
+  return p.w.every(w=>g.t.includes(whole||w.length<=2?" "+w+" ":" "+w))&&
     p.sizes.every(x=>g.v&&(Math.abs(unitL(g)-x)/x<0.03||Math.abs(g.v-x)/x<0.03))}
 function filtered(){
   const p=parseQuery(st.q);
-  let r=D.filter(g=>(st.cat==="all"||g.c===st.cat)&&(st.sub==="all"||g.s===st.sub)&&(st.shop==="all"||g[st.shop])&&sizeOk(g)&&(!st.multiOnly||g.sh.length>1)&&matches(g,p));
+  const base=D.filter(g=>(st.cat==="all"||g.c===st.cat)&&(st.sub==="all"||g.s===st.sub)&&(st.shop==="all"||g[st.shop])&&sizeOk(g)&&(!st.multiOnly||g.sh.length>1));
+  let r=base.filter(g=>matches(g,p,true));
+  if(!r.length&&p.w.length)r=base.filter(g=>matches(g,p,false));
   const by={
     price:(a,b)=>minEff(a)-minEff(b),
     liter:(a,b)=>(a.v?minEff(a)/a.v:Infinity)-(b.v?minEff(b)/b.v:Infinity),

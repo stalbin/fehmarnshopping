@@ -109,7 +109,7 @@ Om monopolet har en annan flaskstorlek räknas priset om till samma mängd. Säl
 
 I katalogen kan man filtrera på storlek per flaska eller burk: upp till 35 cl, 36–50, 51–69, 70–99, 100–150 och från 151 cl. Antalet burkar i ett flak räknas ut från totalvolymen och burkstorleken i någon av butikernas namn, eller läses direkt ur namnet (`pack_count` i `build.py`).
 
-Sökrutan matchar början av ord i alla butikers namn, butiksnamnet och sorten på alla fyra språken. Korta ord (högst två tecken) måste stämma helt. Storlekar som *70 cl*, *0,7* eller *1 l* jämförs med flaskans eller burkens storlek, så *gin 70 cl* hittar också gin som heter *0,7 l*.
+Sökrutan letar i alla butikers namn, butiksnamnet och sorten på alla fyra språken. Orden måste stå fritt, så *gin* hittar gin men inte *ginger* eller *original*. Ger det ingen träff alls, till exempel medan man skriver *tubo*, räcker det att ordet börjar så. Storlekar som *70 cl*, *0,7* eller *1 l* jämförs med flaskans eller burkens storlek, så *gin 70 cl* hittar också gin som heter *0,7 l*.
 
 Automatisk parning kan bli fel. Hovra över ett pris på sidan för att se butikens eget produktnamn.
 
