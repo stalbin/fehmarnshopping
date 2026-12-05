@@ -128,6 +128,13 @@ a.btn{text-decoration:none;display:inline-block}
 @media (max-width:520px){.rows.withsb .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){h1{font-size:1.9rem}.totals{grid-template-columns:1fr}.tot .sum{font-size:1.5rem}}
 @media (prefers-reduced-motion:no-preference){.tot{transition:background .2s,border-color .2s}}
+/* iPhone/iPad: Safari zooms in on any field under 16px, so fields get 16px there; no grey flash on tap */
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
+button,a,select,input{-webkit-tap-highlight-color:transparent}
+.ioshint{display:flex;gap:10px;align-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 14px;font-size:.9rem}
+.ioshint p{margin:0;flex:1;min-width:0}
+.ioshint svg{width:1.05em;height:1.05em;vertical-align:-.15em;color:var(--accent)}
+.ioshint button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
 </style>
 
 <div class="wrap">
@@ -159,6 +166,8 @@ a.btn{text-decoration:none;display:inline-block}
       <label class="check" for="multi"><input id="multi" type="checkbox" checked> <span data-t="multi"></span></label>
     </div>
   </header>
+
+  <div class="ioshint" id="ioshint" hidden><p id="ioshintT"></p><button type="button" id="ioshintX">×</button></div>
 
   <section class="basket">
     <div class="top"><h2 data-t="basketH"></h2><div class="acts"><button type="button" class="btn" id="copyAll" data-t="copyAll"></button><button type="button" class="btn" id="clear" data-t="clear"></button></div></div>
@@ -233,6 +242,7 @@ const L={
   sbBasketNo:(n,x)=>`${n===1?"Samma vara kostar":`Samma ${n} varor kostar`} ungefär ${x} på Systembolaget, alltså mindre än här.`,
   sbMissing:n=>`${n} ${n===1?"vara":"varor"} i korgen går inte att jämföra med Systembolaget.`,
   sbNote:"Systembolagets priser är hämtade för hand från det fasta sortimentet, senast __SB_SV__, och visas bara som jämförelse. Har Systembolaget en annan flaskstorlek räknas priset om till samma mängd. Säljs varan i flak eller back, till exempel 24 burkar, gångras Systembolagets styckpris med antalet. Tryck på Systembolaget i en rad för att öppna varan där.",
+  iosHint:"Lägg appen på hemskärmen: tryck på Dela <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> och välj <b>Lägg till på hemskärmen</b>.",close:"Stäng",
   notesH:"Om priserna",
   notes:["Listan innehåller alla drycker som de tre butikerna visar på sina webbsidor. Samma vara i flera butiker visas på en rad. Varor som bara finns i en butik är också med.",
    "Varor paras ihop automatiskt på namn, storlek och alkoholhalt. Håll pekaren över ett pris för att se butikens eget produktnamn. Kontrollera gärna i butiken.",
@@ -276,6 +286,7 @@ const L={
   sbBasketNo:(n,x)=>`${n===1?"Derselbe Artikel kostet":`Dieselben ${n} Artikel kosten`} bei Systembolaget etwa ${x}, also weniger als hier.`,
   sbMissing:n=>`${n} Artikel im Warenkorb ${n===1?"lässt":"lassen"} sich nicht mit Systembolaget vergleichen.`,
   sbNote:"Systembolaget ist das staatliche Alkoholmonopol in Schweden. Die Preise wurden am __SB_DE__ von Hand aus dem festen Sortiment übernommen und dienen nur zum Vergleich. Hat Systembolaget eine andere Flaschengröße, wird der Preis auf dieselbe Menge umgerechnet. Bei Paletten oder Kästen, etwa 24 Dosen, wird der Einzelpreis von Systembolaget mit der Stückzahl multipliziert.",
+  iosHint:"App auf den Home-Bildschirm legen: Tippe auf Teilen <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> und wähle <b>Zum Home-Bildschirm</b>.",close:"Schließen",
   notesH:"Über die Preise",
   notes:["Die Liste enthält alle Getränke, die die drei Geschäfte auf ihren Websites zeigen. Derselbe Artikel in mehreren Geschäften steht in einer Zeile. Artikel, die es nur in einem Geschäft gibt, sind ebenfalls dabei.",
    "Artikel werden automatisch nach Name, Größe und Alkoholgehalt zusammengeführt. Halten Sie den Zeiger über einen Preis, um den Produktnamen des Geschäfts zu sehen. Prüfen Sie im Zweifel im Geschäft.",
@@ -319,6 +330,7 @@ const L={
   sbBasketNo:(n,x)=>`${n===1?"Den samme vare koster":`De samme ${n} varer koster`} ca. ${x} i Systembolaget, altså mindre end her.`,
   sbMissing:n=>`${n} ${n===1?"vare":"varer"} i kurven kan ikke sammenlignes med Systembolaget.`,
   sbNote:"Systembolaget er det svenske statslige alkoholmonopol. Priserne er hentet manuelt fra det faste sortiment, senest __SB_DA__, og vises kun til sammenligning. Har Systembolaget en anden flaskestørrelse, omregnes prisen til samme mængde. Sælges varen som ramme eller kasse, f.eks. 24 dåser, ganges Systembolagets stykpris med antallet.",
+  iosHint:"Læg appen på hjemmeskærmen: tryk på Del <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> og vælg <b>Føj til hjemmeskærm</b>.",close:"Luk",
   notesH:"Om priserne",
   notes:["Listen indeholder alle drikkevarer, som de tre butikker viser på deres hjemmesider. Den samme vare i flere butikker vises på én linje. Varer, der kun findes i én butik, er også med.",
    "Varer parres automatisk på navn, størrelse og alkoholprocent. Hold markøren over en pris for at se butikkens eget varenavn. Tjek gerne i butikken.",
@@ -362,6 +374,7 @@ const L={
   sbBasketNo:(n,x)=>`${n===1?"Den samme varen koster":`De samme ${n} varene koster`} omtrent ${x} på Vinmonopolet, altså mindre enn her.`,
   sbMissing:n=>`${n} ${n===1?"vare":"varer"} i handlekurven kan ikke sammenlignes med Vinmonopolet.`,
   sbNote:"Vinmonopolets priser er hentet manuelt fra <a href=\"https://www.vinmonopolet.no\" target=\"_blank\" rel=\"noopener\">vinmonopolet.no</a>, sist __VM_NO__, og vises bare til sammenligning. Øl over 4,7 % selges bare på Vinmonopolet, svakere øl finnes i dagligvare. Har Vinmonopolet en annen flaskestørrelse, regnes prisen om til samme mengde. Selges varen som brett eller kasse, for eksempel 24 bokser, ganges Vinmonopolets stykkpris med antallet. Trykk på Vinmonopolet i en rad for å åpne varen der.",
+  iosHint:"Legg appen på Hjem-skjermen: trykk på Del <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> og velg <b>Legg til på Hjem-skjerm</b>.",close:"Lukk",
   notesH:"Om prisene",
   notes:["Listen inneholder all drikke som de tre butikkene viser på nettsidene sine. Samme vare i flere butikker vises på én linje. Varer som bare finnes i én butikk, er også med.",
    "Varer pares automatisk på navn, størrelse og alkoholprosent. Hold pekeren over en pris for å se butikkens eget produktnavn. Sjekk gjerne i butikken.",
@@ -461,6 +474,7 @@ function renderStatic(){
   const t=T();document.documentElement.lang=lang==="no"?"nb":lang;
   document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t[el.dataset.t]});
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("ioshintT").innerHTML=t.iosHint;$("ioshintX").setAttribute("aria-label",t.close);
   $("menuBtn").setAttribute("aria-label",t.menu);$("menuBtn").title=t.menu;$("langs").setAttribute("aria-label",t.langL);
   $("pending").hidden=hasN;$("pending").textContent=t.pending;
   $("q").placeholder=t.search;$("q").setAttribute("aria-label",t.catH);
@@ -601,6 +615,11 @@ $("lists").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");
 $("copyAll").addEventListener("click",()=>copyText(STORES.map(s=>listText(s.id)).filter(Boolean).join("\n\n")));
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const prev=T().cur;lang=b.dataset.lang;store.set("fp-lang",lang);
   if(!store.get("fp-cur")||$("cur").value===prev)$("cur").value=T().cur;renderAll()});
+// iPhone/iPad have no install button: once, explain "Add to Home Screen" (not inside the installed app, not on claude.ai)
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const installed=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+$("ioshint").hidden=!(IOS&&!installed&&document.querySelector('link[rel="manifest"]')&&!store.get("fp-ioshint"));
+$("ioshintX").addEventListener("click",()=>{$("ioshint").hidden=true;store.set("fp-ioshint","1")});
 function menu(open){$("menu").hidden=!open;$("menuBtn").setAttribute("aria-expanded",open)}
 $("menuBtn").addEventListener("click",e=>{e.stopPropagation();menu($("menu").hidden)});
 document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu"))menu(false)});

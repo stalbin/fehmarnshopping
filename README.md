@@ -118,6 +118,14 @@ Automatisk parning kan bli fel. Hovra över ett pris på sidan för att se butik
 
 Standardkurserna är 1 EUR = 7,46 DKK, 11 SEK och 11,7 NOK. De kan ändras på sidan, och varje besökares val sparas i hens egen webbläsare.
 
+## iPhone och iPad
+
+På iPhone installeras sidan som webbapp från Safari: tryck på **Dela** och välj **Lägg till på hemskärmen**. Den öppnas då i helskärm med egen ikon och namnet *Fehmarn*, och visar senast hämtade priser utan nät. Sidan visar en gång en ruta som förklarar detta, bara på iPhone och iPad och inte i den installerade appen. Rutan försvinner när man stänger den.
+
+På iPhone och iPad får alla fält 16 px text, annars zoomar Safari in när man trycker i sökrutan.
+
+En app i App Store kräver en Mac med Xcode och ett betalt Apple-utvecklarkonto, och Apple brukar neka appar som bara visar en webbsida. Därför finns ingen sådan.
+
 ## Android-appen (Google Play)
 
 Appen är en *Trusted Web Activity*. Den öppnar `https://stalbin.github.io/fehmarnshopping/` i helskärm i Chrome. Priserna uppdateras därför varje natt utan att appen behöver uppdateras. Paketnamnet är `io.github.stalbin.fehmarnshopping`.
