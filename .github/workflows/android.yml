@@ -1,4 +1,4 @@
-ame: Android app (AAB)
+Name: Android app (AAB)
 
 # Builds a signed .aab for Google Play. Start it by hand: Actions -> Android app (AAB) -> Run workflow.
 # Needs two repository secrets (Settings -> Secrets and variables -> Actions):
