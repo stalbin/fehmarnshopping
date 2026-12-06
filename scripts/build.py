@@ -295,10 +295,10 @@ def sb_sim(it, s):
     if s["fizz"] is not None and it["sub"] in ("rott", "vitt", "rose", "mouss") and s["fizz"] != (it["sub"] == "mouss"): return 0   # sparkling is not still
     j = len(A & B) / len(A | B)
     # every word that differs must be a plain description, so "Pinot Noir" never meets "Riesling"
-    # an age in the shop's name only is fine (Bushmills Original 5 YO = Bushmills Original); an age only the
-    # monopoly gives is fine up to 5 years (Kilbeggan 4 Years is the plain bottle) but not Loch Lomond 21; 12y vs 18y is caught by nums()
+    # an age on one side only is fine up to 5 years (Bushmills Original 5 YO = Bushmills Original, Kilbeggan 4 Years is the
+    # plain bottle) but not Bushmills 10 vs Bushmills Original or Loch Lomond vs Loch Lomond 21; 12y vs 18y is caught by nums()
     if {w for w in (A ^ B) - SB_IGN if not re.fullmatch(r"\d+y", w)}: return 0
-    if any(re.fullmatch(r"\d+y", w) and int(w[:-1]) > 5 for w in B - A): return 0
+    if any(re.fullmatch(r"\d+y", w) and int(w[:-1]) > 5 for w in A ^ B): return 0
     # "Export" is often just a label (Norrlands Guld Export) but can be a different beer (Carlsberg Export): let the strength decide
     if "export" in A ^ B and not (s["abv"] and it["abv"]): return 0
     return j or 0.01
