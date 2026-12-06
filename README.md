@@ -24,6 +24,7 @@ android/                  Android-appen (Trusted Web Activity) för Google Play
 assetlinks/               innehållet till repot stalbin.github.io (verifierar appen mot webbplatsen)
 data/                     alla insamlade priser
 .github/workflows/nightly.yml  nattlig uppdatering och publicering på GitHub Pages
+.github/workflows/android.yml  bygger och signerar Android-appen (AAB) när du startar det
 ```
 
 `site/` och `cat.json` byggs om varje gång och ligger inte i git.
@@ -158,5 +159,17 @@ Skriptet bygger och signerar `android/fehmarnshopping-<versionCode>.aab` och skr
 4. Innehållsklassificering: svara ja på frågan om alkohol (appen visar alkoholpriser men säljer inget).
 5. Nya privata utvecklarkonton måste köra ett slutet test med **minst 12 testare i 14 dagar** innan appen får publiceras för alla.
 
+### Bygga AAB-filen på GitHub
+Arbetsflödet *Android app (AAB)* (`.github/workflows/android.yml`) bygger och signerar AAB-filen på GitHub, så du behöver inte göra det på datorn. Det körs bara när du startar det.
+
+Första gången lägger du in två hemligheter under **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Namn | Värde |
+|---|---|
+| `UPLOAD_KEYSTORE_BASE64` | nyckelfilen som text. Kör `base64 -w0 ~/fehmarnshopping-upload-key.jks` och klistra in hela raden. |
+| `UPLOAD_KEY_PASSWORD` | lösenordet till nyckeln |
+
+Gå sedan till **Actions → Android app (AAB) → Run workflow**, fyll i `version_code` (1 högre än senaste uppladdningen i Play Console) och `version_name`, och starta. När körningen är klar finns filen under *Artifacts* längst ned på körningens sida, som en zip med AAB-filen i. Den sparas i 30 dagar.
+
 ### Ny version
-Höj `versionCode` (och gärna `versionName`) i `android/app/build.gradle`, kör `android/sign.sh` igen och ladda upp den nya filen. Det behövs bara om själva appskalet ändras, till exempel ikonen eller namnet. Priser och utseende kommer från webbsidan.
+Kör arbetsflödet ovan med ett högre `version_code`, eller höj `versionCode` (och gärna `versionName`) i `android/app/build.gradle` och kör `android/sign.sh` igen. Ladda sedan upp den nya filen. Det behövs bara om själva appskalet ändras, till exempel ikonen eller namnet. Priser och utseende kommer från webbsidan.

@@ -9,8 +9,9 @@ android {
         applicationId "io.github.stalbin.fehmarnshopping"
         minSdk 24          // Android 7.0, required by androidbrowserhelper
         targetSdk 36
-        versionCode 1          // raise by 1 for every upload to Play Console
-        versionName "1.0"
+        // raise versionCode by 1 for every upload to Play Console; the GitHub workflow passes -PversionCode / -PversionName
+        versionCode((project.findProperty("versionCode") ?: "1").toString().toInteger())
+        versionName((project.findProperty("versionName") ?: "1.0").toString())
     }
     buildTypes {
         release { minifyEnabled false }
