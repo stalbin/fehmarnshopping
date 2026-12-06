@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#0E1A1F</color>
+    <!-- the page's dark background; the green bar (brand) stays the same -->
     <color name="bg">#0E1A1F</color>
 </resources>

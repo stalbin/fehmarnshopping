@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
@@ -59,8 +60,7 @@ public class MainActivity extends Activity {
                 web.evaluateJavascript("window.fpState&&fpState(" + json + ")", null)));
         web.addJavascriptInterface(new Bridge(), "FPApp");
 
-        fitSystemBars(web);
-        setContentView(web);
+        setContentView(frame(web));
         if (state != null) web.restoreState(state);
         if (web.getUrl() == null) web.loadUrl(START);
     }
@@ -84,20 +84,40 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    /** From Android 15 the app draws behind the status and navigation bars: keep the page clear of them and the keyboard. */
-    private void fitSystemBars(View v) {
-        if (Build.VERSION.SDK_INT < 30) return;  // older versions place the window between the bars themselves
-        boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        WindowInsetsController c = getWindow().getInsetsController();
-        if (c != null) {
-            int dark = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            c.setSystemBarsAppearance(night ? 0 : dark, dark);
+    /**
+     * The page between a green bar under the status bar and a bar over the navigation bar.
+     * From Android 15 the app draws behind the system bars, and a WebView ignores padding, so the
+     * space is made with two plain views sized from the window insets (the keyboard counts as bottom).
+     * Older versions place the window between the bars themselves; the bars then get height 0.
+     */
+    private View frame(WebView page) {
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(getColor(R.color.bg));
+        View top = new View(this), bottom = new View(this);
+        top.setBackgroundColor(getColor(R.color.brand));
+        bottom.setBackgroundColor(getColor(R.color.bg));
+        root.addView(top, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0));
+        root.addView(page, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        root.addView(bottom, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0));
+        if (Build.VERSION.SDK_INT >= 30) {
+            boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+            WindowInsetsController c = getWindow().getInsetsController();
+            // white status bar icons on green; dark navigation icons on the light page background
+            if (c != null) c.setSystemBarsAppearance(night ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                android.graphics.Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                v.setPadding(bars.left, 0, bars.right, 0);
+                top.getLayoutParams().height = bars.top;
+                bottom.getLayoutParams().height = Math.max(bars.bottom, ime.bottom);
+                top.requestLayout();
+                bottom.requestLayout();
+                return WindowInsets.CONSUMED;
+            });
         }
-        v.setOnApplyWindowInsetsListener((view, insets) -> {
-            android.graphics.Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime() | WindowInsets.Type.displayCutout());
-            view.setPadding(i.left, i.top, i.right, i.bottom);
-            return WindowInsets.CONSUMED;
-        });
+        return root;
     }
 
     private class Client extends WebViewClient {
