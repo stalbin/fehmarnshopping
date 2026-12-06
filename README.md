@@ -1,33 +1,36 @@
 # Fehmarnshopping
 
-En sökbar katalog över all dryck i tre butiker på Fehmarn. Den jämför priserna och gör en inköpslista per butik.
+En Androidapp med en sökbar katalog över all dryck i tre butiker på Fehmarn. Den jämför priserna och gör en inköpslista per butik.
 
 - **BorderShop**, Puttgarden (priser i DKK)
 - **Nielsen's**, Burg (priser i EUR)
 - **Calle**, Burg (priser i DKK)
 
-Som jämförelse visas också monopolets pris hemma. Systembolaget visas på svenska, danska och tyska, och Vinmonopolet på norska. Sidan finns på svenska, danska, norska och tyska, och valutan kan bytas mellan SEK, NOK, DKK och EUR.
+Som jämförelse visas också monopolets pris hemma. Systembolaget visas på svenska, danska och tyska, och Vinmonopolet på norska. Appen finns på svenska, danska, norska och tyska, och valutan kan bytas mellan SEK, NOK, DKK och EUR.
 
 Godis och tobak är inte med.
+
+Det finns ingen webbplats. Sidan och en kopia av priserna ligger inne i appen, och appen hämtar nya priser från det här repot en gång om dagen (`data/prices.json`). Appen är gratis i 2 dagar och låses sedan upp med ett engångsköp på 1 € i Google Play.
 
 ## Hur det hänger ihop
 
 ```
 scripts/scrape.py         hämtar BorderShop och Nielsen's (körs varje natt)
 scripts/build.py          parar ihop samma vara i butikerna och lägger till monopolpriser → cat.json
-scripts/make_app.py       fyller i mallen med data och datum → site/index.html
+scripts/make_app.py       skriver prisfilen data/prices.json och appens sida index.html
 scripts/app_template.html själva sidan (HTML, CSS, JS och alla språk)
 scripts/manual/           hjälpskript för priser som hämtas för hand
 scripts/make_icons.py     ritar appikonen (webb och Android)
-web/                      PWA-filer som kopieras till site/: manifest, service worker, ikoner, integritetspolicy
-android/                  Android-appen (Trusted Web Activity) för Google Play
-assetlinks/               innehållet till repot stalbin.github.io (verifierar appen mot webbplatsen)
+icons/                    appikonen i stora storlekar (till Play)
+android/                  Android-appen för Google Play
+PRIVACY.md                integritetspolicy (länkas från Play)
 data/                     alla insamlade priser
-.github/workflows/nightly.yml  nattlig uppdatering och publicering på GitHub Pages
+data/prices.json          prisfilen som appen laddar ner, byggs varje natt
+.github/workflows/nightly.yml  nattlig uppdatering av priserna
 .github/workflows/android.yml  bygger och signerar Android-appen (AAB) när du startar det
 ```
 
-`site/` och `cat.json` byggs om varje gång och ligger inte i git.
+`site/` och `cat.json` byggs om varje gång och ligger inte i git. `data/prices.json` ligger i git, eftersom appen hämtar den därifrån.
 
 ## Lägga upp på GitHub (görs en gång)
 
@@ -42,15 +45,14 @@ data/                     alla insamlade priser
    git push -u origin main
    ```
 
-3. På GitHub, gå till **Settings → Pages** och välj **GitHub Actions** under *Source*.
-4. Gå till **Settings → Actions → General** och välj **Read and write permissions** under *Workflow permissions*.
-5. Gå till fliken **Actions**, välj *Nightly price update* och klicka på **Run workflow** för att köra första gången.
+3. Gå till **Settings → Actions → General** och välj **Read and write permissions** under *Workflow permissions*.
+4. Gå till fliken **Actions**, välj *Nightly price update* och klicka på **Run workflow** för att köra första gången.
 
-Sidan hamnar på `https://DITT-NAMN.github.io/fehmarnshopping/`. Därefter uppdateras den varje natt klockan 02:00 svensk tid. De nya priserna sparas också i `data/` i repot.
+Därefter uppdateras priserna varje natt klockan 02:00 svensk tid och sparas i `data/` i repot. Appen hämtar `https://raw.githubusercontent.com/stalbin/fehmarnshopping/main/data/prices.json`. Repot måste därför vara publikt och heta så, annars får appen inga nya priser. Adressen står i `android/app/src/main/java/io/github/stalbin/fehmarnshopping/Prices.java`.
 
-Om en butik inte svarar en natt behålls gårdagens priser. Ett nytt resultat som är mycket mindre än det gamla sparas inte heller, så en trasig hämtning tömmer aldrig sidan.
+Om en butik inte svarar en natt behålls gårdagens priser. Ett nytt resultat som är mycket mindre än det gamla sparas inte heller, så en trasig hämtning tömmer aldrig appen. Appen sparar heller aldrig en trasig eller avbruten fil.
 
-## Bygga sidan lokalt
+## Bygga prisfilen lokalt
 
 Allt som behövs är Python 3. Inga paket behöver installeras.
 
@@ -59,12 +61,10 @@ python3 -I scripts/build.py data cat.json
 ```
 
 ```bash
-python3 -I scripts/make_app.py cat.json scripts/app_template.html site/index.html data/calle_date.txt data/systembolaget_date.txt data/vinmonopolet_date.txt
+python3 -I scripts/make_app.py cat.json scripts/app_template.html site/index.html data/calle_date.txt data/systembolaget_date.txt data/vinmonopolet_date.txt data/prices.json
 ```
 
-Öppna sedan `site/index.html` i en webbläsare. Service workern och installationen fungerar bara via http, till exempel med `python3 -m http.server -d site`.
-
-`make_app.py` skriver ett komplett HTML-dokument och kopierar filerna i `web/`. Med `FRAGMENT=1` skrivs i stället bara själva sidan, utan `<head>`, vilket behövs för kopian på claude.ai. Om du vill hämta BorderShop och Nielsen's själv kör du `python3 -I scripts/scrape.py bordershop data` och `python3 -I scripts/scrape.py nielsen data`. Varje hämtning tar en stund, eftersom skriptet frågar långsamt.
+`make_app.py` skriver prisfilen och sidan. Sidan läser priserna från `data.js`, som appen bygger av prisfilen. För att prova sidan i en webbläsare: lägg en `data.js` bredvid `site/index.html` med innehållet `window.FP=` följt av prisfilen och `;`, och kör `python3 -m http.server -d site`. Med `FRAGMENT=1` skrivs i stället bara själva sidan, utan `<head>`, vilket behövs för kopian på claude.ai. Om du vill hämta BorderShop och Nielsen's själv kör du `python3 -I scripts/scrape.py bordershop data` och `python3 -I scripts/scrape.py nielsen data`. Varje hämtning tar en stund, eftersom skriptet frågar långsamt.
 
 ## Priser som hämtas för hand
 
@@ -117,29 +117,38 @@ Automatisk parning kan bli fel. Hovra över ett pris på sidan för att se butik
 
 ## Växelkurser
 
-Standardkurserna är 1 EUR = 7,46 DKK, 11 SEK och 11,7 NOK. De kan ändras på sidan, och varje besökares val sparas i hens egen webbläsare.
+Standardkurserna är 1 EUR = 7,46 DKK, 11 SEK och 11,7 NOK. De kan ändras i menyn, och varje användares val sparas i den egna telefonen.
 
 ## iPhone och iPad
 
-På iPhone installeras sidan som webbapp från Safari: tryck på **Dela** och välj **Lägg till på hemskärmen**. Den öppnas då i helskärm med egen ikon och namnet *Fehmarn*, och visar senast hämtade priser utan nät. Sidan visar en gång en ruta som förklarar detta, bara på iPhone och iPad och inte i den installerade appen. Rutan försvinner när man stänger den.
-
-På iPhone och iPad får alla fält 16 px text, annars zoomar Safari in när man trycker i sökrutan.
-
-En app i App Store kräver en Mac med Xcode och ett betalt Apple-utvecklarkonto, och Apple brukar neka appar som bara visar en webbsida. Därför finns ingen sådan.
+Det finns ingen iPhone-version. En app i App Store kräver en Mac med Xcode och ett betalt Apple-utvecklarkonto (99 USD om året).
 
 ## Android-appen (Google Play)
 
-Appen är en *Trusted Web Activity*. Den öppnar `https://stalbin.github.io/fehmarnshopping/` i helskärm i Chrome. Priserna uppdateras därför varje natt utan att appen behöver uppdateras. Paketnamnet är `io.github.stalbin.fehmarnshopping`.
+Appen visar sidan i en WebView. Sidan (`index.html`, byggd av mallen) och en kopia av `data/prices.json` packas in i appen när den byggs. Paketnamnet är `io.github.stalbin.fehmarnshopping`.
 
-Sidan fungerar också som installerbar webbapp (PWA) och visar de senast hämtade priserna när mobilen saknar nät.
+- **Priser:** När appen startar och dess priser är äldre än 6 timmar hämtar den en ny `prices.json` från repot. Första skärmen väntar högst 6 sekunder på den. Utan nät visar appen de senast hämtade priserna, eller kopian i appen.
+- **Länkar:** Länkar till butikerna och monopolen öppnas i telefonens webbläsare.
+- **Uppdateringar:** Ändringar i sidans utseende eller funktioner kräver en ny version i Play, men priserna gör det inte.
 
-### 1. Verifiera webbplatsen (en gång)
-För att adressfältet ska försvinna i appen måste Chrome kunna läsa `https://stalbin.github.io/.well-known/assetlinks.json`.
+Koden ligger i `android/app/src/main/java/io/github/stalbin/fehmarnshopping/`. `MainActivity.java` sköter fönstret och kopplingen till sidan, `Prices.java` prisfilen och `Unlock.java` provperioden och köpet.
 
-1. Skapa ett publikt repo på GitHub som heter exakt **`stalbin.github.io`**.
-2. Kör signeringen i steg 2. Den skriver `assetlinks/.well-known/assetlinks.json` med din nyckels fingeravtryck.
-3. Lägg upp hela innehållet i mappen `assetlinks/` i det repot, alltså `.nojekyll`, `index.html` och `.well-known/assetlinks.json`. Filen `.nojekyll` behövs, annars publicerar GitHub inte mappar som börjar med punkt.
-4. Kontrollera att https://stalbin.github.io/.well-known/assetlinks.json visas i webbläsaren.
+### Provperiod och engångsköp
+Appen är gratis i 2 dagar, räknat från första installationen. Därefter visar den en skärm där man låser upp appen med ett engångsköp. Under provperioden står det i ⋮-menyn hur lång tid som är kvar, och man kan köpa direkt därifrån.
+
+- **Produkt i Play Console:** produkten heter `unlock` (en *engångsprodukt*, inte en prenumeration). Priset sätts i Play Console, och Play räknar om det till köparens valuta. Appen visar det pris som Play anger.
+- **Bekräftelse:** Köpet bekräftas av appen själv, så det behövs ingen egen server. Google återbetalar köp som inte bekräftats inom 3 dagar.
+- **Återställ köp:** Knappen *Återställ köp* frågar Google Play igen. Det behövs till exempel på en ny telefon.
+- **Utan nät:** Ett köp som en gång har lästs in sparas i appen. En köpt app är därför öppen även utan nät.
+- **Begränsning:** Den som avinstallerar och installerar om appen får en ny provperiod.
+
+Så lägger du in köpet i Play Console (efter att första AAB-filen är uppladdad):
+
+1. **Betalningsprofil:** Skapa en betalningsprofil under **Konfigurera → Betalningsprofil**. Det krävs för att ta betalt.
+2. **Produkt:** Gå till **Tjäna pengar med Play → Produkter → Appprodukter (engångsprodukter)** och skapa en produkt med id `unlock`, namn *Lås upp Fehmarnshopping* och pris 1 €. Aktivera den.
+3. **Testare:** Lägg till dina testares Google-konton under **Inställningar → Licenstestning**. De kan då provköpa utan att betala.
+
+Köpet fungerar bara när appen är installerad från Play, till exempel via sluten testning. I en egen testversion visar menyn provperioden, men köpknappen ger ett felmeddelande.
 
 ### 2. Bygga och signera AAB-filen
 Du behöver Java 17 och Android SDK (finns på datorn där appen byggdes).
@@ -150,14 +159,15 @@ android/sign.sh
 
 Första gången skapar skriptet din **uppladdningsnyckel**, `~/fehmarnshopping-upload-key.jks`, och frågar efter ett lösenord som du hittar på. **Spara både nyckelfilen och lösenordet säkert**, till exempel i en lösenordshanterare och en säkerhetskopia. Utan dem kan du inte ladda upp nya versioner. Nyckeln ska aldrig in i git.
 
-Skriptet bygger och signerar `android/fehmarnshopping-<versionCode>.aab` och skriver `assetlinks.json`.
+Skriptet bygger och signerar `android/fehmarnshopping-<versionCode>.aab`. Ange versionen så här: `android/sign.sh 2 1.1` (versionCode 2, versionName 1.1). Utan värden blir det 1 och 1.0.
 
 ### 3. Play Console
 1. Skapa appen och välj **Play App Signing** (förvalt). Ladda upp AAB-filen till **Testning → Sluten testning**.
-2. Google signerar om appen med en egen nyckel. Gå till **Test och release → Appintegritet** och kopiera *App signing key certificate → SHA-256*. Lägg till det som ett andra värde i listan `sha256_cert_fingerprints` i `assetlinks.json` i repot `stalbin.github.io`. Utan det värdet visar appen från Play ett adressfält.
-3. Integritetspolicy: `https://stalbin.github.io/fehmarnshopping/privacy.html`
-4. Innehållsklassificering: svara ja på frågan om alkohol (appen visar alkoholpriser men säljer inget).
-5. Nya privata utvecklarkonton måste köra ett slutet test med **minst 12 testare i 14 dagar** innan appen får publiceras för alla.
+2. Integritetspolicy: `https://github.com/stalbin/fehmarnshopping/blob/main/PRIVACY.md`
+3. Under **Appinnehåll → Ekonomiska funktioner/Annonser** svarar du att appen inte har reklam. Under *Prissättning* väljer du **Gratis**. Engångsköpet ligger i appen.
+4. Lägg in engångsköpet enligt *Provperiod och engångsköp* ovan.
+5. Innehållsklassificering: svara ja på frågan om alkohol (appen visar alkoholpriser men säljer inget).
+6. Nya privata utvecklarkonton måste köra ett slutet test med **minst 12 testare i 14 dagar** innan appen får publiceras för alla.
 
 ### Bygga AAB-filen på GitHub
 Arbetsflödet *Android app (AAB)* (`.github/workflows/android.yml`) bygger och signerar AAB-filen på GitHub, så du behöver inte göra det på datorn. Det körs bara när du startar det.
@@ -172,4 +182,4 @@ Första gången lägger du in två hemligheter under **Settings → Secrets and 
 Gå sedan till **Actions → Android app (AAB) → Run workflow**, fyll i `version_code` (1 högre än senaste uppladdningen i Play Console) och `version_name`, och starta. När körningen är klar finns filen under *Artifacts* längst ned på körningens sida, som en zip med AAB-filen i. Den sparas i 30 dagar.
 
 ### Ny version
-Kör arbetsflödet ovan med ett högre `version_code`, eller höj `versionCode` (och gärna `versionName`) i `android/app/build.gradle` och kör `android/sign.sh` igen. Ladda sedan upp den nya filen. Det behövs bara om själva appskalet ändras, till exempel ikonen eller namnet. Priser och utseende kommer från webbsidan.
+Kör arbetsflödet ovan med ett högre `version_code`, eller höj `versionCode` (och gärna `versionName`) i `android/app/build.gradle` och kör `android/sign.sh` igen. Ladda sedan upp den nya filen. Det behövs när sidan eller appen ändras, men inte för nya priser.

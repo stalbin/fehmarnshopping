@@ -1,17 +1,43 @@
-// Trusted Web Activity: the app opens https://stalbin.github.io/fehmarnshopping/ full screen in Chrome.
-// Release builds are unsigned here; sign the .aab with your upload key (see README).
+// The app shows the page from scripts/app_template.html in a WebView. Nothing is loaded from a website:
+// the page and a copy of the prices (data/prices.json) are packed into the app, and the app downloads
+// fresh prices from the GitHub repo once a night. Release builds are unsigned here; sign the .aab with
+// your upload key (sign.sh or the GitHub workflow android.yml).
 plugins { id "com.android.application" }
+
+def webOut = layout.buildDirectory.dir("generated/web")
+
+// index.html from the template, plus the current price file, into the app's assets
+def makeWeb = tasks.register("makeWeb") {
+    def root = rootProject.projectDir.parentFile
+    inputs.file(new File(root, "scripts/app_template.html"))
+    inputs.file(new File(root, "scripts/make_app.py"))
+    inputs.file(new File(root, "data/prices.json"))
+    outputs.dir(webOut)
+    doLast {
+        def out = webOut.get().asFile
+        out.mkdirs()
+        providers.exec {
+            commandLine "python3", "-I", new File(root, "scripts/make_app.py").path, "--page",
+                    new File(root, "scripts/app_template.html").path, new File(out, "index.html").path
+        }.result.get()
+        java.nio.file.Files.copy(new File(root, "data/prices.json").toPath(), new File(out, "prices.json").toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
+}
 
 android {
     namespace "io.github.stalbin.fehmarnshopping"
     compileSdk 36
     defaultConfig {
         applicationId "io.github.stalbin.fehmarnshopping"
-        minSdk 24          // Android 7.0, required by androidbrowserhelper
+        minSdk 24          // Android 7.0
         targetSdk 36
         // raise versionCode by 1 for every upload to Play Console; the GitHub workflow passes -PversionCode / -PversionName
         versionCode((project.findProperty("versionCode") ?: "1").toString().toInteger())
         versionName((project.findProperty("versionName") ?: "1.0").toString())
+    }
+    sourceSets {
+        main { assets.srcDir(webOut) }
     }
     buildTypes {
         release { minifyEnabled false }
@@ -22,6 +48,9 @@ android {
     }
 }
 
+tasks.named("preBuild") { dependsOn(makeWeb) }
+
 dependencies {
-    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.8.0"
+    // Google Play Billing: the one-time unlock after the free trial
+    implementation "com.android.billingclient:billing:8.3.0"
 }

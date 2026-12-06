@@ -47,6 +47,14 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 label.check{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:.9rem!important}
 .btn{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
+.appInfo{margin:0;font-size:.88rem}
+.btn.buy{background:var(--accent);border-color:var(--accent);color:var(--surface);padding:10px 14px;font-size:.95rem}
+.linkBtn{font:inherit;font-size:.85rem;border:0;background:transparent;color:var(--accent);text-decoration:underline;cursor:pointer;padding:4px 0;justify-self:start}
+.lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.lockCard{max-width:420px;display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.lockCard p{margin:0;color:var(--muted)}
+.lockCard .linkBtn{justify-self:center}
+.appMsg:empty{display:none}
 
 /* basket */
 .basket{display:grid;gap:12px}
@@ -131,12 +139,9 @@ a.btn{text-decoration:none;display:inline-block}
 /* iPhone/iPad: Safari zooms in on any field under 16px, so fields get 16px there; no grey flash on tap */
 @supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
 button,a,select,input{-webkit-tap-highlight-color:transparent}
-.ioshint{display:flex;gap:10px;align-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 14px;font-size:.9rem}
-.ioshint p{margin:0;flex:1;min-width:0}
-.ioshint svg{width:1.05em;height:1.05em;vertical-align:-.15em;color:var(--accent)}
-.ioshint button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
 </style>
 
+<div class="lock" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockH"><div class="lockCard"><h2 id="lockH" data-t="lockH"></h2><p data-t="lockP"></p><button type="button" class="btn buy" id="lockBuy"></button><button type="button" class="linkBtn" id="lockRestore" data-t="restore"></button><p class="appMsg" id="lockMsg" aria-live="polite"></p></div></div>
 <div class="wrap">
   <header class="head">
     <div>
@@ -164,10 +169,9 @@ button,a,select,input{-webkit-tap-highlight-color:transparent}
         </div>
       </div>
       <label class="check" for="multi"><input id="multi" type="checkbox" checked> <span data-t="multi"></span></label>
+      <div class="sec" id="appSec" hidden><div class="lbl" data-t="appL"></div><p class="appInfo" id="appInfo"></p><button type="button" class="btn buy" id="buy"></button><button type="button" class="linkBtn" id="restore" data-t="restore"></button></div>
     </div>
   </header>
-
-  <div class="ioshint" id="ioshint" hidden><p id="ioshintT"></p><button type="button" id="ioshintX">×</button></div>
 
   <section class="basket">
     <div class="top"><h2 data-t="basketH"></h2><div class="acts"><button type="button" class="btn" id="copyAll" data-t="copyAll"></button><button type="button" class="btn" id="clear" data-t="clear"></button></div></div>
@@ -203,7 +207,8 @@ button,a,select,input{-webkit-tap-highlight-color:transparent}
 </div>
 
 <script>
-const D=__DATA__;
+// prices and fetch dates: window.FP from data.js in the app, inlined in the claude.ai copy
+const FP=__FP__,D=FP.d;
 const SRC='<a href="https://www.bordershop.com/sv/puttgarden/" target="_blank" rel="noopener">bordershop.com</a>, <a href="https://nielsen.discount/sv" target="_blank" rel="noopener">nielsen.discount</a>, <a href="https://www.calle.dk/da-dk" target="_blank" rel="noopener">calle.dk</a>, <a href="https://www.systembolaget.se/" target="_blank" rel="noopener">systembolaget.se</a>';
 const L={
  sv:{loc:"sv-SE",cur:"SEK",
@@ -242,7 +247,7 @@ const L={
   sbBasketNo:(n,x)=>`${n===1?"Samma vara kostar":`Samma ${n} varor kostar`} ungefär ${x} på Systembolaget, alltså mindre än här.`,
   sbMissing:n=>`${n} ${n===1?"vara":"varor"} i korgen går inte att jämföra med Systembolaget.`,
   sbNote:"Systembolagets priser är hämtade för hand från det fasta sortimentet, senast __SB_SV__, och visas bara som jämförelse. Har Systembolaget en annan flaskstorlek räknas priset om till samma mängd. Säljs varan i flak eller back, till exempel 24 burkar, gångras Systembolagets styckpris med antalet. Tryck på Systembolaget i en rad för att öppna varan där.",
-  iosHint:"Lägg appen på hemskärmen: tryck på Dela <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> och välj <b>Lägg till på hemskärmen</b>.",close:"Stäng",
+  appL:"Appen",trialLeft:h=>h>48?`Gratis provperiod: ${Math.ceil(h/24)} dagar kvar`:`Gratis provperiod: ${h} ${h===1?"timme":"timmar"} kvar`,trialOver:"Provperioden är slut.",unlocked:"Upplåst. Tack för köpet!",unlockBtn:p=>`Lås upp för ${p}`,restore:"Återställ köp",noBuy:"Inget köp hittades på det här Google-kontot.",buyPending:"Köpet väntar på betalning. Appen låses upp när betalningen är klar.",buyErr:"Köpet gick inte att genomföra. Kontrollera att du är inloggad i Google Play och har internet.",lockH:"Provperioden är slut",lockP:"Lås upp Fehmarnshopping med ett engångsköp. Det är ingen prenumeration, och priserna fortsätter att uppdateras varje natt.",
   notesH:"Om priserna",
   notes:["Listan innehåller alla drycker som de tre butikerna visar på sina webbsidor. Samma vara i flera butiker visas på en rad. Varor som bara finns i en butik är också med.",
    "Varor paras ihop automatiskt på namn, storlek och alkoholhalt. Håll pekaren över ett pris för att se butikens eget produktnamn. Kontrollera gärna i butiken.",
@@ -286,7 +291,7 @@ const L={
   sbBasketNo:(n,x)=>`${n===1?"Derselbe Artikel kostet":`Dieselben ${n} Artikel kosten`} bei Systembolaget etwa ${x}, also weniger als hier.`,
   sbMissing:n=>`${n} Artikel im Warenkorb ${n===1?"lässt":"lassen"} sich nicht mit Systembolaget vergleichen.`,
   sbNote:"Systembolaget ist das staatliche Alkoholmonopol in Schweden. Die Preise wurden am __SB_DE__ von Hand aus dem festen Sortiment übernommen und dienen nur zum Vergleich. Hat Systembolaget eine andere Flaschengröße, wird der Preis auf dieselbe Menge umgerechnet. Bei Paletten oder Kästen, etwa 24 Dosen, wird der Einzelpreis von Systembolaget mit der Stückzahl multipliziert.",
-  iosHint:"App auf den Home-Bildschirm legen: Tippe auf Teilen <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> und wähle <b>Zum Home-Bildschirm</b>.",close:"Schließen",
+  appL:"App",trialLeft:h=>h>48?`Kostenlose Testphase: noch ${Math.ceil(h/24)} Tage`:`Kostenlose Testphase: noch ${h} ${h===1?"Stunde":"Stunden"}`,trialOver:"Die Testphase ist abgelaufen.",unlocked:"Freigeschaltet. Danke für den Kauf!",unlockBtn:p=>`Für ${p} freischalten`,restore:"Kauf wiederherstellen",noBuy:"Für dieses Google-Konto wurde kein Kauf gefunden.",buyPending:"Der Kauf wartet auf die Zahlung. Die App wird freigeschaltet, sobald die Zahlung abgeschlossen ist.",buyErr:"Der Kauf hat nicht geklappt. Prüfen Sie, ob Sie bei Google Play angemeldet sind und Internet haben.",lockH:"Die Testphase ist abgelaufen",lockP:"Schalten Sie Fehmarnshopping mit einem einmaligen Kauf frei. Es ist kein Abo, und die Preise werden weiterhin jede Nacht aktualisiert.",
   notesH:"Über die Preise",
   notes:["Die Liste enthält alle Getränke, die die drei Geschäfte auf ihren Websites zeigen. Derselbe Artikel in mehreren Geschäften steht in einer Zeile. Artikel, die es nur in einem Geschäft gibt, sind ebenfalls dabei.",
    "Artikel werden automatisch nach Name, Größe und Alkoholgehalt zusammengeführt. Halten Sie den Zeiger über einen Preis, um den Produktnamen des Geschäfts zu sehen. Prüfen Sie im Zweifel im Geschäft.",
@@ -330,7 +335,7 @@ const L={
   sbBasketNo:(n,x)=>`${n===1?"Den samme vare koster":`De samme ${n} varer koster`} ca. ${x} i Systembolaget, altså mindre end her.`,
   sbMissing:n=>`${n} ${n===1?"vare":"varer"} i kurven kan ikke sammenlignes med Systembolaget.`,
   sbNote:"Systembolaget er det svenske statslige alkoholmonopol. Priserne er hentet manuelt fra det faste sortiment, senest __SB_DA__, og vises kun til sammenligning. Har Systembolaget en anden flaskestørrelse, omregnes prisen til samme mængde. Sælges varen som ramme eller kasse, f.eks. 24 dåser, ganges Systembolagets stykpris med antallet.",
-  iosHint:"Læg appen på hjemmeskærmen: tryk på Del <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> og vælg <b>Føj til hjemmeskærm</b>.",close:"Luk",
+  appL:"Appen",trialLeft:h=>h>48?`Gratis prøveperiode: ${Math.ceil(h/24)} dage tilbage`:`Gratis prøveperiode: ${h} ${h===1?"time":"timer"} tilbage`,trialOver:"Prøveperioden er slut.",unlocked:"Låst op. Tak for købet!",unlockBtn:p=>`Lås op for ${p}`,restore:"Gendan køb",noBuy:"Der blev ikke fundet noget køb på denne Google-konto.",buyPending:"Købet venter på betaling. Appen låses op, når betalingen er gennemført.",buyErr:"Købet kunne ikke gennemføres. Tjek, at du er logget ind i Google Play og har internet.",lockH:"Prøveperioden er slut",lockP:"Lås Fehmarnshopping op med et engangskøb. Det er ikke et abonnement, og priserne bliver fortsat opdateret hver nat.",
   notesH:"Om priserne",
   notes:["Listen indeholder alle drikkevarer, som de tre butikker viser på deres hjemmesider. Den samme vare i flere butikker vises på én linje. Varer, der kun findes i én butik, er også med.",
    "Varer parres automatisk på navn, størrelse og alkoholprocent. Hold markøren over en pris for at se butikkens eget varenavn. Tjek gerne i butikken.",
@@ -374,7 +379,7 @@ const L={
   sbBasketNo:(n,x)=>`${n===1?"Den samme varen koster":`De samme ${n} varene koster`} omtrent ${x} på Vinmonopolet, altså mindre enn her.`,
   sbMissing:n=>`${n} ${n===1?"vare":"varer"} i handlekurven kan ikke sammenlignes med Vinmonopolet.`,
   sbNote:"Vinmonopolets priser er hentet manuelt fra <a href=\"https://www.vinmonopolet.no\" target=\"_blank\" rel=\"noopener\">vinmonopolet.no</a>, sist __VM_NO__, og vises bare til sammenligning. Øl over 4,7 % selges bare på Vinmonopolet, svakere øl finnes i dagligvare. Har Vinmonopolet en annen flaskestørrelse, regnes prisen om til samme mengde. Selges varen som brett eller kasse, for eksempel 24 bokser, ganges Vinmonopolets stykkpris med antallet. Trykk på Vinmonopolet i en rad for å åpne varen der.",
-  iosHint:"Legg appen på Hjem-skjermen: trykk på Del <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> og velg <b>Legg til på Hjem-skjerm</b>.",close:"Lukk",
+  appL:"Appen",trialLeft:h=>h>48?`Gratis prøveperiode: ${Math.ceil(h/24)} dager igjen`:`Gratis prøveperiode: ${h} ${h===1?"time":"timer"} igjen`,trialOver:"Prøveperioden er over.",unlocked:"Låst opp. Takk for kjøpet!",unlockBtn:p=>`Lås opp for ${p}`,restore:"Gjenopprett kjøp",noBuy:"Fant ikke noe kjøp på denne Google-kontoen.",buyPending:"Kjøpet venter på betaling. Appen låses opp når betalingen er fullført.",buyErr:"Kjøpet kunne ikke gjennomføres. Sjekk at du er logget inn i Google Play og har internett.",lockH:"Prøveperioden er over",lockP:"Lås opp Fehmarnshopping med et engangskjøp. Det er ikke et abonnement, og prisene oppdateres fortsatt hver natt.",
   notesH:"Om prisene",
   notes:["Listen inneholder all drikke som de tre butikkene viser på nettsidene sine. Samme vare i flere butikker vises på én linje. Varer som bare finnes i én butikk, er også med.",
    "Varer pares automatisk på navn, størrelse og alkoholprosent. Hold pekeren over en pris for å se butikkens eget produktnavn. Sjekk gjerne i butikken.",
@@ -383,6 +388,15 @@ const L={
    "Tilbudspriser vises med ordinær pris under. Prisene i butikken kan avvike fra nettet. Pant er ikke inkludert.",
    "Kilder: "+SRC+"."]}
 };
+// fill in the fetch dates (FP.t, ISO dates) in each language's own date form
+const MON={sv:"januari februari mars april maj juni juli augusti september oktober november december",
+  da:"januar februar marts april maj juni juli august september oktober november december",
+  no:"januar februar mars april mai juni juli august september oktober november desember",
+  de:"Januar Februar März April Mai Juni Juli August September Oktober November Dezember"};
+function dstr(iso,l){if(!iso)return"–";const[y,m,d]=iso.split("-").map(Number),mn=MON[l].split(" ")[m-1];return l==="sv"?`${d} ${mn} ${y}`:`${d}. ${mn} ${y}`}
+(function(){const k={DATE:"date",CALLE:"calle",SB:"sb",VM:"vm"};
+  for(const l in L){const walk=o=>{for(const x in o){const v=o[x];
+    if(typeof v==="string")o[x]=v.replace(/__(DATE|CALLE|SB|VM)_[A-Z]{2}__/g,(_,w)=>dstr(FP.t[k[w]],l));else if(v&&typeof v==="object")walk(v)}};walk(L[l])}})();
 const STORES=[{id:"B",name:"BorderShop",cur:"DKK",where:t=>t.ferry},{id:"N",name:"Nielsen's",cur:"EUR",where:()=>"Burg auf Fehmarn"},{id:"C",name:"Calle",cur:"DKK",where:()=>"Burg auf Fehmarn"}];
 const CUR={B:"DKK",N:"EUR",C:"DKK"};
 const CATS=["ol","cider","lask","vin","sprit"];
@@ -465,6 +479,7 @@ function listText(id){
 function copyText(txt){
   const t=T(),done=()=>{$("copied").textContent=t.copied;$("copybox").hidden=true};
   const fail=()=>{$("copied").textContent=t.copyFail;const b=$("copybox");b.value=txt;b.hidden=false;b.focus();b.select()};
+  if(window.FPApp){try{FPApp.copy(txt);done()}catch(e){fail()}return}
   try{navigator.clipboard.writeText(txt).then(done,fail)}catch(e){fail()}
 }
 function saveBasket(){store.set("fp-basket",JSON.stringify(basket))}
@@ -474,7 +489,6 @@ function renderStatic(){
   const t=T();document.documentElement.lang=lang==="no"?"nb":lang;
   document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t[el.dataset.t]});
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
-  $("ioshintT").innerHTML=t.iosHint;$("ioshintX").setAttribute("aria-label",t.close);
   $("menuBtn").setAttribute("aria-label",t.menu);$("menuBtn").title=t.menu;$("langs").setAttribute("aria-label",t.langL);
   $("pending").hidden=hasN;$("pending").textContent=t.pending;
   $("q").placeholder=t.search;$("q").setAttribute("aria-label",t.catH);
@@ -604,7 +618,7 @@ function renderBasket(){
   const bi=sums.findIndex((x,i)=>full[i]&&Math.abs(x-min)<0.005),name=STORES[bi].name;
   $("splitsum").innerHTML=min-split>0.005?t.splitsum(fmt(split),fmt(min-split),name):t.splitSame(fmt(split),name);
 }
-function renderAll(){renderStatic();renderChips();renderRows();renderBasket()}
+function renderAll(){renderStatic();renderChips();renderRows();renderBasket();renderApp()}
 
 function setQty(k,q){q=Math.max(0,Math.min(999,q|0));if(q)basket[k]=q;else delete basket[k];saveBasket();renderBasket();
   document.querySelectorAll(`#rows input[data-k="${CSS.escape(k)}"]`).forEach(i=>{if(+i.value!==q)i.value=q;i.closest(".row").classList.toggle("inbasket",q>0)})}
@@ -615,11 +629,6 @@ $("lists").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");
 $("copyAll").addEventListener("click",()=>copyText(STORES.map(s=>listText(s.id)).filter(Boolean).join("\n\n")));
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const prev=T().cur;lang=b.dataset.lang;store.set("fp-lang",lang);
   if(!store.get("fp-cur")||$("cur").value===prev)$("cur").value=T().cur;renderAll()});
-// iPhone/iPad have no install button: once, explain "Add to Home Screen" (not inside the installed app, not on claude.ai)
-const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const installed=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
-$("ioshint").hidden=!(IOS&&!installed&&document.querySelector('link[rel="manifest"]')&&!store.get("fp-ioshint"));
-$("ioshintX").addEventListener("click",()=>{$("ioshint").hidden=true;store.set("fp-ioshint","1")});
 function menu(open){$("menu").hidden=!open;$("menuBtn").setAttribute("aria-expanded",open)}
 $("menuBtn").addEventListener("click",e=>{e.stopPropagation();menu($("menu").hidden)});
 document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu"))menu(false)});
@@ -631,5 +640,19 @@ $("multiOnly").addEventListener("input",()=>{st.multiOnly=$("multiOnly").checked
 $("more").addEventListener("click",()=>{st.shown+=PAGE*2;renderRows()});
 $("cur").addEventListener("input",()=>{store.set("fp-cur",$("cur").value);renderRows();renderBasket()});
 ["rateDKK","rateSEK","rateNOK","multi"].forEach(id=>$(id).addEventListener("input",()=>{store.set("fp-SEK",$("rateSEK").value);store.set("fp-NOK",$("rateNOK").value);renderRows();renderBasket()}));
+// Android app only: 2 days free from installation, then a one-time unlock bought in Google Play.
+// The app (window.FPApp) owns the state and calls fpState() whenever it changes.
+let app=null,appMsg="";
+function renderApp(){if(!app)return;const t=T(),left=app.trialEnd-Date.now(),locked=!app.owned&&left<=0;
+  $("appSec").hidden=false;$("buy").hidden=$("restore").hidden=app.owned;
+  $("appInfo").textContent=app.owned?t.unlocked:app.pending?t.buyPending:left>0?t.trialLeft(Math.ceil(left/3600000)):t.trialOver;
+  $("buy").textContent=$("lockBuy").textContent=t.unlockBtn(app.price||"1 €");
+  $("lock").hidden=!locked;document.body.style.overflow=locked?"hidden":"";
+  $("lockMsg").textContent=app.pending?t.buyPending:appMsg;}
+window.fpState=s=>{app=s;if(s.err)appMsg=T().buyErr;else if(s.none)appMsg=T().noBuy;else if(s.owned||s.pending)appMsg="";renderApp()};
+const buy=()=>{appMsg="";FPApp.buy()},restore=()=>{appMsg="";FPApp.restore()};
+if(window.FPApp){$("buy").addEventListener("click",buy);$("lockBuy").addEventListener("click",buy);
+  $("restore").addEventListener("click",restore);$("lockRestore").addEventListener("click",restore);
+  try{app=JSON.parse(FPApp.state())}catch(e){}setInterval(renderApp,60000)}
 renderAll();
 </script>

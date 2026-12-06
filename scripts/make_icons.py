@@ -1,4 +1,4 @@
-# Draws the app icon (bottle over two waves on the app's teal) into web/icons/. Run: python3 -I scripts/make_icons.py
+# Draws the app icon (bottle over two waves on the app's teal) into icons/ (Play listing) and the Android app. Run: python3 -I scripts/make_icons.py
 import os
 from PIL import Image, ImageDraw
 TEAL, WHITE, SOFT = (11, 110, 130), (255, 255, 255), (134, 205, 219)
@@ -30,12 +30,12 @@ def draw(maskable, fg=False):
             d.ellipse([px - r, py - r, px + r, py + r], fill=col)
     return im
 
-out = os.path.join(os.path.dirname(__file__), "..", "web", "icons")
+out = os.path.join(os.path.dirname(__file__), "..", "icons")
 os.makedirs(out, exist_ok=True)
 for name, size, m in (("icon-192.png", 192, False), ("icon-512.png", 512, False),
                       ("maskable-512.png", 512, True), ("apple-touch-icon.png", 180, True)):
     draw(m).resize((size, size), Image.LANCZOS).save(os.path.join(out, name))
-# Android launcher icons for the TWA in android/
+# Android launcher icons
 res = os.path.join(os.path.dirname(__file__), "..", "android", "app", "src", "main", "res")
 if os.path.isdir(os.path.dirname(res)):
     for dpi, mult in (("mdpi", 1), ("hdpi", 1.5), ("xhdpi", 2), ("xxhdpi", 3), ("xxxhdpi", 4)):

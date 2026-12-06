@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="brand">#0B6E82</color>
+    <!-- page background (the bg colour in app_template.html) -->
     <color name="bg">#F3F6F7</color>
 </resources>
