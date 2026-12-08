@@ -1,35 +1,10 @@
-import SwiftUI
 import UIKit
 import WebKit
 
 /// Sidan (Web/index.html, samma som i Android-appen) i en WKWebView. Sidan ber om data.js, som appen bygger av den
 /// nyaste prisfilen. Sidor och filer från appen själv har adressen fpapp://app/…; länkar till andra webbplatser
 /// öppnas i Safari. Sidan talar med appen via window.FPApp (state, buy, restore, copy), som i Android-appen.
-struct WebView: UIViewRepresentable {
-    let prices: Prices
-
-    func makeCoordinator() -> Coordinator { Coordinator(prices: prices) }
-
-    func makeUIView(context: Context) -> WKWebView {
-        let c = context.coordinator
-        let config = WKWebViewConfiguration()
-        config.setURLSchemeHandler(c, forURLScheme: Coordinator.scheme)
-        config.userContentController.add(c, name: "fp")
-        config.websiteDataStore = .default()                  // varukorg, filter och språk sparas i localStorage
-        let web = WKWebView(frame: .zero, configuration: config)
-        web.isOpaque = false
-        web.backgroundColor = .clear
-        web.scrollView.backgroundColor = .clear
-        web.scrollView.contentInsetAdjustmentBehavior = .never
-        web.navigationDelegate = c
-        web.uiDelegate = c
-        c.attach(web)
-        web.load(URLRequest(url: URL(string: "\(Coordinator.scheme)://app/index.html")!))
-        return web
-    }
-
-    func updateUIView(_ web: WKWebView, context: Context) {}
-
+enum WebView {
     @MainActor
     final class Coordinator: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
         static let scheme = "fpapp"
@@ -39,6 +14,23 @@ struct WebView: UIViewRepresentable {
         private var stopped = Set<ObjectIdentifier>()
 
         init(prices: Prices) { self.prices = prices }
+
+        /// Skapar webbvyn och laddar sidan.
+        func makeWebView() -> WKWebView {
+            let config = WKWebViewConfiguration()
+            config.setURLSchemeHandler(self, forURLScheme: Coordinator.scheme)
+            config.userContentController.add(self, name: "fp")
+            config.websiteDataStore = .default()                  // varukorg, filter och språk sparas i localStorage
+            let web = WKWebView(frame: .zero, configuration: config)
+            web.isOpaque = false
+            web.backgroundColor = .clear
+            web.scrollView.backgroundColor = .clear
+            web.navigationDelegate = self
+            web.uiDelegate = self
+            attach(web)
+            web.load(URLRequest(url: URL(string: "\(Coordinator.scheme)://app/index.html")!))
+            return web
+        }
 
         func attach(_ web: WKWebView) {
             self.web = web
