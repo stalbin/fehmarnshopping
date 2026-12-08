@@ -1,0 +1,53 @@
+# Xcode-projektet skapas med XcodeGen (`xcodegen generate`) efter `python3 prepare.py`, som lägger sidan,
+# prisfilen och ikonen i mappen Generated.
+name: Fehmarnshopping
+options:
+  bundleIdPrefix: io.github.stalbin
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: sv
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Fehmarnshopping:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Generated/Assets.xcassets
+      # Sidan och prisfilen som en mapp i appen (Web/index.html, Web/prices.json)
+      - path: Generated/Web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.stalbin.fehmarnshopping
+        INFOPLIST_FILE: App/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+  FehmarnshoppingTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Fehmarnshopping
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Fehmarnshopping:
+    build:
+      targets:
+        Fehmarnshopping: all
+        FehmarnshoppingTests: [test]
+    test:
+      targets:
+        - FehmarnshoppingTests
+    run:
+      storeKitConfiguration: Products.storekit

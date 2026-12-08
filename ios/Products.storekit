@@ -1,0 +1,20 @@
+{
+  "identifier" : "5C2D7A10",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "1.0",
+      "familyShareable" : false,
+      "internalID" : "6739100001",
+      "localizations" : [
+        { "description" : "Låser upp appen för alltid.", "displayName" : "Lås upp Fehmarnshopping", "locale" : "sv" }
+      ],
+      "productID" : "unlock",
+      "referenceName" : "Lås upp Fehmarnshopping",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_failTransactionsEnabled" : false, "_storeKitErrors" : [] },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}

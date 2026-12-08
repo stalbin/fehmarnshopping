@@ -1,0 +1,91 @@
+name: iPhone app
+
+# Bygger iPhone-appen på en Mac hos GitHub (gratis, eftersom repot är publikt), kör testerna och tar skärmbilder i
+# simulatorn på svenska, danska, norska och tyska (artefakten iphone-screenshots). Startas när ios/ eller sidan
+# ändras, eller för hand: Actions -> iPhone app -> Run workflow.
+# Signering och uppladdning till TestFlight läggs till när Apple Developer-kontot är aktiverat.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["ios/**", "scripts/app_template.html", "scripts/make_app.py", "scripts/make_icons.py", ".github/workflows/ios.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install XcodeGen and Pillow
+        run: |
+          brew install xcodegen
+          python3 -m pip install --break-system-packages --quiet pillow || python3 -m pip install --quiet pillow
+
+      - name: Page, prices, icon and Xcode project
+        run: |
+          python3 prepare.py
+          xcodegen generate
+          sed -i '' "s/CURRENT_PROJECT_VERSION = 1;/CURRENT_PROJECT_VERSION = ${{ github.run_number }};/g" Fehmarnshopping.xcodeproj/project.pbxproj
+
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          d = json.load(sys.stdin)["devices"]
+          def ver(k):
+              return [int(x) for x in re.findall(r"\d+", k.split("iOS")[-1])] if "iOS" in k else []
+          best = sorted((ver(k), x["name"], x["udid"]) for k, v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone"))
+          print(best[-1][2])')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test -project Fehmarnshopping.xcodeproj -scheme Fehmarnshopping -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcodebuild.log | grep -E "error:|warning:|Test Case|Executed|\*\*" || exit 1
+
+      - name: Show errors
+        if: failure()
+        run: python3 ci_errors.py xcodebuild.log
+
+      - name: Screenshots
+        if: success()
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          APP=$(ls -d build/Build/Products/Debug-iphonesimulator/Fehmarnshopping.app)
+          BUNDLE=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p screenshots
+          for L in sv da nb de; do
+            xcrun simctl terminate "$UDID" "$BUNDLE" || true
+            xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($L)" -AppleLocale "$L"
+            sleep 20
+            xcrun simctl io "$UDID" screenshot "screenshots/$L.png"
+          done
+          xcrun simctl ui "$UDID" appearance dark
+          xcrun simctl terminate "$UDID" "$BUNDLE" || true
+          xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "(sv)" -AppleLocale "sv"
+          sleep 15
+          xcrun simctl io "$UDID" screenshot "screenshots/sv-dark.png"
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: iphone-screenshots
+          path: ios/screenshots/*.png
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xcodebuild-log
+          path: ios/xcodebuild.log

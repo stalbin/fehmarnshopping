@@ -119,9 +119,36 @@ Automatisk parning kan bli fel. Hovra över ett pris på sidan för att se butik
 
 Standardkurserna är 1 EUR = 7,46 DKK, 11 SEK och 11,7 NOK. De kan ändras i menyn, och varje användares val sparas i den egna telefonen.
 
-## iPhone och iPad
+## iPhone-appen (App Store)
 
-Det finns ingen iPhone-version. En app i App Store kräver en Mac med Xcode och ett betalt Apple-utvecklarkonto (99 USD om året).
+Mappen `ios/` innehåller iPhone-versionen (SwiftUI och WKWebView, iOS 16 och senare). Den fungerar som Android-appen:
+samma sida och samma prisfil packas in, och appen hämtar nya priser från repot när dess kopia är äldre än 6 timmar.
+Bundle-id är `io.github.stalbin.fehmarnshopping`.
+
+- `ios/prepare.py` bygger sidan med `scripts/make_app.py --page`, byter köptexterna från Google Play/Google-kontot
+  till App Store/Apple-ID, kopierar `data/prices.json` och ritar ikonen (1024×1024) med `scripts/make_icons.py`.
+  Allt hamnar i `ios/Generated`, som inte ligger i git.
+- `ios/App/WebView.swift` visar sidan på adressen `fpapp://app/` och bygger `data.js` av prisfilen; länkar till butikerna
+  och monopolen öppnas i Safari. Sidan talar med appen via `window.FPApp` (state, buy, restore, copy), som i Android.
+- `ios/App/Prices.swift` hämtar och sparar prisfilen (aldrig en trasig fil), `ios/App/Unlock.swift` sköter provperioden
+  och köpet via StoreKit 2.
+- **Provperiod och köp:** 2 dygn från första öppningen, sedan engångsköpet `unlock`. Första öppningen sparas också i
+  iPhonens nyckelring, så provperioden börjar inte om när appen installeras om. "Återställ köp" finns på sidan.
+
+**Bygga.** En iPhone-app kan bara byggas med Xcode på en Mac. Arbetsflödet *iPhone app* (`.github/workflows/ios.yml`)
+gör det på en Mac hos GitHub (gratis, eftersom repot är publikt): det kör `prepare.py`, skapar Xcode-projektet med
+XcodeGen, bygger, kör testerna och sparar skärmbilder på svenska, danska, norska och tyska (artefakten
+**iphone-screenshots**). Det startas när `ios/` eller sidan ändras, eller för hand.
+Med en Mac: `python3 -I ios/prepare.py && cd ios && xcodegen generate && open Fehmarnshopping.xcodeproj`.
+
+**App Store** (kräver Apple Developer Program, 99 USD om året):
+1. Skapa appen i App Store Connect med bundle-id `io.github.stalbin.fehmarnshopping`.
+2. Under *Köp inom appen* skapar du en icke förbrukningsbar produkt med id `unlock` och priset 1 €.
+3. Signering och uppladdning till TestFlight läggs till i arbetsflödet när kontot är aktiverat.
+
+Apple granskar appar som mest visar en webbsida extra noga (riktlinje 4.2). Appen har egna funktioner (priser utan nät,
+köp, kopiering till urklipp), men granskningen kan ändå be om mer. Apple kan också vilja att provperioden visas som en
+egen produkt med priset 0 (riktlinje 3.1.1), som i de andra iPhone-apparna.
 
 ## Android-appen (Google Play)
 
