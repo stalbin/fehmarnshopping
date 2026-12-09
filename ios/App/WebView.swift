@@ -138,6 +138,16 @@ enum WebView {
             return nil
         }
 
+        /// Byggflödets skärmbilder: `-shot trial` öppnar menyn med provperioden och köpknappen, och `-shotJS "…"`
+        /// kör ett skript i sidan (t.ex. fyller korgen eller väljer ett filter). Bara tillsammans med -screenshots.
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            guard Unlock.screenshots else { return }
+            var js = UserDefaults.standard.string(forKey: "shotJS") ?? ""
+            if Unlock.shot == "trial" { js += ";document.getElementById('menuBtn').click()" }
+            guard !js.isEmpty else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { webView.evaluateJavaScript(js) }
+        }
+
         /// Om sidans process har avslutats (ont om minne) laddas sidan om.
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
     }

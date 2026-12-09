@@ -1,7 +1,7 @@
 name: iPhone app
 
 # Bygger iPhone-appen på en Mac hos GitHub (gratis, eftersom repot är publikt), kör testerna och tar skärmbilder i
-# simulatorn på svenska, danska, norska och tyska (artefakten iphone-screenshots). Startas när ios/ eller sidan
+# simulatorn för App Store: butik/ (6,9", svenska) och kop/ (köpet, för granskningen) i artefakten iphone-screenshots. Startas när ios/ eller sidan
 # ändras, eller för hand: Actions -> iPhone app -> Run workflow.
 # Signering och uppladdning till TestFlight läggs till när Apple Developer-kontot är aktiverat.
 on:
@@ -37,14 +37,21 @@ jobs:
       - name: Pick an iPhone simulator
         id: sim
         run: |
+          # App Store needs 6.9" screenshots (1320×2868): iPhone 17 Pro Max or 16 Pro Max, newest iOS
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, re, sys
           d = json.load(sys.stdin)["devices"]
           def ver(k):
               return [int(x) for x in re.findall(r"\d+", k.split("iOS")[-1])] if "iOS" in k else []
-          best = sorted((ver(k), x["name"], x["udid"]) for k, v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone"))
-          print(best[-1][2])')
+          phones = [(ver(k), x["name"], x["udid"]) for k, v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          for want in ("iPhone 17 Pro Max", "iPhone 16 Pro Max"):
+              hit = sorted(p for p in phones if p[1] == want)
+              if hit:
+                  print(hit[-1][2]); break
+          else:
+              sys.exit("No iPhone 17/16 Pro Max simulator: " + ", ".join(sorted({p[1] for p in phones})))')
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$UDID"
 
       - name: Build and test
         run: |
@@ -65,24 +72,37 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP"
-          mkdir -p screenshots
-          for L in sv da nb de; do
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --cellularMode active --cellularBars 4 --wifiBars 3 || true
+          mkdir -p screenshots/butik screenshots/kop
+          shoot() {  # shoot <file> <seconds> [more launch arguments]
+            F=$1; W=$2; shift 2
             xcrun simctl terminate "$UDID" "$BUNDLE" || true
-            xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($L)" -AppleLocale "$L"
-            sleep 20
-            xcrun simctl io "$UDID" screenshot "screenshots/$L.png"
-          done
+            xcrun simctl launch "$UDID" "$BUNDLE" -screenshots -AppleLanguages "(sv)" -AppleLocale "sv_SE" "$@"
+            sleep "$W"
+            xcrun simctl io "$UDID" screenshot "screenshots/$F.png"
+          }
+          # App Store page (6.9", Swedish): basket, catalogue, search and dark mode. -shotJS runs in the page.
+          # The basket and the filters are kept in localStorage, so the order matters.
+          shoot butik/1-korg 25 -shotJS 'localStorage.clear();["ol","vin","sprit","lask"].forEach(c=>{const x=FP.d.find(d=>d.c==c&&d.sh&&d.sh.length>=3);if(x)setQty(x.k,c=="ol"?3:2)});scrollTo(0,0)'
+          shoot butik/2-sortiment 15 -shotJS 'const m=$("multiOnly");if(!m.checked)m.click();document.querySelector("#chips button[data-cat=sprit]").click();const s=$("sort");s.value="sb";s.dispatchEvent(new Event("change",{bubbles:true}));s.dispatchEvent(new Event("input",{bubbles:true}));document.querySelector(".cat").scrollIntoView()'
+          shoot butik/3-sok 15 -shotJS 'document.querySelector("#chips button[data-cat=all]").click();const q=$("q");q.value="tuborg";q.dispatchEvent(new Event("input",{bubbles:true}));document.querySelector(".cat").scrollIntoView()'
           xcrun simctl ui "$UDID" appearance dark
-          xcrun simctl terminate "$UDID" "$BUNDLE" || true
-          xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "(sv)" -AppleLocale "sv"
-          sleep 15
-          xcrun simctl io "$UDID" screenshot "screenshots/sv-dark.png"
+          shoot butik/4-morkt 15 -shotJS 'scrollTo(0,0)'
+          xcrun simctl ui "$UDID" appearance light
+          # App Review screenshots of the in-app purchase `unlock`: the lock screen and the trial with the buy button.
+          # The simulator has no products, so an example price is shown (change it if the App Store price changes).
+          shoot kop/unlock-locked-sv 15 -shot locked -shotPrice "12 kr"
+          shoot kop/unlock-trial-sv 15 -shot trial -shotPrice "12 kr" -shotJS 'scrollTo(0,0)'
+          for f in screenshots/*/*.png; do
+            echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')"
+          done
 
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: iphone-screenshots
-          path: ios/screenshots/*.png
+          path: ios/screenshots/
 
       - uses: actions/upload-artifact@v4
         if: always()

@@ -24,7 +24,15 @@ final class Unlock {
         self.onChange = onChange
         owned = defaults.bool(forKey: "owned")
         price = defaults.string(forKey: "price") ?? ""
-        trialEnd = Unlock.firstOpen() + Unlock.trialMs
+        let start = Unlock.firstOpen()
+        // Byggflödets skärmbilder (-screenshots): `-shot locked` visar låssidan, `-shot trial` provperioden med
+        // köpknappen, och `-shotPrice "12 kr"` ger ett exempelpris eftersom simulatorn inte har några produkter.
+        switch Unlock.shot {
+        case "locked": trialEnd = Unlock.nowMs() - 3600 * 1000
+        case "trial": trialEnd = Unlock.nowMs() + Unlock.trialMs
+        default: trialEnd = start + Unlock.trialMs
+        }
+        if price.isEmpty, let p = Unlock.shotPrice { price = p }
         updates = Task { [weak self] in
             for await result in Transaction.updates {
                 if case .verified(let t) = result { await t.finish() }
@@ -92,6 +100,10 @@ final class Unlock {
         defaults.set(price, forKey: "price")
         onChange(stateJson())
     }
+
+    static let screenshots = ProcessInfo.processInfo.arguments.contains("-screenshots")
+    static var shot: String? { screenshots ? UserDefaults.standard.string(forKey: "shot") : nil }
+    static var shotPrice: String? { screenshots ? UserDefaults.standard.string(forKey: "shotPrice") : nil }
 
     // MARK: - Första öppningen
 
