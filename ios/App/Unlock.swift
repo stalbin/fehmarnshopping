@@ -5,7 +5,7 @@ import StoreKit
 /// Provperiod och engångsköp, som i Android-appen (Unlock.java): appen fungerar i 2 dygn från första öppningen,
 /// sedan låses den upp med engångsköpet `unlock` i App Store (icke förbrukningsbar produkt, ca 1 €).
 /// Första öppningen sparas i nyckelringen (Keychain), som finns kvar om appen tas bort och installeras igen.
-/// Gratisprodukten `trial_2_days` ("2-day Trial", icke förbrukningsbar med priset 0) är hur Apple vill att en tidsbegränsad
+/// Gratisprodukten `fehmarn_trial_2_days` ("2-day Trial", icke förbrukningsbar med priset 0) är hur Apple vill att en tidsbegränsad
 /// provperiod före ett engångsköp ska se ut (App Review Guidelines 3.1.1). Välkomstrutan i sidan startar den; appen
 /// fungerar även utan den. Om den hämtats räknas provperioden från det datumet, om det är tidigare.
 /// Sidan visar läget; appen skickar det som JSON:
@@ -13,7 +13,8 @@ import StoreKit
 @MainActor
 final class Unlock {
     static let product = "unlock"
-    static let trialProduct = "trial_2_days"
+    // Produkt-id:n är unika för hela utvecklarkontot i App Store; trial_2_days används redan av Arena-appen.
+    static let trialProduct = "fehmarn_trial_2_days"
     static let trialMs: Int64 = 2 * 24 * 3600 * 1000
 
     private let onChange: (String) -> Void
@@ -102,7 +103,7 @@ final class Unlock {
         }
     }
 
-    /// Gratis provperiod: "köper" `trial_2_days` (priset 0). Avbrutet eller misslyckat köp gör inget; provperioden
+    /// Gratis provperiod: "köper" `fehmarn_trial_2_days` (priset 0). Avbrutet eller misslyckat köp gör inget; provperioden
     /// räknas ändå från första öppningen.
     func startTrial() async {
         if trialStoreProduct == nil { await loadProduct() }

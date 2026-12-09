@@ -20,7 +20,7 @@
       "localizations" : [
         { "description" : "Prova appen gratis i två dygn.", "displayName" : "2-day Trial", "locale" : "sv" }
       ],
-      "productID" : "trial_2_days",
+      "productID" : "fehmarn_trial_2_days",
       "referenceName" : "2-day Trial",
       "type" : "NonConsumable"
     }

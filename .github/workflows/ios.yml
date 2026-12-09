@@ -107,7 +107,7 @@ jobs:
           xcrun simctl ui "$UDID" appearance dark
           shoot butik/4-morkt 15 -shotJS 'scrollTo(0,0)'
           xcrun simctl ui "$UDID" appearance light
-          # App Review screenshots of the in-app purchases: `unlock` (the lock screen) and `trial_2_days` (the welcome box
+          # App Review screenshots of the in-app purchases: `unlock` (the lock screen) and `fehmarn_trial_2_days` (the welcome box
           # with the free trial button). The simulator has no products, so an example price is shown (change it if the
           # App Store price changes).
           shoot kop/unlock-locked-sv 15 -shot locked -shotPrice "12 kr"
