@@ -9,7 +9,7 @@
       "localizations" : [
         { "description" : "Låser upp appen för alltid.", "displayName" : "Lås upp Fehmarnshopping", "locale" : "sv" }
       ],
-      "productID" : "unlock",
+      "productID" : "fehmarn_unlock_app",
       "referenceName" : "Lås upp Fehmarnshopping",
       "type" : "NonConsumable"
     },

@@ -132,7 +132,7 @@ Bundle-id är `io.github.stalbin.fehmarnshopping`.
   och monopolen öppnas i Safari. Sidan talar med appen via `window.FPApp` (state, buy, restore, copy), som i Android.
 - `ios/App/Prices.swift` hämtar och sparar prisfilen (aldrig en trasig fil), `ios/App/Unlock.swift` sköter provperioden
   och köpet via StoreKit 2.
-- **Provperiod och köp:** 2 dygn från första öppningen, sedan engångsköpet `unlock`. Första öppningen sparas också i
+- **Provperiod och köp:** 2 dygn från första öppningen, sedan engångsköpet (`unlock` i Google Play, `fehmarn_unlock_app` i App Store). Första öppningen sparas också i
   iPhonens nyckelring, så provperioden börjar inte om när appen installeras om. "Återställ köp" finns på sidan.
 
 **Bygga.** En iPhone-app kan bara byggas med Xcode på en Mac. Arbetsflödet *iPhone app* (`.github/workflows/ios.yml`)
@@ -143,7 +143,7 @@ Med en Mac: `python3 -I ios/prepare.py && cd ios && xcodegen generate && open Fe
 
 **App Store** (kräver Apple Developer Program, 99 USD om året):
 1. Skapa appen i App Store Connect med bundle-id `io.github.stalbin.fehmarnshopping`.
-2. Under *Köp inom appen* skapar du två icke förbrukningsbara produkter: `unlock` (priset, t.ex. 12 kr) och
+2. Under *Köp inom appen* skapar du två icke förbrukningsbara produkter: `fehmarn_unlock_app` (priset, t.ex. 12 kr) och
    `fehmarn_trial_2_days` med priset 0 och namnet "2-day Trial". Den senare är hur Apple vill att en tidsbegränsad provperiod
    före ett engångsköp ska se ut (App Review Guidelines 3.1.1); välkomstrutan på iPhone startar den.
 3. Signering och uppladdning till TestFlight läggs till i arbetsflödet när kontot är aktiverat.
