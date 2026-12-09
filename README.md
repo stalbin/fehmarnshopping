@@ -143,7 +143,9 @@ Med en Mac: `python3 -I ios/prepare.py && cd ios && xcodegen generate && open Fe
 
 **App Store** (kräver Apple Developer Program, 99 USD om året):
 1. Skapa appen i App Store Connect med bundle-id `io.github.stalbin.fehmarnshopping`.
-2. Under *Köp inom appen* skapar du en icke förbrukningsbar produkt med id `unlock` och priset 1 €.
+2. Under *Köp inom appen* skapar du två icke förbrukningsbara produkter: `unlock` (priset, t.ex. 12 kr) och
+   `trial_2_days` med priset 0 och namnet "2-day Trial". Den senare är hur Apple vill att en tidsbegränsad provperiod
+   före ett engångsköp ska se ut (App Review Guidelines 3.1.1); välkomstrutan på iPhone startar den.
 3. Signering och uppladdning till TestFlight läggs till i arbetsflödet när kontot är aktiverat.
 
 Apple granskar appar som mest visar en webbsida extra noga (riktlinje 4.2). Appen har egna funktioner (priser utan nät,

@@ -5,19 +5,26 @@ import StoreKit
 /// Provperiod och engångsköp, som i Android-appen (Unlock.java): appen fungerar i 2 dygn från första öppningen,
 /// sedan låses den upp med engångsköpet `unlock` i App Store (icke förbrukningsbar produkt, ca 1 €).
 /// Första öppningen sparas i nyckelringen (Keychain), som finns kvar om appen tas bort och installeras igen.
-/// Sidan visar läget; appen skickar det som JSON: {trialEnd, owned, pending, price, err?, none?}.
+/// Gratisprodukten `trial_2_days` ("2-day Trial", icke förbrukningsbar med priset 0) är hur Apple vill att en tidsbegränsad
+/// provperiod före ett engångsköp ska se ut (App Review Guidelines 3.1.1). Välkomstrutan i sidan startar den; appen
+/// fungerar även utan den. Om den hämtats räknas provperioden från det datumet, om det är tidigare.
+/// Sidan visar läget; appen skickar det som JSON:
+/// {trialEnd, owned, pending, price, trialItem, trialAvail, trialTaken, shotWelcome?, err?, none?}.
 @MainActor
 final class Unlock {
     static let product = "unlock"
+    static let trialProduct = "trial_2_days"
     static let trialMs: Int64 = 2 * 24 * 3600 * 1000
 
     private let onChange: (String) -> Void
     private let defaults = UserDefaults.standard
-    let trialEnd: Int64
+    private(set) var trialEnd: Int64
     private var owned: Bool
     private var pending = false
     private var price: String
     private var storeProduct: Product?
+    private var trialStoreProduct: Product?
+    private var trialTaken = false
     private var updates: Task<Void, Never>?
 
     init(onChange: @escaping (String) -> Void) {
@@ -26,10 +33,11 @@ final class Unlock {
         price = defaults.string(forKey: "price") ?? ""
         let start = Unlock.firstOpen()
         // Byggflödets skärmbilder (-screenshots): `-shot locked` visar låssidan, `-shot trial` provperioden med
-        // köpknappen, och `-shotPrice "12 kr"` ger ett exempelpris eftersom simulatorn inte har några produkter.
+        // köpknappen, `-shot welcome` välkomstrutan med knappen för gratis provperiod, och `-shotPrice "12 kr"` ger ett
+        // exempelpris eftersom simulatorn inte har några produkter.
         switch Unlock.shot {
         case "locked": trialEnd = Unlock.nowMs() - 3600 * 1000
-        case "trial": trialEnd = Unlock.nowMs() + Unlock.trialMs
+        case "trial", "welcome": trialEnd = Unlock.nowMs() + Unlock.trialMs
         default: trialEnd = start + Unlock.trialMs
         }
         if price.isEmpty, let p = Unlock.shotPrice { price = p }
@@ -43,7 +51,13 @@ final class Unlock {
     }
 
     func stateJson(err: Bool = false, none: Bool = false) -> String {
-        var o: [String: Any] = ["trialEnd": trialEnd, "owned": owned, "pending": pending, "price": price]
+        let welcomeShot = Unlock.shot == "welcome"
+        var o: [String: Any] = ["trialEnd": trialEnd, "owned": owned, "pending": pending, "price": price,
+                                // i butiksbilderna (-screenshots utan -shot welcome) visas ingen välkomstruta
+                                "trialItem": !Unlock.screenshots || welcomeShot,
+                                "trialAvail": trialStoreProduct != nil || welcomeShot,
+                                "trialTaken": trialTaken && !welcomeShot]
+        if welcomeShot { o["shotWelcome"] = true }
         if err { o["err"] = true }
         if none { o["none"] = true }
         let data = (try? JSONSerialization.data(withJSONObject: o)) ?? Data("{}".utf8)
@@ -54,7 +68,12 @@ final class Unlock {
     func refresh(reportNone: Bool = false) async {
         var has = false
         for await result in Transaction.currentEntitlements {
-            if case .verified(let t) = result, t.productID == Unlock.product, t.revocationDate == nil { has = true }
+            guard case .verified(let t) = result, t.revocationDate == nil else { continue }
+            if t.productID == Unlock.product { has = true }
+            if t.productID == Unlock.trialProduct {
+                trialTaken = true
+                adoptStart(Int64(t.originalPurchaseDate.timeIntervalSince1970 * 1000))
+            }
         }
         owned = has
         if has { pending = false }
@@ -83,6 +102,15 @@ final class Unlock {
         }
     }
 
+    /// Gratis provperiod: "köper" `trial_2_days` (priset 0). Avbrutet eller misslyckat köp gör inget; provperioden
+    /// räknas ändå från första öppningen.
+    func startTrial() async {
+        if trialStoreProduct == nil { await loadProduct() }
+        guard let p = trialStoreProduct else { onChange(stateJson(err: true)); return }
+        if case .success(let result)? = try? await p.purchase(), case .verified(let t) = result { await t.finish() }
+        await refresh()
+    }
+
     /// "Återställ köp": synkar med App Store (kan be om inloggning) och läser köpet igen.
     func restore() async {
         do {
@@ -94,7 +122,9 @@ final class Unlock {
     }
 
     private func loadProduct() async {
-        guard let p = try? await Product.products(for: [Unlock.product]).first else { return }
+        guard let products = try? await Product.products(for: [Unlock.product, Unlock.trialProduct]) else { return }
+        trialStoreProduct = products.first { $0.id == Unlock.trialProduct }
+        guard let p = products.first(where: { $0.id == Unlock.product }) else { onChange(stateJson()); return }
         storeProduct = p
         price = p.displayPrice                              // i köparens valuta, t.ex. "11,00 kr" eller "1,00 €"
         defaults.set(price, forKey: "price")
@@ -106,6 +136,14 @@ final class Unlock {
     static var shotPrice: String? { screenshots ? UserDefaults.standard.string(forKey: "shotPrice") : nil }
 
     // MARK: - Första öppningen
+
+    /// Provperioden räknas från ett tidigare datum (när gratisprodukten hämtades, t.ex. på en annan enhet).
+    private func adoptStart(_ ms: Int64) {
+        guard Unlock.shot == nil, ms > 0, ms + Unlock.trialMs < trialEnd else { return }
+        trialEnd = ms + Unlock.trialMs
+        UserDefaults.standard.set(NSNumber(value: ms), forKey: "first_open")
+        Unlock.setKeychainInt("first_open", ms)
+    }
 
     private static func nowMs() -> Int64 { Int64(Date().timeIntervalSince1970 * 1000) }
 

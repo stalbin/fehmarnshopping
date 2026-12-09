@@ -3,7 +3,7 @@ import WebKit
 
 /// Sidan (Web/index.html, samma som i Android-appen) i en WKWebView. Sidan ber om data.js, som appen bygger av den
 /// nyaste prisfilen. Sidor och filer från appen själv har adressen fpapp://app/…; länkar till andra webbplatser
-/// öppnas i Safari. Sidan talar med appen via window.FPApp (state, buy, restore, copy), som i Android-appen.
+/// öppnas i Safari. Sidan talar med appen via window.FPApp (state, buy, restore, copy, och på iPhone trial), som i Android-appen.
 enum WebView {
     @MainActor
     final class Coordinator: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
@@ -42,7 +42,7 @@ enum WebView {
             }
         }
 
-        /// window.FPApp i sidan. state() måste svara direkt, så det senaste läget ligger färdigt i sidan.
+        /// window.FPApp i sidan (state, buy, trial, restore, copy). state() måste svara direkt, så det senaste läget ligger färdigt i sidan.
         private func installBridge(state: String) {
             guard let ucc = web?.configuration.userContentController else { return }
             ucc.removeAllUserScripts()
@@ -52,6 +52,7 @@ enum WebView {
               state:function(){return JSON.stringify(window.__fpState||{})},
               buy:function(){webkit.messageHandlers.fp.postMessage({a:"buy"})},
               restore:function(){webkit.messageHandlers.fp.postMessage({a:"restore"})},
+              trial:function(){webkit.messageHandlers.fp.postMessage({a:"trial"})},
               copy:function(t){webkit.messageHandlers.fp.postMessage({a:"copy",t:String(t)})}
             };
             """
@@ -73,6 +74,7 @@ enum WebView {
                 switch action {
                 case "buy": await self.unlock?.buy()
                 case "restore": await self.unlock?.restore()
+                case "trial": await self.unlock?.startTrial()
                 case "copy": UIPasteboard.general.string = text
                 default: break
                 }

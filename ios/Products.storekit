@@ -12,6 +12,17 @@
       "productID" : "unlock",
       "referenceName" : "Lås upp Fehmarnshopping",
       "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.0",
+      "familyShareable" : false,
+      "internalID" : "6739100002",
+      "localizations" : [
+        { "description" : "Prova appen gratis i två dygn.", "displayName" : "2-day Trial", "locale" : "sv" }
+      ],
+      "productID" : "trial_2_days",
+      "referenceName" : "2-day Trial",
+      "type" : "NonConsumable"
     }
   ],
   "settings" : { "_failTransactionsEnabled" : false, "_storeKitErrors" : [] },
