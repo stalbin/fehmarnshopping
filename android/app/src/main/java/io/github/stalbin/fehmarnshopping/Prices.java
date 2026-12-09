@@ -6,12 +6,12 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
@@ -56,7 +56,8 @@ class Prices {
         done.await(WAIT_MS, TimeUnit.MILLISECONDS);
         String packed = read(ctx.getAssets().open("prices.json"));
         if (file.exists()) {
-            String saved = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            // FileInputStream, not java.nio.file.Files: that class only exists from Android 8 (the app supports 7)
+            String saved = read(new FileInputStream(file));
             // a newer app version may pack newer prices than an old download
             if (date(saved).compareTo(date(packed)) >= 0) return saved;
         }

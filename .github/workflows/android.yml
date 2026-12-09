@@ -50,6 +50,9 @@ jobs:
           NAME: ${{ inputs.version_name }}
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
+          # Android lint stops the build on errors such as NewApi (a call that does not exist on the oldest
+          # supported Android version, minSdk 24 = Android 7), which would crash the app on those phones
+          ./gradlew --no-daemon -q lintRelease || { cat app/build/reports/lint-results-release.txt 2>/dev/null; exit 1; }
           ./gradlew --no-daemon -q bundleRelease -PversionCode="$CODE" -PversionName="$NAME"
 
       - name: Sign

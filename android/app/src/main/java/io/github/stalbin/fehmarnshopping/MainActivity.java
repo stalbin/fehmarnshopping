@@ -149,7 +149,8 @@ public class MainActivity extends Activity {
                     default:
                         return notFound();
                 }
-            } catch (Exception e) {
+            } catch (Throwable e) {
+                // this runs on a WebView thread: anything thrown here (also an Error) would close the app
                 return notFound();
             }
         }
