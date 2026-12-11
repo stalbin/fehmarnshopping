@@ -10,7 +10,7 @@ Som jämförelse visas också monopolets pris hemma. Systembolaget visas på sve
 
 Godis och tobak är inte med.
 
-Det finns ingen webbplats. Sidan och en kopia av priserna ligger inne i appen, och appen hämtar nya priser från det här repot en gång om dagen (`data/prices.json`). Appen är gratis i 2 dagar och låses sedan upp med ett engångsköp på 1 € i Google Play.
+Det finns ingen webbplats. Sidan och en kopia av priserna ligger inne i appen, och appen hämtar nya priser från det här repot en gång om dagen (`data/prices.json`). Appen är gratis i 3 dygn och låses sedan upp med ett engångsköp på 1 € i Google Play.
 
 ## Hur det hänger ihop
 
@@ -144,7 +144,7 @@ Med en Mac: `python3 -I ios/prepare.py && cd ios && xcodegen generate && open Fe
 **App Store** (kräver Apple Developer Program, 99 USD om året):
 1. Skapa appen i App Store Connect med bundle-id `io.github.stalbin.fehmarnshopping`.
 2. Under *Köp inom appen* skapar du två icke förbrukningsbara produkter: `fehmarn_unlock_app` (priset, t.ex. 12 kr) och
-   `fehmarn_trial_2_days` med priset 0 och namnet "2-day Trial". Den senare är hur Apple vill att en tidsbegränsad provperiod
+   `fehmarn_trial_2_days` med priset 0 och namnet "3-day Trial". Den senare är hur Apple vill att en tidsbegränsad provperiod
    före ett engångsköp ska se ut (App Review Guidelines 3.1.1); välkomstrutan på iPhone startar den.
 3. Signering och uppladdning till TestFlight läggs till i arbetsflödet när kontot är aktiverat.
 
@@ -163,7 +163,7 @@ Appen visar sidan i en WebView. Sidan (`index.html`, byggd av mallen) och en kop
 Koden ligger i `android/app/src/main/java/io/github/stalbin/fehmarnshopping/`. `MainActivity.java` sköter fönstret och kopplingen till sidan, `Prices.java` prisfilen och `Unlock.java` provperioden och köpet.
 
 ### Provperiod och engångsköp
-Appen är gratis i 2 dagar, räknat från första installationen. Därefter visar den en skärm där man låser upp appen med ett engångsköp. Under provperioden står det i ⋮-menyn hur lång tid som är kvar, och man kan köpa direkt därifrån.
+Appen är gratis i 3 dygn, räknat från första installationen. Därefter visar den en skärm där man låser upp appen med ett engångsköp. Under provperioden står det i ⋮-menyn hur lång tid som är kvar, och man kan köpa direkt därifrån.
 
 - **Produkt i Play Console:** produkten heter `unlock` (en *engångsprodukt*, inte en prenumeration). Priset sätts i Play Console, och Play räknar om det till köparens valuta. Appen visar det pris som Play anger.
 - **Bekräftelse:** Köpet bekräftas av appen själv, så det behövs ingen egen server. Google återbetalar köp som inte bekräftats inom 3 dagar.
