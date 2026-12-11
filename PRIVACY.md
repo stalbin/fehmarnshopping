@@ -41,7 +41,7 @@ Fehmarnshopping is an app for Android and iPhone that compares drink prices in s
 
 - **On your phone:** Your shopping list and settings are stored only in the app on your phone and are never sent anywhere. For the trial period the app saves the date it was first opened and whether it has been bought; on iPhone that date is also kept in the phone's keychain, so the trial does not restart if the app is reinstalled. It is never sent anywhere.
 - **Network:** Once a day the app downloads the latest price file from GitHub (raw.githubusercontent.com), and it loads fonts from Google Fonts. Like any web server, these services see your IP address. Nothing about you or your list is sent.
-- **Purchase:** The app is free for 2 days and can then be unlocked with a one-time purchase in Google Play (Android) or the App Store (iPhone). Google or Apple handles the payment under [Google's privacy policy](https://policies.google.com/privacy) or [Apple's privacy policy](https://www.apple.com/legal/privacy/), and the app receives no payment details. On iPhone the free "2-day Trial" item starts the trial period.
+- **Purchase:** The app is free for 3 days and can then be unlocked with a one-time purchase in Google Play (Android) or the App Store (iPhone). Google or Apple handles the payment under [Google's privacy policy](https://policies.google.com/privacy) or [Apple's privacy policy](https://www.apple.com/legal/privacy/), and the app receives no payment details. On iPhone the free "2-day Trial" item starts the trial period.
 - **No tracking:** There are no ads, no tracking and no analytics.
 
 Questions: https://github.com/stalbin/fehmarnshopping/issues.

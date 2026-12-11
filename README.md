@@ -132,7 +132,7 @@ Bundle-id är `io.github.stalbin.fehmarnshopping`.
   och monopolen öppnas i Safari. Sidan talar med appen via `window.FPApp` (state, buy, restore, copy), som i Android.
 - `ios/App/Prices.swift` hämtar och sparar prisfilen (aldrig en trasig fil), `ios/App/Unlock.swift` sköter provperioden
   och köpet via StoreKit 2.
-- **Provperiod och köp:** 2 dygn från första öppningen, sedan engångsköpet (`unlock` i Google Play, `fehmarn_unlock_app` i App Store). Första öppningen sparas också i
+- **Provperiod och köp:** 3 dygn från första öppningen, sedan engångsköpet (`unlock` i Google Play, `fehmarn_unlock_app` i App Store). Första öppningen sparas också i
   iPhonens nyckelring, så provperioden börjar inte om när appen installeras om. "Återställ köp" finns på sidan.
 
 **Bygga.** En iPhone-app kan bara byggas med Xcode på en Mac. Arbetsflödet *iPhone app* (`.github/workflows/ios.yml`)

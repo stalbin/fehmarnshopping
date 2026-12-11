@@ -2,10 +2,10 @@ import Foundation
 import Security
 import StoreKit
 
-/// Provperiod och engångsköp, som i Android-appen (Unlock.java): appen fungerar i 2 dygn från första öppningen,
+/// Provperiod och engångsköp, som i Android-appen (Unlock.java): appen fungerar i 3 dygn från första öppningen (App Store kräver minst tre dagar),
 /// sedan låses den upp med engångsköpet `fehmarn_unlock_app` i App Store (i Google Play heter det `unlock`) (icke förbrukningsbar produkt, ca 1 €).
 /// Första öppningen sparas i nyckelringen (Keychain), som finns kvar om appen tas bort och installeras igen.
-/// Gratisprodukten `fehmarn_trial_2_days` ("2-day Trial", icke förbrukningsbar med priset 0) är hur Apple vill att en tidsbegränsad
+/// Gratisprodukten `fehmarn_trial_2_days` ("3-day Trial", icke förbrukningsbar; id:t har kvar "2_days" eftersom det inte går att ändra med priset 0) är hur Apple vill att en tidsbegränsad
 /// provperiod före ett engångsköp ska se ut (App Review Guidelines 3.1.1). Välkomstrutan i sidan startar den; appen
 /// fungerar även utan den. Om den hämtats räknas provperioden från det datumet, om det är tidigare.
 /// Sidan visar läget; appen skickar det som JSON:
@@ -15,7 +15,7 @@ final class Unlock {
     static let product = "fehmarn_unlock_app"
     // Produkt-id:n är unika för hela utvecklarkontot i App Store (trial_2_days används av Arena-appen), därav prefixet.
     static let trialProduct = "fehmarn_trial_2_days"
-    static let trialMs: Int64 = 2 * 24 * 3600 * 1000
+    static let trialMs: Int64 = 3 * 24 * 3600 * 1000
 
     private let onChange: (String) -> Void
     private let defaults = UserDefaults.standard

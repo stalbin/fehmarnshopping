@@ -23,13 +23,13 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * Free for 2 days from installation, then a one-time in-app product ("unlock", 1 EUR in Play Console).
+ * Free for 3 days from installation, then a one-time in-app product ("unlock", 1 EUR in Play Console).
  * Purchases are acknowledged here in the app (Google refunds purchases that are not acknowledged
  * within 3 days). The last known result is kept, so a bought app stays open when the phone is offline.
  */
 class Unlock implements PurchasesUpdatedListener {
     static final String PRODUCT = "unlock";
-    static final long TRIAL_MS = 2 * 24 * 3600_000L;
+    static final long TRIAL_MS = 3 * 24 * 3600_000L;
 
     private final Activity act;
     private final Consumer<String> onChange;   // gets stateJson()

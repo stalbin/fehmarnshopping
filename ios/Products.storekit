@@ -18,7 +18,7 @@
       "familyShareable" : false,
       "internalID" : "6739100002",
       "localizations" : [
-        { "description" : "Prova appen gratis i två dygn.", "displayName" : "2-day Trial", "locale" : "sv" }
+        { "description" : "Prova appen gratis i tre dygn.", "displayName" : "3-day Trial", "locale" : "sv" }
       ],
       "productID" : "fehmarn_trial_2_days",
       "referenceName" : "2-day Trial",
