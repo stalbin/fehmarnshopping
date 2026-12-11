@@ -132,9 +132,9 @@ final class Unlock {
         onChange(stateJson())
     }
 
-    static let screenshots = ProcessInfo.processInfo.arguments.contains("-screenshots")
-    static var shot: String? { screenshots ? UserDefaults.standard.string(forKey: "shot") : nil }
-    static var shotPrice: String? { screenshots ? UserDefaults.standard.string(forKey: "shotPrice") : nil }
+    static let screenshots = screenshotMode
+    static var shot: String? { screenshots ? screenshotSetting("shot") : nil }
+    static var shotPrice: String? { screenshots ? screenshotSetting("shotPrice") : nil }
 
     // MARK: - Första öppningen
 
@@ -184,3 +184,15 @@ final class Unlock {
         }
     }
 }
+
+
+// MARK: - Skärmbildsläget för App Store-bilderna
+// Byggflödet tar butiksbilderna med testbygget (Debug) och startar appen med -screenshots.
+// I App Store-versionen (Release) finns läget inte alls: det är alltid av och läser inga inställningar.
+#if DEBUG
+let screenshotMode = ProcessInfo.processInfo.arguments.contains("-screenshots")
+func screenshotSetting(_ key: String) -> String? { screenshotMode ? UserDefaults.standard.string(forKey: key) : nil }
+#else
+let screenshotMode = false
+func screenshotSetting(_ key: String) -> String? { nil }
+#endif

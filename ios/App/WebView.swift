@@ -144,7 +144,7 @@ enum WebView {
         /// kör ett skript i sidan (t.ex. fyller korgen eller väljer ett filter). Bara tillsammans med -screenshots.
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             guard Unlock.screenshots else { return }
-            var js = UserDefaults.standard.string(forKey: "shotJS") ?? ""
+            var js = screenshotSetting("shotJS") ?? ""
             if Unlock.shot == "trial" { js += ";document.getElementById('menuBtn').click()" }
             guard !js.isEmpty else { return }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { webView.evaluateJavaScript(js) }
