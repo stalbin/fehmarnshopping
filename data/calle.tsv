@@ -100,7 +100,7 @@ sprit:gin	Finsbury Gin 37,5% 1 l.	89.99
 sprit:vodka	Smirnoff Vodka 37,5% 0,7 l.	79.99
 sprit:whisky	Canadian Club Whisky 40% 1 l.	139.99
 sprit:whisky	Jack Daniels Single Barrel 45% 0,7 l.	269.99
-sprit:whisky	Grants Finest Whisky 40% 1 l.	109.99
+sprit:whisky	Grants Finest Whisky 40% 1 l.	89.99
 sprit:whisky	Jim Beam bourbon 40% 1 l.	159.99
 sprit:likor	Cointreau 40% 1 l.	179.99
 sprit:likor	Underberg 44% 30x20ml.	169.99
@@ -128,8 +128,8 @@ sprit:gin	Gordon's Gin 37,5% 1 l.	109.99
 sprit:rom	El Dorado 12YO 40% 0,7 l.	249.99
 sprit:likor	Licor 43 31% 1 l.	159.99
 sprit:whisky	Bushmills Malt 10 YO 40% 0,7 l	229.99
-sprit:vodka	Absolut Vodka Citron 40% 1 l.	127
-sprit:vodka	Absolut Vodka 40% 1 l.	127
+sprit:vodka	Absolut Vodka Citron 40% 1 l.	124.99
+sprit:vodka	Absolut Vodka 40% 1 l.	124.99
 sprit:vodka	Smirnoff Vodka 37,5% 1 l.	109.99
 sprit:vodka	Cuba Caramel 30% 0,7 l.	69.99
 sprit:vodka	Cuba Strawberry 30% 0,7 l.	69.99
@@ -161,22 +161,21 @@ lask:lask	Pepsi Cola 24x0,33 l.	62.99
 lask:lask	Pepsi Max 24x0,33 l.	62.99
 lask:lask	Mirinda 24x0,33 l.	62.99
 lask:lask	Pepsi Lemon 24x0,33l	62.99
-lask:vatten	Ramlösa Citrus 24x0,33 l.	64.99		3	187.87
-lask:vatten	Ramlösa Original 24x0,33 l.	64.99		3	187.87
+lask:vatten	Ramlösa Citrus 24x0,33 l.	62.62
+lask:vatten	Ramlösa Original 24x0,33 l.	62.62
 lask:lask	Faxe Kondi 24x0,33 l.	55
-lask:vatten	Egekilde med Brus 24x0,33 l.	59.99
-lask:vatten	Egekilde Citrus med Brus 24x0,33 l.	59.99
+lask:vatten	Egekilde med Brus 24x0,33 l.	62		3	179.99
+lask:vatten	Egekilde Citrus med Brus 24x0,33 l.	62		3	179.99
 lask:lask	Faxe Kondi 0 Kalorier 24x0,33 l. Sukkerfri	55
 lask:lask	Harboe Cola 24x0,33 l.	54.99		3	155
 lask:lask	Harboe Squash Orange 24x0,33 l.	54.99		3	155
 lask:lask	Harboe Topform 24x0,33 l.	54.99		3	155
 ol:ol	Flensburger Pilsener 4,8% 0,33 l. + pant	10
-ol:ol	Albani Blålys 7% 24x0,33 l.	85
 ol:ol	Tuborg Julebryg 5,6% 24x0,33 l.	75
 ol:ol	Carls Special Lager - 4,4% øl, 24x33cl dåse	69.99
 ol:ol	Erdinger Dunkel 0,5l + Pant	10
 ol:ol	Carlsberg Pilsner - 4,6% øl, 24x33cl dåse	79
-ol:ol	Royal Export 5,8% 24x0,33l ds.	71.99		3	199.99
+ol:ol	Royal Export 5,8% 24x0,33l ds.	71.99		3	209.99
 ol:ol	Flensburger Dunkel 4,8% 0,33 l. + pant	10
 ol:ol	Carlsberg Sort Guld Pilsner - 5,8% øl, 24x33cl dåse	79
 ol:ol	Paulaner Hefe Weissbier 5,5% 0,5 l. + pant	10
@@ -188,21 +187,20 @@ ol:ol	Slots Classic 4,6% 24x0,33 l.	59.99		3	169.99
 ol:ol	Slots Pilsner 4,6% 24x0,33 l.	59.99		3	169.99
 ol:ol	Harboe Pilsner 4,6% 24x0,33l ds	54.99		3	155
 ol:ol	Harboe Gold 5,9% 24x0,33 l.	65
-ol:ol	Fuglsang Black Bird 4,8% 24x0,33 l.	79.99
+ol:ol	Fuglsang Black Bird 4,8% 24x0,33 l.	80
 ol:ol	Erdinger Alkoholfri 0,5l +  pant	10
 ol:ol	Slots Guld 5,9% 24x0,33 l.	62.99
 ol:ol	Paulaner Salvator 7,5% 0,5 l. + pant	10
 ol:ol	Tuborg Guld - stærk pilsner 5,6% øl, 24x33cl. dåse	82.82
 ol:ol	Lapin Kulta 5,2% 24x0,33 l.	74.99
 ol:ol	Blå Thor 6% 24x0,33 l.	74.99
-ol:ol	Giraf Beer 5,6% 24x0,33cl.	71.99		3	199.99
-ol:ol	Royal Pilsner 4,6% 24x0,33l ds .	71.99		3	199.99
-ol:ol	Royal Classic 4,6% 24x0,33l ds.	71.99		3	199.99
+ol:ol	Giraf Beer 5,6% 24x0,33cl.	71.99		3	209.99
+ol:ol	Royal Pilsner 4,6% 24x0,33l ds .	71.99		3	209.99
+ol:ol	Royal Classic 4,6% 24x0,33l ds.	71.99		3	209.99
 ol:ol	Harboe Bear Beer 7,7% 24x0,33 l.	85
-ol:ol	Odense Classic 4,6% 24x0,33l ds	71.99		3	199.99
-ol:ol	Odense Pilsner 4,6% 24x0,33l ds	71.99		3	199.99
+ol:ol	Odense Classic 4,6% 24x0,33l ds	71.99		3	209.99
+ol:ol	Odense Pilsner 4,6% 24x0,33l ds	71.99		3	209.99
 ol:ol	Norrlands Guld 5,3% 24x0,33 l.	74.42		3	198.69	max9
-ol:ol	Harboe Julebryg 5,7% 24x0,33 l. ds.	59.59
 ol:ol	Spendrups Premium Gold 5,9% 24x0,33 l.	72.94		3	204.8
 ol:ol	Paulaner Weissbier 5,5% 24x0,5 l.	199.99
 ol:ol	Franziskaner Hefe Weissbier 5% 24x0,5 l.	150
@@ -224,7 +222,7 @@ sprit:akvavit	Aalborg Nordguld Akvavit 40% 0,7 l.	129.99
 vin:rose	Diamond Hill Rosé 3l BIB	64.99
 lask:lask	Matilde Kakaoskummetmælk 1 l	10
 sprit:likor	Disaronno Amaretto 28% 1 l.	149.99
-ol:ol	Royal Brown Ale 4,6% 24x33cl	71.99		3	199.99
+ol:ol	Royal Brown Ale 4,6% 24x33cl	71.99		3	209.99
 ol:ol	Rekorderlig Skovbær 7,0% 24x0,33 l.	119
 lask:energi	Red Bull Sukkerfri 24x0,25 l.	200
 vin:rose	Faustino Rivero Ulecia Rosé 5L BIB	79.99
@@ -288,7 +286,7 @@ vin:vitt	Torres Vina Esmeralda BIB 3l	119.99
 lask:lask	Fanta Zero 24x0,33 l.	62.99
 sprit:likor	Jägermeister Magnumflaske 35% 1,75 l.	249.99
 vin:rose	South Cape Rosé 3l BIB	39.99
-lask:vatten	Egekilde Blåbær & Granatæble 24x0,33 l.	59.99
+lask:vatten	Egekilde Blåbær & Granatæble 24x0,33 l.	62		3	179.99
 sprit:whisky	Famous Smoky Black 40% 1 l.	159.99
 sprit:whisky	Springbank 10YO 46% 0,7 l.	499.99
 vin:rose	Mateus Rose 1 l.	33.33
@@ -309,8 +307,8 @@ ol:ol	Carls Jul 5,6% 24 x 0,33 l.	75
 vin:rott	Antiche Terre Ripasso Superiore 0,75l	49.99
 sprit:vodka	Primakov Vodka 37,5% 1 l.	79.99
 lask:lask	Fanta Lemon 24x0,33 l.	72.99
-ol:ol	Erdinger Dunkel 5,3% 12x0,5 l.	99.99
-ol:ol	Erdinger Weissbier 5,3% 12x0,5 l.	99.99
+ol:ol	Erdinger Dunkel 5,3% 12x0,5 l.	99
+ol:ol	Erdinger Weissbier 5,3% 12x0,5 l.	99
 sprit:vodka	No.1 Premium Vodka 37,5% 3 l. BIB	225
 sprit:gin	No.1 Premium Gin 37,5% 3 l. BIB	225
 sprit:rom	No.1 Premium Rum 37,5% 3 l. BIB	225
@@ -325,7 +323,7 @@ sprit:likor	Angostura Bitter 0,20 l 44,7%	95.95
 sprit:likor	Amarula Cream 17% 1 l.	119.99
 sprit:likor	Safari 1L 20%	119.99
 sprit:likor	Grand Marnier Cordon Rouge 40% 1 l.	199.99
-sprit:whisky	Label 5 whisky 40% 1 l.	85
+sprit:whisky	Label 5 whisky 40% 1 l.	89.99
 sprit:gin	Gibson's London Gin 37,5% 1 l.	85
 sprit:cognac	Calvados Boulard Grand Solage 40% 1 l.	224.99
 sprit:cognac	Asbach Uralt 38% 1 l.	159.99
@@ -382,7 +380,7 @@ ol:ol	Eriksberg 5,3% 24x0,33 l.	91.56		5	371.76
 lask:energi	Red Bull 0,25 l. + Pant	11.99		4	40
 lask:energi	Red Bull Sukkerfri 0,25 l. + Pant	11.99		4	40
 vin:rott	Piccini Memoro Rosso 0,75l	29.99
-lask:vatten	Egekilde Hindbær & Rabarber 24x0,33 l.	59.99
+lask:vatten	Egekilde Hindbær & Rabarber 24x0,33 l.	62		3	179.99
 sprit:rom	Crystal Pirate White Rum 37,5% 1 l.	79.99
 sprit:rom	Pink Pirate Raspberry 30% 1 l.	79.99
 sprit:likor	GaJol Granatæble 16,4% 1 l.	79.99
@@ -431,7 +429,7 @@ sprit:whisky	Talisker Storm Skye Malt Whisky 45,8% 0,7 l.	249.99
 sprit:whisky	Aberlour 12YO Double Cask 40% 0,7 l.	299.99
 sprit:likor	Bailey's Chocolate 0,5l 15,7%	85
 lask:lask	Aqua full Icetea Peach 18x0,5l	46
-ol:ol	Erdinger Alkoholfri 12x0,5 l.	99.99
+ol:ol	Erdinger Alkoholfri 12x0,5 l.	99
 sprit:whisky	Glen Moray Classic Gaveæske 40% 0,7 l.	129.99
 ol:ol	Rekorderlig Passionsfrugt 4,5% 24x0,33 l.	109
 vin:rott	Diamond Hill Shiraz/Merlot 0,25l	14.99
@@ -468,7 +466,7 @@ sprit:whisky	Dimple Golden Selection 40% 0,7 l.	169.99
 sprit:rom	Legendario Elixir de Cuba 34% 0,7 l.	149.99
 sprit:?	MONIN Sirup Jordbær 0,7 l.	49.99
 sprit:?	MONIN Sirup Rørsukker 0,7 l.	49.99
-sprit:whisky	Tomintoul 10YO Single Malt Whisky 40% 0,7 l.	199.99
+sprit:whisky	Tomintoul 10YO Single Malt Whisky 40% 0,7 l.	199
 sprit:vodka	No.1 Premium Vodka 37,5% 1 l.	89.99
 sprit:gin	No.1 Premium Gin 37,5% 1 l.	89.99
 sprit:rom	No.1 Old Caribbean Dark Spiced with Rum 35% 1 l.	89.99
@@ -597,7 +595,7 @@ vin:rose	Gerard Bertrand Cote des Roses Rosé 0,75l	54.99
 vin:rott	Grande Alberone Zinfandel 0,75l	64.99
 lask:energi	Monster Ultra 12x0,5 l.	99.99
 vin:rott	Carlo Sani Grande Zinfandel 0,75l	39.99
-lask:vatten	Egekilde Hyldeblomst-Lime 24x0,33 l.	59.99
+lask:vatten	Egekilde Hyldeblomst-Lime 24x0,33 l.	62		3	179.99
 lask:lask	Fever-Tree Ginger Beer 0,5 l. + Pant	17
 vin:vitt	AU Bianco 0,75l	25
 vin:rose	AU Rosé 0,75l	25
@@ -639,7 +637,7 @@ sprit:gin	Hernö old tom gin økologisk 43% 0,5 l.	179.99
 sprit:likor	Aperol 11% 3 l.	447.47
 vin:rose	Yellow Tail Pink Moscato 0,75l	39.99
 sprit:whisky	Grant's Smokey BT 40% 1 l.	149.99
-sprit:whisky	Grant's 8 YO Sherry Cask BT 40% 1 l.	169.99
+sprit:whisky	Grant's 8 YO Sherry Cask BT 40% 1 l.	99
 sprit:gin	Malfy Gin con Limone 41% 0,7 l.	159.99
 sprit:gin	Malfy Gin con Arancia 41% 0,7 l.	159.99
 sprit:gin	Malfy Gin Rosa 41% 0,7 l.	159.99
@@ -674,7 +672,7 @@ vin:rose	Bree Rosé 0,75l	29.99
 vin:rose	Bree Rosé 3l BIB	79.99
 sprit:?	Jack Daniel's Lynchburg 10% 0,33 l. + pant	20
 sprit:gin	MoM Love 0,7l 37,5%	119.99
-lask:vatten	Ramlösa Hyldeblomst & Lime 24x0,33 l.	64.99		3	187.87
+lask:vatten	Ramlösa Hyldeblomst & Lime 24x0,33 l.	62.62
 sprit:?	Classic Cocktails Mojito 12,5% 1,5 l.	89.99
 sprit:vodka	Belvedere Vodka 40% 1,75 l.	499.99
 sprit:rom	Companero Extra Añejo 0,7l. 54%	199.99
@@ -686,21 +684,19 @@ vin:rott	Maxale Primitivo Appass. 0,75l	59.95
 vin:rott	Zensa Primitivo 0,75l	39.99
 vin:rott	Silverboom Black Label 3L BIB	99.99
 sprit:likor	Små Konger 16,4% 1 l.	59.99
-ol:ol	Grimbergen Noel 6,5% 6x0,75 l.	99.99
+ol:ol	Grimbergen Noel 6,5% 6x0,75 l.	69.99
 vin:stark	Taylors Vintage 2016 Port 0,75l	699
 sprit:likor	Kleiner Feigling Mix-Bringsel 12x0,02l	59.99
 sprit:likor	Fisk Pure Raw Salty Caramel 16,4% 0,7l	89.99
-sprit:gin	Skagerrak Gin 0,7l 44,9%	179.99
 sprit:?	Classic Cocktail Raspb. Mojito 12,5% 1,5l.	89.99
 sprit:likor	Glitter Fisk Diamond 0,7l 15%	84.99
 vin:rott	Butchers Cut Malbec 3l BIB	79.99
 lask:energi	Cult Energy Original 12x0,5l	69.99
-ol:ol	Skovlyst India Pale Ale 5,5% 0,5 l. + pant	15
 sprit:rom	Motörhead Caribbean Rum 40% 0,7 l.	239.99
 sprit:rom	Bacardi Rum Añejo 4 100cl	169.99
 sprit:rom	Bacardi Rum Diez 70cl	299.99
 sprit:gin	Bombay Sapphire East 42% 0,7 l.	139.99
-ol:ol	Royal 0,0% 24x033l	71.99		3	199.99
+ol:ol	Royal 0,0% 24x033l	71.99		3	209.99
 vin:mouss	Mionetto Prosecco DOC Brut 0,75l	49.99
 ol:ol	Budweiser 24x0,33l 5.0%	109.99
 sprit:likor	Små Fugle 16,4% 1 l.	59.99
@@ -724,7 +720,7 @@ sprit:likor	Råstoff Pure Liquorice rør 0,02l. 16,4%	5
 lask:energi	Monster Energy Mango Loco 12x0,5 l.	99.99
 lask:energi	Monster Energy Rehab Peach 12x0,5 l.	99.99
 ol:ol	Grøn Tuborg 0,0% Pilsner - Alkoholfri øl, 24x33cl dåse	69.99
-ol:ol	Albani 1859 5,2% 24x0,33 l.	79.99
+ol:ol	Albani 1859 5,2% 24x0,33 l.	80
 sprit:rom	Patridom Gran Reserva 40% 0,7L	159.99
 sprit:likor	Pure Lakrids 16,4% 0,7 l.	99.99
 vin:vitt	Bree Riesling 0,75l	29.99
@@ -739,8 +735,8 @@ lask:energi	Monster Rehab Peach 0,5l ds DPG + pant	14		4	40
 lask:energi	Monster Rossi 0,5l ds DPG + pant	14		4	40
 lask:energi	Monster Ultra White 0,5l ds DPG + pant	14.99		4	40
 vin:stark	Grahams The Tawny Port 0,75l	89.99
-sprit:whisky	Label 5 Bourbon Barrel 40% 1 l.	85
-sprit:gin	Rammstein Gin 40% 0,7 l.	179.99
+sprit:whisky	Label 5 Bourbon Barrel 40% 1 l.	89.99
+sprit:gin	Rammstein Gin 40% 0,7 l.	239.99
 sprit:?	Shake-It Lime 0,5 l.	29.99
 sprit:?	Shake-It Mango 0,5 l.	29.99
 sprit:?	Shake-It Grenadine 0,5 l.	29.99
@@ -753,7 +749,7 @@ sprit:rom	Ron Anejo Botran 18 Solera 1893 40% 0,7 l.	259.99
 sprit:whisky	Macallan 18 YO Double Cask 43% 0,7 l.	1899.99
 sprit:whisky	Aberfeldy 16 Years 40% 0,7 l.	499.99
 vin:mouss	Mionetto Prosecco Magnum 1,5l	139.99
-sprit:whisky	Tomintoul TUNDRA Malt Whisky 40% 1 l.	269.99
+sprit:whisky	Tomintoul TUNDRA Malt Whisky 40% 1 l.	199
 sprit:whisky	Aberlour 14Y 40% 0,7 l.	399.99
 vin:rott	Joseph Pellerin Côtes du Rhône Rouge 0,75l	34.99
 sprit:gin	Gordon's Sicilian Lemon Gin 37,5% 0,7 l.	85
@@ -777,25 +773,25 @@ sprit:whisky	Glengoyne 12YO 43% 0,7 l.	249.99
 vin:vitt	Bree Free White Alkoholfri 0,75l	29.99
 vin:rose	Bree Free Rosé Alkoholfri 0,75l	29.99
 sprit:likor	Glitter Fisk Ruby 15% 0,7 l.	84.99
-ol:ol	Royal Classic 0,0% 24x0,33 l.	71.99		3	199.99
+ol:ol	Royal Classic 0,0% 24x0,33 l.	71.99		3	209.99
 sprit:cognac	METAXA 7* 40% 0,7 l.	124.99
 sprit:?	Shake-it Rhubarb 0,5 l.	29.99
 sprit:likor	Ströms Punsch 26% 0,5 l.	59.99
-sprit:rom	Dragon Blood Superior Strength 50% 0,5 l.	129.99
+sprit:rom	Dragon Blood Superior Strength 50% 0,5 l.	50
 lask:lask	Faxe Kondi 24x0,33 l. PET	55
 lask:lask	Faxe Kondi 0 kal. 24x0,33 l. PET	55
-lask:vatten	Aqua D'or Sparkles Hindbær & Jordbær 20x0,3l pet	48.99		3	139
-lask:vatten	Aqua D'or Sparkles Hyldeblomst & Citron 20x0,3 l. pet	48.99		3	139
-lask:vatten	Aqua D'or Sparkles Blåbær & Solbær 20x0,3l pet	48.99		3	139
+lask:vatten	Aqua D'or Sparkles Hindbær & Jordbær 20x0,3l pet	48.99		3	139.99
+lask:vatten	Aqua D'or Sparkles Hyldeblomst & Citron 20x0,3 l. pet	48.99		3	139.99
+lask:vatten	Aqua D'or Sparkles Blåbær & Solbær 20x0,3l pet	48.99		3	139.99
 lask:vatten	Aqua D'or Brus Citrus 20x0,3 l. pet	39.99
-lask:lask	Aqua D'or Black Tea Fersken 20x0,3 l. pet	48.99		3	139
-lask:lask	Aqua D'or Black Tea Mango 20x0,3 l. pet	48.99		3	139
+lask:lask	Aqua D'or Black Tea Fersken 20x0,3 l. pet	48.99		3	139.99
+lask:lask	Aqua D'or Black Tea Mango 20x0,3 l. pet	48.99		3	139.99
 lask:lask	Tuborg Squash sukkerfri 24x0,33l	59.99
 lask:lask	Coca-Cola Vanilla 24x0,33 l.	72.99
 sprit:gin	The Botanist Gin 46% 1 l.	269.99
 lask:lask	Harboe Hindbær sugar free 24x0,33 l.	54.99		3	155
 vin:rott	Balestino Tempranillo 3l BIB	59.99
-sprit:whisky	Jack Daniels Apple 35% 1 l.	200
+sprit:whisky	Jack Daniels Apple 35% 1 l.	199.99
 sprit:gin	Gin Mare 42,7%  1l.	299.99
 sprit:rom	Kraken Black Spiced 40% 1 l.	199.99
 sprit:likor	Små Sure Lemon Sorbet 16,4% 1 l.	59.99
@@ -827,8 +823,8 @@ vin:rott	Lisa 1503 Rosso 3l BIB	89.99
 vin:mouss	Mionetto Prosecco 0,0% Alkoholfri 0,75l	49.99
 sprit:gin	Bottega Bacur Gin 40% 1 l.	229.99
 sprit:whisky	Johnnie Walker Red Label 0,7l 40%	89.99
-sprit:vodka	Absolut Vanilia 38% 1 l.	127
-sprit:vodka	Absolut Raspberri 38% 1 l.	127
+sprit:vodka	Absolut Vanilia 38% 1 l.	124.99
+sprit:vodka	Absolut Raspberri 38% 1 l.	124.99
 vin:rott	Verosso Red Blend 0,75l	33.99
 sprit:rom	El Dorado 8YO 40% 0,7l	179.99
 sprit:whisky	Famous Grouse Sherry Cask 40% 1l	159.99
@@ -841,7 +837,7 @@ ol:ol	Brutal Brewing A Ship Full of IPA 5,8% 24x0,33l	99.49
 lask:energi	High Speed Isotonic 18x0,5l	59.99
 vin:rott	Maximus Negr. Zinfandel 0,75l	34.99
 sprit:likor	Små Sure Sour Raspberry 16,4% 1 l.	59.99
-sprit:rom	Bacardi Spiced 35 % 1 l.	129.99
+sprit:rom	Bacardi Spiced 35 % 1 l.	130
 sprit:likor	Kleiner Klopfer Sour Mix 15% 25x20ml	75
 sprit:whisky	Tamnavulin Oloroso 40% 1l	229.99
 sprit:whisky	Jura Red Wine Cask 40% 0,7l	269
@@ -873,11 +869,10 @@ lask:lask	Pepsi Max 24x0,33l pet	62.99
 lask:lask	Pepsi Max Lime 24x0,33l pet	62.99
 lask:lask	Faxe Kondi Appelsin 24x0,33l	55
 lask:lask	Faxe Kondi Appelsin 0 kal. 24x0,33l	55
-ol:ol	Tuborg Classic Øko 24x0,33l BIO	69.99
 vin:rott	Coste Carezzi Appassimento 3l	79.99
 vin:vitt	Summer Bay Sauvignon Blanc 0,75l	49.99
-lask:lask	Aqua D'or Black Tea Lemon 20x0,3l pet	48.99		3	139
-lask:vatten	Aqua D'or Sparkles Jordbær & Rabarber 20x0,3l PET	48.99		3	139
+lask:lask	Aqua D'or Black Tea Lemon 20x0,3l pet	48.99		3	139.99
+lask:vatten	Aqua D'or Sparkles Jordbær & Rabarber 20x0,3l PET	48.99		3	139.99
 vin:vitt	Cero Coma White 0,0% 0,75l	29.99
 vin:rott	Cero Coma Red 0,0% 0,75l	29.99
 vin:stark	Ferreira D.Ant. Tawny 20% 0,75l	100
@@ -897,7 +892,6 @@ vin:vitt	Grüner Veltliner 3L BIB	79.99
 sprit:gin	All About Gin 45% 0,7l	149.99
 sprit:likor	Tequilacreme Jordbær Kilda 17% 0,7l	99.99
 sprit:rom	Don Papa Masskara 40% 0,7l	229.99
-sprit:?	Captain Morgan&Cola 10% 0,25 l. + pant	15
 sprit:?	Gordon's Gin & Tonic 10% 0,25 l. + pant	15
 sprit:whisky	Shanky's Whip Irish Whiskey Liqueur 33% 0,7l	149.99
 sprit:cognac	De Luze Cognac VSOP F.C 40 % 0,7l	259.99
@@ -968,7 +962,6 @@ sprit:?	BARMIX Sirup, Strawberry 0,5l	27
 sprit:likor	Chokolade & Lakrids Creme Likør 15% 0,5l	20
 sprit:whisky	Isle of Raasay Single Malt 46,4% 0,7l	279.99
 sprit:whisky	Mac-Talla Islay Single Malt Scotch Whisky, Mara 58,2% 0,7l	379.99
-sprit:whisky	Old Perth Blended Malt Scotch Original Sherry 46% 0,7l	149.99
 sprit:gin	Gold Gin 40 % 0,7l	229.99
 sprit:likor	Underberg Læderbælte med 24 fl. 44 %	299.99
 sprit:rom	Havana Club 7 Y 40% 0,7l	169.99
@@ -1039,7 +1032,7 @@ sprit:rom	Michlers Old Bert Spiced Jamaican Kingston 40% 0,7L	169.99
 sprit:rom	English Harbour 5YO 40% 0,7L	179.99
 vin:vitt	Langgut Vinothek Spätlese 3L BiB	99.99
 vin:mouss	Verdi Mango Sparkletini 5% 0,75l	23.33
-sprit:gin	HENDRICK'S GRAND CABARET 43,4% 0,7l	229.99
+sprit:gin	HENDRICK'S GRAND CABARET 43,4% 0,7l	125
 sprit:likor	Averna Amaro Bitter 29% 1l	119.99
 sprit:likor	Frangelico Hazelnut Licor 20% 1l	70
 sprit:cognac	Grand Montand XO Brandy 40% 0,7l	79.99
@@ -1201,7 +1194,6 @@ sprit:rom	Rammstein Rum Ltd. 8 Limoux 46% 0,7l	399.99
 sprit:gin	Rammstein Schwarz Gin 40% 0,7l	239.99
 lask:lask	Coca Cola Zero Lime 24x0,33l	62.99
 lask:energi	Ultra Peachy Keen Monster Energy 12x0,5l	99.99
-lask:lask	Jolly Cola 18x0,33l PET	30
 lask:lask	Schweppes CitMix Zero 12x0,33l	41
 lask:lask	Tuborg Squash Sport sukkerfri 24x0,33l	59.99
 lask:lask	Tuborg Squash Fersken sukkerfri 24x0,33l	59.99
@@ -1262,7 +1254,7 @@ sprit:likor	Martini Bianco 14,5% 0,75l	59.99
 sprit:likor	Martini Fiero 14,5% 0,75l	59.99
 sprit:likor	Martini Rosso 14,5% 0,75l	59.99
 sprit:likor	Martini Extra Dry 15% 0,75l	59.99
-ol:ol	Thisted Smagsoplev. 10x0,33l+ PANT	99.99
+ol:ol	Thisted Smagsoplev. 10x0,33l+ PANT	99
 vin:vitt	Piccini Privata Bianco Toscana IGT 0,75l	39.99
 vin:rose	Piccini Privata Rosato Toscana IGT 0,75l	39.99
 vin:ovr	Piccini Giftbox Chianti Sp. Ed. 3x0,75l	109.99
@@ -1279,7 +1271,6 @@ vin:vitt	Philipp Kuhn Kaltst. Laum. Riesling 0,75l	109.99
 vin:vitt	Philipp Kuhn Riesling Im Großen Garten GG	199.99
 vin:rose	Tarapaca Reserva Rosé 0,75l	34.99
 vin:vitt	Makulu Cape White 0,75l	15
-vin:rose	Makulu Rosé 0,75l	15
 vin:mouss	Gratien Meyer Crémant de Loire 0,75	69.99
 ol:ol	Skovlyst Forår 0,5% 0,5l + Pant	15
 ol:ol	Skovlyst Forårsbryg 5% 0,5l + Pant	15
@@ -1309,9 +1300,6 @@ sprit:likor	Små Sport 16.4% 1,0l	59.99
 sprit:?	Smirnoff Ice Guarana 10% 0,25l + pant	15
 sprit:?	Smirnoff Ice Raspb. 10% 0,25l + pant	15
 sprit:vodka	Cuba Kurant 30% 0,7l	69.99
-sprit:?	BACARDI Mojito 10 % 0,25l + pant	15
-sprit:?	Bacardi Razz Mojito 10% 0,25 + pant	15
-sprit:?	Bacardi Pina Colada 10% 0,25l + pant	15
 vin:rott	Casillero del Diablo Cabernet Sauvignon 3l BIB	99.99
 vin:vitt	Casillero del Diablo Chardonnay 3l BIB	99.99
 vin:rose	Chilandia Rosé 3l BIB	49.99
@@ -1348,7 +1336,6 @@ vin:rott	Castel del Lago Veneto Appassimento IGT 0,75l	36.99
 sprit:likor	Boente´s Boom 24x0,02L  15% 0,48l	59.99
 sprit:likor	Boente´s Zicken 24x0,02L 15% 0,48l	59.99
 sprit:akvavit	Skandinaviska Snapsar 10x0,05l	99.99
-sprit:?	Frozen Coktails Mix 5-pack 5% 0,325l	20
 sprit:?	Frozen Coktails Flügel 5-pack 5% 0,325l	44.44
 sprit:likor	Jagtbitter 4pk 4x0,02l 30%	20
 sprit:likor	Små Love Pack 2x10 cl. 16,4% 0,2l	39.99
@@ -1361,7 +1348,6 @@ sprit:rom	Terra Verde XOS Chocolate 38% 0,7l	179.99
 sprit:rom	Terra Verde XOS coconut 40% 0,7l	179.99
 sprit:likor	Jägermeister Orange 33% 0,7l	109.99
 sprit:whisky	Glenfarclas Heritage 40% 0,7l	229.99
-sprit:whisky	Glenfarclas 10 år 40% 0,7l	300
 sprit:whisky	Glenfarclas 12 år 43% 0,7l	379.99
 sprit:whisky	Glenfarclas 15 år 46% 0,7l	529.99
 sprit:whisky	Glenfarclas 25 år 43% 0,7l	1499.99
@@ -1375,7 +1361,7 @@ sprit:likor	Dooley's White Berry 15% 0,7l	69.99
 lask:energi	Monster Ultra Strawb. Dreams 12x0,5l	99.99
 sprit:gin	Harahorn Gin 46% 1,0l	249.99
 lask:energi	Nailed 12x0,5l Berry Blush	69.99
-lask:energi	Nailed 12x0,5l Lemony Lush	69.99
+lask:energi	Nailed 12x0,5l Lemony Lush	50
 sprit:likor	Pallini Peachello 26% 0,5l	99.99
 sprit:?	Master Of Mixes Lime Juice 0,375l	39.99
 sprit:?	Master Of Mixes Citron Juice 0,375l	39.99
@@ -1407,8 +1393,8 @@ sprit:?	Aperol RTD 10,5% 3x0,2l	59.99
 sprit:gin	Nordic By Nature Rabarber Gin 37,5% 0,5l	49.99
 sprit:whisky	Aberlour A Bunadh 61,3% 0,7L	529.99
 sprit:likor	Cuppa Pope Coffee Liqueur 18% 0,5l	99.99
-sprit:whisky	Cutty Sark 12YO 40% 1l	199.99
-sprit:?	Master Of Mixes Paloma Mixer 1l	40
+sprit:whisky	Cutty Sark 12YO 40% 1l	149
+sprit:?	Master Of Mixes Paloma Mixer 1l	20
 sprit:?	Master Of Mixes Porn Star 1l	59.99
 vin:mouss	Pol Roger Brut Magnum 1,5l	699.99
 sprit:whisky	Octomore 14.2 57,7% 0,7l	1199
@@ -1416,7 +1402,7 @@ sprit:whisky	Octomore 15.2 57,9% 0,7l	1099
 sprit:whisky	Bruichladdich 11.1 Black Art 44,2% 0,7l	2999.99
 sprit:whisky	Kilchoman Machir Bay 46% 0,7l	399.99
 sprit:whisky	Kilchoman Sanaig 46% 0,7l	429.99
-sprit:whisky	Kilchoman Port Cast 50% 0,7l	599.99
+sprit:whisky	Kilchoman Port Cast 50% 0,7l	499.99
 lask:lask	Birdcage Zero Sugar Indian Tonic 8x0,5l	144.99
 lask:lask	Birdcage Zero Sugar Botanical Tonic 8x0,5l	144.99
 vin:rott	Philipp Kuhn Pinot Noir Steinb. 0,75l	299.99
@@ -1432,7 +1418,6 @@ sprit:rom	24 Days of Rum Julekalender 0,480l 43,7%	399.99
 lask:lask	Birdcage Zero Sugar Rhubarb Tonic 8x0,5l	144.99
 vin:rott	Prunotto Barolo DOCG 0,75l	319.99
 vin:mouss	Pol Roger Rosé Vintage 2019 0,75l	549.99
-vin:mouss	Pol Roger Blanc de Blancs 0,75l 2016	599.99
 vin:mouss	Pol Roger 2015 Winston Churchill 1,5l	3199
 vin:mouss	Pol Roger Brut Reserve 3L	1999
 sprit:rom	Companero Coconut 40% 0,7l	199.99
@@ -1444,12 +1429,11 @@ vin:vitt	Spier Classic Chenin Blanc 0,75l	29.99
 vin:rose	Spier Classic Rosé 0,75l	29.99
 vin:rott	Spier Classic Pinotage 0,75l	29.99
 vin:rott	Spier Classic Red Blend 0,75l	29.99
-vin:vitt	Spier Reserve Chardonnay 0,75l	59.99
-vin:vitt	Spier Reserve Chenin Blanc 0,75l	59.99
-vin:rott	Spier Reserve Shiraz 0,75l	59.99
-vin:rott	Spier Reserve Cab. Sauv. 0,75l	59.99
+vin:vitt	Spier Reserve Chardonnay 0,75l	49.99
+vin:vitt	Spier Reserve Chenin Blanc 0,75l	49.99
+vin:rott	Spier Reserve Shiraz 0,75l	49.99
+vin:rott	Spier Reserve Cab. Sauv. 0,75l	49.99
 vin:rott	Spier Shiraz Mouvedre Viognier 0,75l	139.99
-vin:vitt	Spier Moscato 3l BIB	39.99
 vin:vitt	Spier White Blend 3l BIB	69.99
 vin:rose	Spier Rosé 3l BIB	69.99
 vin:rott	Spier Red Blend 3l BIB	69.99
@@ -1532,7 +1516,6 @@ vin:ovr	Mucho Mas 0,0% Sparkl. Alkoholfri 0,75l	39.99
 sprit:likor	Aalborg AMP Shot 0,7l 16,4%	69.99
 sprit:likor	Hot n' Sweet Hindbær/Lakrids 0,7l	74.99
 sprit:akvavit	Aalborg Akvavit Taffel Rød 1L 41%	129.99
-sprit:whisky	Rock Island 46,8% 0,7l	249.99
 sprit:cognac	Christian Drouin VSOP Calvados 40% 0,7l	319.99
 sprit:cognac	Daniel Bouju Special 40% 0,7l	229.99
 vin:rott	Gransani Rosso IGT Antica Corte 0,75l	49.99
@@ -1549,7 +1532,6 @@ sprit:whisky	High Coast Berg 50% 0,7l	449.99
 sprit:whisky	High Coast Timmer 48% 0,7l	299.99
 sprit:whisky	High Coast Aurora 46% 0,7l	299.99
 sprit:gin	Beefeater London Dry Gin 40% 0,5l	59.99
-sprit:gin	Gin 1689 Pink Gin 38,5% 0,7l	99.99
 sprit:whisky	Johnnie Walker Double Black 40% 1l	199.99
 ol:ol	Carlsberg Nordlyst 24x0,33 l	69.99
 sprit:whisky	Bowmore 12 YO 40% 0,7l	349.99
@@ -1560,7 +1542,6 @@ vin:rott	Louis Jadot Sant. Cl. de Malte 0,75l	279.99
 lask:vatten	Fresh Mojito 12x0,33l	79.99
 lask:vatten	Fresh Mango 12x0,33l	79.99
 lask:vatten	Fresh Vandmelon 12x0,33l	79.99
-sprit:?	Fentimans Tonic 24x0,2l	50
 sprit:rom	Patridom Reserva Especial 0,7L 40%	149.99
 ol:ol	Kronenbourg 1664 Blanc 5% 12x0,33l ds	66.66
 ol:ol	Grimbergen Double Ambree 12x0,33l 6,5% ds	66.66
@@ -1626,7 +1607,7 @@ vin:vitt	R de Rieussec 2023 0,75l	199.99
 vin:rott	La Gurgue 2023 Margaux 0,75l	189.99
 vin:rott	Lagrave Martillac Blanc 2023 0,75	149.99
 sprit:tequila	Jose Cuervo Reposado Gold 0,7l. 38%	124.99
-lask:vatten	Ramlösa Solbær 24x0,33l	64.99		3	187.87
+lask:vatten	Ramlösa Solbær 24x0,33l	62.62
 ol:ol	Erdinger Natur Radler 2,0% 12x0,5l	99.99
 ol:ol	Erdinger Helles 5,1% 12x0,5l	99.99
 lask:lask	Coca Cola Zero 6x1,25l PET	39.99
@@ -1638,7 +1619,7 @@ vin:mouss	Nicolas Potel Chardonnay Brut Cuvee 0,75l	64.99
 vin:stark	Tio Pepe Fino Sherry 0,75l	89.99
 vin:mouss	Bree Secco 12x0,2l ds.	99.99
 sprit:likor	Bailey's Original 17% 0,35l	55
-lask:lask	Pepsi Max Big Can 20x0,5l ds	59.99
+lask:lask	Pepsi Max Big Can 20x0,5l ds	79.99
 sprit:likor	Råstoff Æble/Vanilje 16,4% 0,7L	89.99
 sprit:likor	Små Sour Peach 16,4% 1L	59.99
 sprit:?	BARMIX Sirup Passion 0,5L	27
@@ -1706,9 +1687,6 @@ vin:rose	Laroche L Rosé	34.99
 vin:ovr	Laroche Petit Chablis 0,75l	99.99
 vin:ovr	Laroche Chablis Premier Cru 0,75l	199.99
 vin:vitt	Makutu Bay Sauvignon Blanc 3L	79.99
-sprit:?	Smirnoff Ice Apple 10% 0,25l + pant	15
-sprit:?	Smirnoff Crush Lemon 10% 0,33l + pant	17.99
-sprit:?	Smirnoff Crush Mango 10% 0,33l plus pant	17.99
 vin:vitt	Burmester Lagar Reserva Branco 0,75l	49.99
 vin:rott	Burmester Lagar Reserva Tinto 0,75l	49.99
 lask:lask	Caribia Ginger Beer 12x0,33l	39.99
@@ -1754,7 +1732,7 @@ sprit:tequila	Astral Tequila Blanco 38% 0,7l	159.99
 sprit:?	Tanqueray Aperitivo 14,7% 0,7l	119.99
 sprit:?	Shaker Lemon&Lime 10% 6x0,33l	59.99
 sprit:?	Shaker Astronaut 10% 6x0,33l	59.99
-sprit:vodka	Vodka Sobieski BIB 37,50% 1,5l	129.99
+sprit:vodka	Vodka Sobieski BIB 37,50% 1,5l	60
 vin:mouss	Black Tower Spritz Guave Pink Grapefruit	29.99
 vin:rose	Poloshirt I like Rose 0,75l	20
 vin:vitt	Castel del Lago Pinot Grigio BIB 3L	94.99
@@ -1773,20 +1751,18 @@ sprit:gin	Skagerrak Gin 41,2% 0,7l	179.99
 sprit:cognac	Xante Original 30% 1l	186.25
 sprit:tequila	Sierra Tequila Reposado 35% 1l	149.99
 sprit:likor	Underberg Herbtini 3x0,02l 27%	20
-sprit:whisky	Label 5 Whisky 0,7l 40%	75
+sprit:whisky	Label 5 Whisky 0,7l 40%	75		2	125
 sprit:rom	Negrita Jamaica 0,7l 37,5%	85
 sprit:cognac	Beehive Brandy VSOP 1l 40%	109.99
 sprit:likor	Cointreau Miniature 0,05l 40%	20
-ol:ol	Refsvindinge Ale No. 24 8x0,33l fl. + Pant	99.99
 sprit:vodka	Absolut Original Vodka Haring Design 1l 40%	124.99
 sprit:likor	Små Lilla 1l 16,4 %	59.99
 ol:ol	Melleruds Utmärkta Pils. Eko. 4,2% 24x0,33l	89.33
 lask:vatten	Aqua full 12x0,33l m/ Ananas-Kokos	27
 lask:vatten	Aqua full 12x0,33l m/ Jordbær-Rabarber	27
 lask:vatten	Aqua full 12x0,33l m/ Hyldeblomst-Lime	27
-ol:ol	Jacobsen Christmas Ale 12x0,33l	66.66
+ol:ol	Jacobsen Christmas Ale 12x0,33l	55
 sprit:rom	Don Papa Alon 40%  0,7l	239.99
-ol:ol	Royal Xmas 18x0,33l	49.99
 sprit:likor	Berliner Luft 24x0,02l 18%	99.99
 sprit:whisky	Arran 10 YO 46% 0,7l	229.99
 sprit:whisky	Kilkerran 12 YO 46% 0,7l	349.99
@@ -1863,9 +1839,7 @@ sprit:vodka	Fjodor Vodka 37,5% 0,7l	49.99		6	288.88
 sprit:gin	GMG Dry Gin 37,5% 0,7l	45
 sprit:likor	Baileys Original 17% 0,05l	11.99		20	225
 sprit:likor	Koskenkorva Cream Irish Coffee 15% 0,5l	64.99
-sprit:rom	Botran Cobre 0,7l 45%	149.99
 sprit:tequila	Jose Cuervo Res de la Fam 0,7l 38%	499.99
-sprit:whisky	Mars Shinshu Maltage Cosmo 0,7l 43%	159.99
 sprit:cognac	Remy Martin XO 0,7l 40%	699.99
 sprit:cognac	Saint Remy VSOP 0,7l 40%	109.99
 sprit:cognac	Remy Martin XO Louis XIII 0,7l 40%	17999
