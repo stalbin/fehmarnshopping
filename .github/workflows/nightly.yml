@@ -35,11 +35,20 @@ jobs:
         timeout-minutes: 60
         run: PAUSE=5 python3 -I scripts/scrape.py nielsen data
 
+      - name: Fetch ALDI
+        continue-on-error: true
+        timeout-minutes: 70
+        run: python3 -I scripts/scrape.py aldi data
+
       - name: Build page
         run: |
           mkdir -p site
-          python3 -I scripts/build.py data cat.json
-          python3 -I scripts/make_app.py cat.json scripts/app_template.html site/index.html data/calle_date.txt data/systembolaget_date.txt data/vinmonopolet_date.txt
+          # data/prices.json without ALDI, for app versions from before ALDI (their page has no ALDI column)
+          NO_ALDI=1 python3 -I scripts/build.py data cat.json
+          python3 -I scripts/make_app.py cat.json scripts/app_template.html site/index.html data/calle_date.txt data/systembolaget_date.txt data/vinmonopolet_date.txt data/prices.json
+          # data/prices-v2.json with ALDI, for the current apps
+          python3 -I scripts/build.py data cat-v2.json
+          python3 -I scripts/make_app.py cat-v2.json scripts/app_template.html "$RUNNER_TEMP/index-v2.html" data/calle_date.txt data/systembolaget_date.txt data/vinmonopolet_date.txt data/prices-v2.json
 
       # publish first, so a failed save below never stops the page from updating
       - uses: actions/upload-pages-artifact@v3
