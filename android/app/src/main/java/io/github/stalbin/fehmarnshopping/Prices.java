@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
  * Until a download has worked, the copy packed in the app (assets/prices.json) is used.
  */
 class Prices {
-    static final String URL_ = "https://raw.githubusercontent.com/stalbin/fehmarnshopping/main/data/prices.json";
+    static final String URL_ = "https://raw.githubusercontent.com/stalbin/fehmarnshopping/main/data/prices-v2.json";   // with ALDI; prices.json (without) is for app versions before ALDI
     private static final long MAX_AGE_MS = 6 * 3600_000L;   // the nightly job runs once a day
     private static final long WAIT_MS = 6000;                // how long the first screen waits for a download
 
@@ -31,7 +31,7 @@ class Prices {
 
     Prices(Context ctx) {
         this.ctx = ctx.getApplicationContext();
-        this.file = new File(this.ctx.getFilesDir(), "prices.json");
+        this.file = new File(this.ctx.getFilesDir(), "prices-v2.json");
     }
 
     /** Download a new file if ours is old. Does nothing (and waits for nothing) when it is fresh. */

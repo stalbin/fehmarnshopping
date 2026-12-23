@@ -188,5 +188,92 @@ def bordershop_descriptions(res, limit=150):
     json.dump(dict(sorted(cache.items())), open(path, "w"), ensure_ascii=False, indent=0)
     print("bordershop descriptions fetched", len(todo), "cached", len(cache), flush=True)
 
+# ---- ALDI Nord (Burg auf Fehmarn, Ehlers Kamp 8; prices are the same in every ALDI Nord store) ----
+# The product range is listed in a sitemap; each product page carries its category (breadcrumb), brand, name,
+# price, pack ("0,5-L-Dose"), deposit and price per litre. aldi_cats.json remembers every page's category,
+# so a night only fetches the drink pages plus pages that are new in the sitemap.
+ALDI = "https://www.aldi-nord.de"
+ALDI_DRINKS = {"alkoholische-getraenke", "getraenke-heissgetraenke/cola-limo-schorlen", "getraenke-heissgetraenke/mineralwasser",
+               "getraenke-heissgetraenke/sport-energydrinks", "getraenke-heissgetraenke/eistee", "getraenke-heissgetraenke/alkoholfreie-getraenke",
+               "angebote/drink"}
+# weekly offers have no shop category, only "Angebote": a drink is told by its strength ("11 % Vol.") or by a deposit on a bottle or can
+ALDI_NOT_DRINK = re.compile(r"torte|kuchen|praline|schokolade|trüffel|eis\b|pralin|gummi|bonbon|marmelade|sauce|soße|aroma|essig|öl\b|duft|kerze", re.I)
+ALDI_PAUSE = float(os.environ.get("ALDI_PAUSE", "1"))
+
+def aldi_page(h):
+    """(category path, product dict or None) from a product page."""
+    cat, prod = "", None
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', h, re.S):
+        try:
+            d = json.loads(m.group(1))
+        except Exception:
+            continue
+        if d.get("@type") == "BreadcrumbList":
+            ids = [e["item"]["@id"] for e in d["itemListElement"] if "/sortiment/" in e["item"]["@id"]]
+            if ids:
+                cat = ids[-1].split("/sortiment/", 1)[1].removesuffix(".html")
+        elif d.get("@type") == "Product":
+            prod = d
+    if not cat and prod and re.search(r'mainCategoryID\\?":\\?"Angebote', h):
+        text = (prod.get("name", "") + " " + prod.get("description", ""))
+        drinkish = re.search(r"\d+(?:[.,]\d+)?\s*%\s*Vol", text) or re.search(r'tag-deposit-product', h)
+        bottle = re.search(r'data-testid="tag-sales-unit"[^>]*>[^<]*(?:L|Liter)-(?:Flasche|Dose|Tetra)', h)
+        cat = "angebote/drink" if drinkish and bottle and not ALDI_NOT_DRINK.search(text) else "angebote/other"
+    if not prod or not cat:
+        return cat, None
+    offer = prod.get("offers") or {}
+    if isinstance(offer, list):
+        offer = offer[0] if offer else {}
+    tag = lambda t: (re.search(r'data-testid="%s"[^>]*>(.*?)</span>' % t, h, re.S) or [None, ""])[1]
+    unit = html.unescape(re.sub(r"<!--.*?-->|<[^>]+>", "", tag("tag-sales-unit"))).strip()
+    dep = re.search(r"(\d+(?:[.,]\d+)?)", re.sub(r"<!--.*?-->", "", tag("tag-deposit-product")))
+    base = re.search(r"=\s*(\d+(?:[.,]\d+)?)", re.sub(r"<!--.*?-->", "", tag("tag-base-price")))
+    scale = re.sub(r"<!--.*?-->|<[^>]+>", "", tag("tag-base-price")).split("=")[0].strip()
+    num = lambda m: float(m.group(1).replace(",", ".")) if m else None
+    # an offer counts only while it is valid (offers are often published a few days early)
+    now = time.time()
+    for a, b in re.findall(r'promotionPrices\\?":\[\{\\?"validFrom\\?":(\d+),\\?"validUntil\\?":(\d+)', h)[:1]:
+        if not int(a) <= now <= int(b):
+            return cat, None
+    return cat, {"id": str(prod.get("sku", "")), "cat": cat, "desc": html.unescape(prod.get("description", "")).strip(), "brand": html.unescape((prod.get("brand") or {}).get("name") or "").strip(),
+                 "name": html.unescape(prod.get("name", "")).strip(), "p": offer.get("price"), "unit": unit,
+                 "dep": num(dep) or 0, "base": num(base), "scale": scale,
+                 # schema.org availability: InStock, or OutOfStock/SoldOut when sold out
+                 "avail": not re.search(r"OutOfStock|SoldOut|Discontinued", str(offer.get("availability", "")))}
+
+def aldi():
+    sm = get(ALDI + "/sitemaps/.aldi-nord-sitemap-products.xml")
+    urls = sorted(set(re.findall(r"<loc>(https://www\.aldi-nord\.de/produkt/[^<]+)</loc>", sm)))
+    if not urls:
+        print("aldi: empty sitemap, keeping old prices", flush=True)
+        return
+    path = os.path.join(OUT, "aldi_cats.json")
+    try:
+        cats = json.load(open(path))
+    except Exception:
+        cats = {}
+    key = lambda u: u.rsplit("/", 1)[1].removesuffix(".html")
+    drink = lambda c: any(c == d or c.startswith(d + "/") for d in ALDI_DRINKS)
+    todo = [u for u in urls if not cats.get(key(u)) or drink(cats[key(u)])]
+    res = []
+    for i, u in enumerate(todo):
+        time.sleep(ALDI_PAUSE)
+        h = get(u, tries=3)
+        if not h:
+            continue
+        cat, prod = aldi_page(h)
+        cats[key(u)] = cat
+        if prod and drink(cat) and prod["p"]:
+            prod["url"] = u.removeprefix(ALDI)
+            res.append(prod)
+        if i % 100 == 0:
+            print("aldi", i, "/", len(todo), "drinks", len(res), flush=True)
+            json.dump(dict(sorted(cats.items())), open(path, "w"), ensure_ascii=False, indent=0)
+    # forget pages that left the sitemap
+    live = {key(u) for u in urls}
+    json.dump(dict(sorted((k, v) for k, v in cats.items() if k in live)), open(path, "w"), ensure_ascii=False, indent=0)
+    save("aldi.json", res)
+    print("aldi done", len(res), "drinks of", len(urls), "products", flush=True)
+
 if __name__ == "__main__":
-    {"nielsen": nielsen, "bordershop": bordershop}[sys.argv[1]]()
+    {"nielsen": nielsen, "bordershop": bordershop, "aldi": aldi}[sys.argv[1]]()

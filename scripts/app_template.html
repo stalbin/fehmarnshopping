@@ -35,17 +35,23 @@ h2{font-size:1.35rem;font-weight:600}
 .menu .sec{display:grid;gap:6px}
 .menu .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
 .langs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.langs button{font:inherit;font-size:.9rem;font-weight:500;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);padding:8px 10px;cursor:pointer;text-align:left}
+.langs button{font:inherit;font-size:.9rem;font-weight:500;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);padding:8px 10px;min-height:42px;cursor:pointer;text-align:left}
 .langs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
 .menu .rates{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:.85rem;color:var(--muted)}
 .menu .rates input{width:100%}
+.menu .rates input[aria-invalid="true"]{border-color:var(--warn);outline-color:var(--warn)}
+.rateErr{font-size:.8rem;color:var(--warn)}
+.scrim{position:fixed;inset:0;z-index:19;background:transparent}
+.undo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);background:var(--ink);color:var(--surface);border-radius:10px;padding:8px 8px 8px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.9rem}
+.undo button{font:inherit;font-weight:700;border:0;background:transparent;color:var(--accent-soft);min-height:40px;padding:0 12px;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+.search input::placeholder{text-overflow:ellipsis}
 .menu select{width:100%}
 .filters label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
 select,input[type=number],input[type=search]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 input[type=number]{width:6.5em;font-variant-numeric:tabular-nums}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 label.check{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:.9rem!important}
-.btn{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+.btn{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
 .appInfo{margin:0;font-size:.88rem}
 .btn.buy{background:var(--accent);border-color:var(--accent);color:var(--surface);padding:10px 14px;font-size:.95rem}
@@ -59,7 +65,7 @@ label.check{display:flex!important;align-items:center;gap:8px;color:var(--ink)!i
 /* basket */
 .basket{display:grid;gap:12px}
 .basket .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
-.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .tot{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px;min-width:0}
 .tot.win{border-color:var(--best);background:var(--best-soft)}
 .tot .name{font-family:var(--display);font-weight:600;font-size:1.15rem}
@@ -68,7 +74,7 @@ label.check{display:flex!important;align-items:center;gap:8px;color:var(--ink)!i
 .tot .diff{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .tot.win .diff{color:var(--best);font-weight:600}
 .tot .gap{font-size:.8rem;color:var(--warn)}
-.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .list{border-top:3px solid var(--accent);background:var(--surface);border-radius:0 0 10px 10px;padding:12px 16px;display:grid;gap:6px;align-content:start;min-width:0}
 .list h3{margin:0;font-family:var(--display);font-size:1.05rem;font-weight:600;display:flex;justify-content:space-between;gap:8px}
 .list h3 span{font-variant-numeric:tabular-nums}
@@ -86,7 +92,7 @@ a.btn{text-decoration:none;display:inline-block}
 .how{margin:0;font-size:.78rem;color:var(--muted)}
 .copied{font-size:.85rem;color:var(--best);font-weight:600}
 #copybox{width:100%;min-height:9em;font:inherit;font-size:.85rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px}
-.pc a.sl{text-decoration:none;color:var(--muted)}
+.pc a.sl{text-decoration:none;color:var(--muted);padding:8px 0;margin:-8px 0}
 .pc a.sl:hover{color:var(--accent);text-decoration:underline}
 .hint{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:.92rem}
 
@@ -95,12 +101,41 @@ a.btn{text-decoration:none;display:inline-block}
 .search{display:flex;gap:8px}
 .search input{flex:1;min-width:0;font-size:1.05rem;padding:10px 12px;background:var(--surface)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.chips button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 16px;min-height:40px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
 .count{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.finds{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.finds h3{margin:0;font-size:.95rem}
+.finds .sub{font-size:.78rem;color:var(--muted);margin-top:-6px}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:2px 10px;align-items:center;padding:6px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.find.best{background:var(--best-soft)}
+.find .fs{grid-column:1/-1;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.find .fn{font-size:.85rem;min-width:0;overflow-wrap:anywhere}
+.find .fp{font-weight:600;text-align:right;white-space:nowrap}
+.find.best .fp{color:var(--best)}
+.find .fl{display:block;font-size:.74rem;color:var(--muted);font-weight:400}
+.find .fa{justify-self:end}
+.find .fa button{font:inherit;font-weight:700;width:40px;height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.find.na .fn{color:var(--muted)}
+.find.ref{border:1px dashed var(--line)}
+.find .alt{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:2px 10px;align-items:center;margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--accent-soft);font-size:.8rem}
+.find .alt .an{min-width:0;overflow-wrap:anywhere}
+.find .alt .ap{font-weight:600;text-align:right;white-space:nowrap}
+.find .alt button{font:inherit;font-weight:700;width:40px;height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.finds.withref .find{grid-template-columns:minmax(0,1fr) auto auto 40px}
+.finds.withref .find .fn{grid-column:1/-1}
+.finds.withref .find .fp{grid-column:2}
+.finds.withref .find.hd span:first-child{display:none}
+.finds.withref .find.hd span:nth-child(2){grid-column:2}
+.find .fr{text-align:right;white-space:nowrap;color:var(--warn);font-weight:600;min-width:5.2em}
+.find .fr.na{color:var(--line);font-weight:400}
+.find.hd{padding-block:0}
+.find.hd span{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;text-align:right}
+.find .fn .fl{margin-top:2px;color:var(--warn)}
+.find .refLink{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:6px;color:var(--accent);text-decoration:none;font-weight:700}
 .rows{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--cols,3),8.6em) 7.4em;gap:10px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--cols,4),8.2em) 7.4em;gap:10px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 .row.inbasket{background:var(--accent-soft)}
 .prod{font-weight:500;overflow-wrap:anywhere}
@@ -111,29 +146,33 @@ a.btn{text-decoration:none;display:inline-block}
 .pc .orig{font-size:.74rem;color:var(--muted)}
 .pc .note{font-size:.74rem;color:var(--accent)}
 .pc.na .v{color:var(--line);font-weight:400}
+.pc:not(.na){cursor:pointer}
+.pc .pn{display:none;font-size:.74rem;color:var(--ink);font-style:italic;overflow-wrap:anywhere}
+.row.names .pc .pn{display:block}
 .pc.best{background:var(--best-soft)}
 .pc.best .v{color:var(--best)}
 .pc.sb{border:1px dashed var(--line)}
 .pc.sb .note.good{color:var(--best)}
 .pc.sb .note.bad{color:var(--warn)}
-.rows.withsb{--cols:4}
+.rows.withsb{--cols:5}
 .pill{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:0 5px;background:var(--best);color:var(--surface);width:max-content}
 .qty{display:flex;align-items:center;gap:4px;justify-self:end}
-.qty button{font:inherit;font-weight:700;width:2em;height:2em;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;line-height:1}
+.qty button{font:inherit;font-weight:700;width:40px;height:40px;font-size:1.1rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;line-height:1}
 .qty button:hover{border-color:var(--accent)}
-.qty input{width:2.8em;text-align:center;padding:4px 2px}
+.qty input{width:2.8em;min-height:40px;text-align:center;padding:4px 2px}
 .more{justify-self:center}
 .none{padding:24px 16px;color:var(--muted);text-align:center}
 .notes{font-size:.85rem;color:var(--muted);display:grid;gap:6px;max-width:75ch}
 .notes a{color:var(--accent)}
 .notes ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 @media (max-width:860px){
-  .row{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));}
+  .row{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .totals{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row .info{grid-column:1/-1}
   .row .qty{grid-column:1/-1;justify-self:start}
   .lists{grid-template-columns:1fr}
 }
-@media (max-width:520px){.rows.withsb .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){h1{font-size:1.9rem}.totals{grid-template-columns:1fr}.tot .sum{font-size:1.5rem}}
 @media (prefers-reduced-motion:no-preference){.tot{transition:background .2s,border-color .2s}}
 /* iPhone/iPad: Safari zooms in on any field under 16px, so fields get 16px there; no grey flash on tap */
@@ -153,6 +192,7 @@ button,a,select,input{-webkit-tap-highlight-color:transparent}
       <p class="pending" id="pending" hidden></p>
     </div>
     <button type="button" class="menuBtn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu">⋮</button>
+    <div class="scrim" id="scrim" hidden></div>
     <div class="menu" id="menu" hidden>
       <div class="sec"><div class="lbl" data-t="langL"></div>
         <div class="langs" role="group" id="langs">
@@ -164,9 +204,10 @@ button,a,select,input{-webkit-tap-highlight-color:transparent}
       </label>
       <div class="sec"><div class="lbl" data-t="ratesL"></div>
         <div class="rates">
-          <label for="rateDKK">1 EUR = DKK</label><input id="rateDKK" type="number" step="0.01" min="1" value="7.46">
-          <label for="rateSEK">1 EUR = SEK</label><input id="rateSEK" type="number" step="0.01" min="1" value="11.00">
-          <label for="rateNOK">1 EUR = NOK</label><input id="rateNOK" type="number" step="0.01" min="1" value="11.70">
+          <label for="rateDKK">1 EUR = DKK</label><input id="rateDKK" type="text" inputmode="decimal" autocomplete="off" value="7,46">
+          <label for="rateSEK">1 EUR = SEK</label><input id="rateSEK" type="text" inputmode="decimal" autocomplete="off" value="11,00">
+          <label for="rateNOK">1 EUR = NOK</label><input id="rateNOK" type="text" inputmode="decimal" autocomplete="off" value="11,70">
+          <div class="rateErr" id="rateErr" aria-live="polite" hidden style="grid-column:1/-1"></div>
         </div>
       </div>
       <label class="check" for="multi"><input id="multi" type="checkbox" checked> <span data-t="multi"></span></label>
@@ -184,6 +225,7 @@ button,a,select,input{-webkit-tap-highlight-color:transparent}
     <div class="splitsum" id="splitsum"></div>
     <div class="splitsum" id="sbsum" hidden></div>
   </section>
+  <div class="undo" id="undo" role="status" hidden><span data-t="cleared"></span><button type="button" id="undoBtn" data-t="undo"></button></div>
 
   <section class="cat">
     <h2 data-t="catH"></h2>
@@ -197,6 +239,7 @@ button,a,select,input{-webkit-tap-highlight-color:transparent}
       <label class="check" for="multiOnly"><input id="multiOnly" type="checkbox"> <span data-t="multiOnly"></span></label>
     </div>
     <div class="count" id="count" aria-live="polite"></div>
+    <div class="finds" id="finds" hidden></div>
     <div class="rows" id="rows"></div>
     <button type="button" class="btn more" id="more"></button>
   </section>
@@ -210,16 +253,16 @@ button,a,select,input{-webkit-tap-highlight-color:transparent}
 <script>
 // prices and fetch dates: window.FP from data.js in the app, inlined in the claude.ai copy
 const FP=__FP__,D=FP.d;
-const SRC='<a href="https://www.bordershop.com/sv/puttgarden/" target="_blank" rel="noopener">bordershop.com</a>, <a href="https://nielsen.discount/sv" target="_blank" rel="noopener">nielsen.discount</a>, <a href="https://www.calle.dk/da-dk" target="_blank" rel="noopener">calle.dk</a>, <a href="https://www.systembolaget.se/" target="_blank" rel="noopener">systembolaget.se</a>';
+const SRC='<a href="https://www.bordershop.com/sv/puttgarden/" target="_blank" rel="noopener">bordershop.com</a>, <a href="https://nielsen.discount/sv" target="_blank" rel="noopener">nielsen.discount</a>, <a href="https://www.calle.dk/da-dk" target="_blank" rel="noopener">calle.dk</a>, <a href="https://www.aldi-nord.de/" target="_blank" rel="noopener">aldi-nord.de</a>, <a href="https://www.systembolaget.se/" target="_blank" rel="noopener">systembolaget.se</a>';
 const L={
  sv:{loc:"sv-SE",cur:"SEK",
-  tag:"Gränshandel · Fehmarn · priser uppdaterade __DATE_SV__",
-  manual:"Hämtat för hand: Calle __CALLE_SV__ · Systembolaget __SB_SV__",
-  lede:"Alla drycker hos BorderShop i Puttgarden, Nielsen's i Burg och Calle i Burg. Sök fram det du vill köpa och lägg det i korgen, så ser du var det blir billigast.",
+  tag:"Gränshandel · Fehmarn",
+  manual:"Priser: BorderShop, Nielsen's och ALDI __DATE_SV__ (varje natt) · Calle __CALLE_SV__ (för hand) · Systembolaget __SB_SV__",
+  lede:"Alla drycker hos BorderShop i Puttgarden och Nielsen's, Calle och ALDI i Burg. Sök fram det du vill köpa och lägg det i korgen, så ser du var det blir billigast.",
   pending:"Nielsen's priser är inte inlästa ännu. Just nu jämförs bara BorderShop och Calle.",
   curL:"Valuta",langL:"Språk",ratesL:"Växelkurser",menu:"Inställningar",multi:"Räkna med mängdrabatter (t.ex. 3 för)",
   basketH:"Din inköpslista",clear:"Töm korgen",hint:"Korgen är tom. Tryck + vid en dryck i listan nedan för att lägga till den.",
-  catH:"Alla drycker",search:"Sök dryck, märke eller storlek, t.ex. ”tuborg 24” eller ”gin 1 l”",
+  catH:"Alla drycker",search:"Sök dryck, t.ex. ”tuborg 24”",findsH:"Billigaste fyndet per butik",findsL:"Bland träffarna, räknat per liter. Tryck + för att lägga i korgen.",findsU:"Bland träffarna. Tryck + för att lägga i korgen.",findsMore:n=>`${n} % dyrare per liter än billigaste fyndet på Fehmarn`,findsHere:"På Fehmarn",findsRef:"Till höger: samma dryck på Systembolaget.",sbOwn:"Systembolagets billigaste",wk:{sc:"Skotsk",us:"Bourbon & amerikansk",ie:"Irländsk",jp:"Japansk",ca:"Kanadensisk",ov:"Övrig"},findsAlt:"Billigare per liter i annan storlek",findsNone:"Ingen träff här",searchL:"Sök drycker",cleared:"Korgen är tömd.",undo:"Ångra",rateBad:"Skriv kursen som ett tal, till exempel 11,25.",asOf:d=>`pris från ${d}`,
   all:"Alla",subL:"Sort",allSub:"Alla sorter",sizeL:"Storlek per flaska/burk",allSize:"Alla storlekar",shopL:"Butik",allShops:"Alla butiker",has:s=>`Finns hos ${s}`,
   sortL:"Sortera",sorts:{price:"Lägsta pris",liter:"Literpris",save:"Störst prisskillnad",name:"Namn"},
   multiOnly:"Bara varor som finns i flera butiker",
@@ -238,6 +281,7 @@ const L={
   copy:"Kopiera lista",copyAll:"Kopiera hela listan",copied:"Listan är kopierad. Klistra in den i sms, mejl eller anteckningar.",copyFail:"Kunde inte kopiera automatiskt. Markera texten nedan och kopiera den.",
   cartN:"Öppna i Nielsen's kassa",cartNnote:"Öppnar Nielsen's webbkassa med varorna ifyllda. Välj hämtning i butik och slutför beställningen där.",cartNmissing:n=>`${n} ${n===1?"vara":"varor"} får du lägga till för hand.`,
   orderB:"BorderShop har förbeställning med hämtning (Click & Collect). Öppna varorna via länkarna och lägg dem i korgen på bordershop.com. Du betalar när du hämtar.",
+  orderA:"ALDI har ingen förbeställning. Ta med listan till butiken på Ehlers Kamp 8 i Burg.",pfand:p=>`inkl. pant ${p}`,
   orderC:"Calle har Click & Collect. Öppna varorna via länkarna och lägg dem i korgen på calle.dk.",
   textHead:s=>`Inköpslista – ${s}`,total:"Summa",open:s=>`Öppna hos ${s}`,
   qtyL:"Antal",add:"Lägg till en",rem:"Ta bort en",
@@ -250,20 +294,20 @@ const L={
   sbNote:"Systembolagets priser är hämtade för hand från det fasta sortimentet, senast __SB_SV__, och visas bara som jämförelse. Har Systembolaget en annan flaskstorlek räknas priset om till samma mängd. Säljs varan i flak eller back, till exempel 24 burkar, gångras Systembolagets styckpris med antalet. Tryck på Systembolaget i en rad för att öppna varan där.",
   appL:"Appen",trialLeft:h=>h>48?`Gratis provperiod: ${Math.ceil(h/24)} dagar kvar`:`Gratis provperiod: ${h} ${h===1?"timme":"timmar"} kvar`,trialOver:"Provperioden är slut.",unlocked:"Upplåst. Tack för köpet!",unlockBtn:p=>`Lås upp för ${p}`,restore:"Återställ köp",noBuy:"Inget köp hittades på det här Google-kontot.",buyPending:"Köpet väntar på betalning. Appen låses upp när betalningen är klar.",buyErr:"Köpet gick inte att genomföra. Kontrollera att du är inloggad i Google Play och har internet.",lockH:"Provperioden är slut",lockP:"Lås upp Fehmarnshopping med ett engångsköp. Det är ingen prenumeration, och priserna fortsätter att uppdateras varje natt.",welH:"Välkommen!",welP:p=>`Du kan prova Fehmarnshopping gratis i tre dygn. Sedan låses appen upp för gott med ett engångsköp i App Store för ${p}. Det är ingen prenumeration.`,welStart:"Starta gratis provperiod",welOk:"OK",
   notesH:"Om priserna",
-  notes:["Listan innehåller alla drycker som de tre butikerna visar på sina webbsidor. Samma vara i flera butiker visas på en rad. Varor som bara finns i en butik är också med.",
-   "Varor paras ihop automatiskt på namn, storlek och alkoholhalt. Håll pekaren över ett pris för att se butikens eget produktnamn. Kontrollera gärna i butiken.",
-   "BorderShop och Calle anger priser i danska kronor, Nielsen's i euro. Allt räknas om med kurserna ovan. DKK är knuten till euron (cirka 7,46). Kurserna för SEK och NOK är uppskattningar, så ändra dem till dagens kurs.",
-   "BorderShop och Nielsen's uppdateras automatiskt varje natt. Calles priser uppdateras för hand, senast __CALLE_SV__.",
-   "Kampanjpriser visas med det ordinarie priset under. Priser i butik kan skilja sig från webben. Pant ingår inte.",
+  notes:["Listan innehåller alla drycker som de fyra butikerna visar på sina webbsidor. Samma vara i flera butiker visas på en rad. Varor som bara finns i en butik är också med.",
+   "Varor paras ihop automatiskt på namn, storlek och alkoholhalt. Tryck på ett pris för att se butikernas egna produktnamn. Kontrollera gärna i butiken.",
+   "BorderShop och Calle anger priser i danska kronor, Nielsen's och ALDI i euro. Allt räknas om med kurserna ovan. DKK är knuten till euron (cirka 7,46). Kurserna för SEK och NOK är uppskattningar, så ändra dem till dagens kurs.",
+   "BorderShop, Nielsen's och ALDI uppdateras automatiskt varje natt. Calles priser uppdateras för hand, senast __CALLE_SV__.",
+   "Kampanjpriser visas med det ordinarie priset under. Priser i butik kan skilja sig från webben. Pant ingår inte, utom hos ALDI: där räknas den tyska panten med, eftersom den bara går att få tillbaka i Tyskland.",
    "Källor: "+SRC+"."]},
  de:{loc:"de-DE",cur:"EUR",
-  tag:"Grenzhandel · Fehmarn · Preise aktualisiert am __DATE_DE__",
-  manual:"Von Hand erfasst: Calle am __CALLE_DE__ · Systembolaget am __SB_DE__",
-  lede:"Alle Getränke bei BorderShop in Puttgarden, Nielsen's in Burg und Calle in Burg. Suchen Sie, was Sie kaufen möchten, und legen Sie es in den Warenkorb – dann sehen Sie, wo es am günstigsten ist.",
+  tag:"Grenzhandel · Fehmarn",
+  manual:"Preise: BorderShop, Nielsen's und ALDI am __DATE_DE__ (jede Nacht) · Calle am __CALLE_DE__ (von Hand) · Systembolaget am __SB_DE__",
+  lede:"Alle Getränke bei BorderShop in Puttgarden sowie Nielsen's, Calle und ALDI in Burg. Suchen Sie, was Sie kaufen möchten, und legen Sie es in den Warenkorb – dann sehen Sie, wo es am günstigsten ist.",
   pending:"Die Preise von Nielsen's sind noch nicht eingelesen. Derzeit werden nur BorderShop und Calle verglichen.",
   curL:"Währung",langL:"Sprache",ratesL:"Wechselkurse",menu:"Einstellungen",multi:"Mengenrabatte einrechnen (z. B. 3 für)",
   basketH:"Ihre Einkaufsliste",clear:"Warenkorb leeren",hint:"Der Warenkorb ist leer. Tippen Sie unten bei einem Getränk auf +, um es hinzuzufügen.",
-  catH:"Alle Getränke",search:"Getränk, Marke oder Größe suchen, z. B. „tuborg 24“ oder „gin 1 l“",
+  catH:"Alle Getränke",search:"Suchen, z. B. „tuborg 24“",findsH:"Günstigster Fund je Geschäft",findsL:"Unter den Treffern, pro Liter gerechnet. Tippen Sie auf +, um es in den Warenkorb zu legen.",findsU:"Unter den Treffern. Tippen Sie auf +, um es in den Warenkorb zu legen.",findsMore:n=>`pro Liter ${n} % teurer als der günstigste Fund auf Fehmarn`,findsHere:"Auf Fehmarn",findsRef:"Rechts: dasselbe Getränk bei Systembolaget.",sbOwn:"Günstigstes bei Systembolaget",wk:{sc:"Scotch",us:"Bourbon & amerikanisch",ie:"Irisch",jp:"Japanisch",ca:"Kanadisch",ov:"Andere"},findsAlt:"Pro Liter günstiger in anderer Größe",findsNone:"Kein Treffer hier",searchL:"Getränke suchen",cleared:"Der Warenkorb ist geleert.",undo:"Rückgängig",rateBad:"Geben Sie den Kurs als Zahl ein, zum Beispiel 7,46.",asOf:d=>`Preis vom ${d}`,
   all:"Alle",subL:"Sorte",allSub:"Alle Sorten",sizeL:"Größe je Flasche/Dose",allSize:"Alle Größen",shopL:"Geschäft",allShops:"Alle Geschäfte",has:s=>`Erhältlich bei ${s}`,
   sortL:"Sortieren",sorts:{price:"Niedrigster Preis",liter:"Literpreis",save:"Größter Preisunterschied",name:"Name"},
   multiOnly:"Nur Artikel, die es in mehreren Geschäften gibt",
@@ -282,6 +326,7 @@ const L={
   copy:"Liste kopieren",copyAll:"Ganze Liste kopieren",copied:"Die Liste ist kopiert. Fügen Sie sie in eine SMS, E-Mail oder Notiz ein.",copyFail:"Automatisches Kopieren nicht möglich. Markieren Sie den Text unten und kopieren Sie ihn.",
   cartN:"In Nielsen's Kasse öffnen",cartNnote:"Öffnet Nielsen's Online-Kasse mit den Artikeln. Wählen Sie Abholung im Geschäft und schließen Sie die Bestellung dort ab.",cartNmissing:n=>`${n} Artikel müssen Sie selbst hinzufügen.`,
   orderB:"BorderShop bietet Vorbestellung mit Abholung (Click & Collect). Öffnen Sie die Artikel über die Links und legen Sie sie auf bordershop.com in den Warenkorb. Bezahlt wird bei Abholung.",
+  orderA:"ALDI hat keine Vorbestellung. Nehmen Sie die Liste mit in die Filiale am Ehlers Kamp 8 in Burg.",pfand:p=>`inkl. ${p} Pfand`,
   orderC:"Calle bietet Click & Collect. Öffnen Sie die Artikel über die Links und legen Sie sie auf calle.dk in den Warenkorb.",
   textHead:s=>`Einkaufsliste – ${s}`,total:"Summe",open:s=>`Bei ${s} öffnen`,
   qtyL:"Anzahl",add:"Einen hinzufügen",rem:"Einen entfernen",
@@ -294,20 +339,20 @@ const L={
   sbNote:"Systembolaget ist das staatliche Alkoholmonopol in Schweden. Die Preise wurden am __SB_DE__ von Hand aus dem festen Sortiment übernommen und dienen nur zum Vergleich. Hat Systembolaget eine andere Flaschengröße, wird der Preis auf dieselbe Menge umgerechnet. Bei Paletten oder Kästen, etwa 24 Dosen, wird der Einzelpreis von Systembolaget mit der Stückzahl multipliziert.",
   appL:"App",trialLeft:h=>h>48?`Kostenlose Testphase: noch ${Math.ceil(h/24)} Tage`:`Kostenlose Testphase: noch ${h} ${h===1?"Stunde":"Stunden"}`,trialOver:"Die Testphase ist abgelaufen.",unlocked:"Freigeschaltet. Danke für den Kauf!",unlockBtn:p=>`Für ${p} freischalten`,restore:"Kauf wiederherstellen",noBuy:"Für dieses Google-Konto wurde kein Kauf gefunden.",buyPending:"Der Kauf wartet auf die Zahlung. Die App wird freigeschaltet, sobald die Zahlung abgeschlossen ist.",buyErr:"Der Kauf hat nicht geklappt. Prüfen Sie, ob Sie bei Google Play angemeldet sind und Internet haben.",lockH:"Die Testphase ist abgelaufen",lockP:"Schalten Sie Fehmarnshopping mit einem einmaligen Kauf frei. Es ist kein Abo, und die Preise werden weiterhin jede Nacht aktualisiert.",welH:"Willkommen!",welP:p=>`Sie können Fehmarnshopping drei Tage lang kostenlos testen. Danach wird die App mit einem einmaligen Kauf im App Store für ${p} dauerhaft freigeschaltet. Es ist kein Abo.`,welStart:"Kostenlose Testphase starten",welOk:"OK",
   notesH:"Über die Preise",
-  notes:["Die Liste enthält alle Getränke, die die drei Geschäfte auf ihren Websites zeigen. Derselbe Artikel in mehreren Geschäften steht in einer Zeile. Artikel, die es nur in einem Geschäft gibt, sind ebenfalls dabei.",
-   "Artikel werden automatisch nach Name, Größe und Alkoholgehalt zusammengeführt. Halten Sie den Zeiger über einen Preis, um den Produktnamen des Geschäfts zu sehen. Prüfen Sie im Zweifel im Geschäft.",
-   "BorderShop und Calle nennen Preise in dänischen Kronen, Nielsen's in Euro. Alles wird mit den Kursen oben umgerechnet. Die DKK ist an den Euro gebunden (etwa 7,46). Die Kurse für SEK und NOK sind Schätzungen – passen Sie sie an den Tageskurs an.",
-   "BorderShop und Nielsen's werden jede Nacht automatisch aktualisiert. Die Preise von Calle werden von Hand aktualisiert, zuletzt am __CALLE_DE__.",
-   "Aktionspreise werden mit dem Normalpreis darunter angezeigt. Preise im Geschäft können von der Website abweichen. Pfand ist nicht enthalten.",
+  notes:["Die Liste enthält alle Getränke, die die vier Geschäfte auf ihren Websites zeigen. Derselbe Artikel in mehreren Geschäften steht in einer Zeile. Artikel, die es nur in einem Geschäft gibt, sind ebenfalls dabei.",
+   "Artikel werden automatisch nach Name, Größe und Alkoholgehalt zusammengeführt. Tippen Sie auf einen Preis, um die Produktnamen der Geschäfte zu sehen. Prüfen Sie im Zweifel im Geschäft.",
+   "BorderShop und Calle nennen Preise in dänischen Kronen, Nielsen's und ALDI in Euro. Alles wird mit den Kursen oben umgerechnet. Die DKK ist an den Euro gebunden (etwa 7,46). Die Kurse für SEK und NOK sind Schätzungen – passen Sie sie an den Tageskurs an.",
+   "BorderShop, Nielsen's und ALDI werden jede Nacht automatisch aktualisiert. Die Preise von Calle werden von Hand aktualisiert, zuletzt am __CALLE_DE__.",
+   "Aktionspreise werden mit dem Normalpreis darunter angezeigt. Preise im Geschäft können von der Website abweichen. Pfand ist nicht enthalten, außer bei ALDI: Dort ist das deutsche Pfand eingerechnet, weil es nur in Deutschland zurückgegeben werden kann.",
    "Quellen: "+SRC+"."]},
  da:{loc:"da-DK",cur:"DKK",
-  tag:"Grænsehandel · Fehmarn · priser opdateret __DATE_DA__",
-  manual:"Hentet manuelt: Calle __CALLE_DA__ · Systembolaget __SB_DA__",
-  lede:"Alle drikkevarer hos BorderShop i Puttgarden, Nielsen's i Burg og Calle i Burg. Søg det frem, du vil købe, og læg det i kurven, så kan du se, hvor det er billigst.",
+  tag:"Grænsehandel · Fehmarn",
+  manual:"Priser: BorderShop, Nielsen's og ALDI __DATE_DA__ (hver nat) · Calle __CALLE_DA__ (manuelt) · Systembolaget __SB_DA__",
+  lede:"Alle drikkevarer hos BorderShop i Puttgarden og Nielsen's, Calle og ALDI i Burg. Søg det frem, du vil købe, og læg det i kurven, så kan du se, hvor det er billigst.",
   pending:"Nielsen's priser er ikke hentet endnu. Lige nu sammenlignes kun BorderShop og Calle.",
   curL:"Valuta",langL:"Sprog",ratesL:"Valutakurser",menu:"Indstillinger",multi:"Medregn mængderabatter (f.eks. 3 for)",
   basketH:"Din indkøbsliste",clear:"Tøm kurven",hint:"Kurven er tom. Tryk + ved en drik i listen nedenfor for at lægge den i kurven.",
-  catH:"Alle drikkevarer",search:"Søg drik, mærke eller størrelse, f.eks. ”tuborg 24” eller ”gin 1 l”",
+  catH:"Alle drikkevarer",search:"Søg drik, f.eks. ”tuborg 24”",findsH:"Billigste fund i hver butik",findsL:"Blandt resultaterne, regnet pr. liter. Tryk + for at lægge i kurven.",findsU:"Blandt resultaterne. Tryk + for at lægge i kurven.",findsMore:n=>`${n} % dyrere pr. liter end billigste fund på Fehmarn`,findsHere:"På Fehmarn",findsRef:"Til højre: samme drik hos Systembolaget.",sbOwn:"Systembolagets billigste",wk:{sc:"Skotsk",us:"Bourbon & amerikansk",ie:"Irsk",jp:"Japansk",ca:"Canadisk",ov:"Øvrig"},findsAlt:"Billigere pr. liter i anden størrelse",findsNone:"Intet resultat her",searchL:"Søg drikkevarer",cleared:"Kurven er tømt.",undo:"Fortryd",rateBad:"Skriv kursen som et tal, for eksempel 7,46.",asOf:d=>`pris fra ${d}`,
   all:"Alle",subL:"Type",allSub:"Alle typer",sizeL:"Størrelse pr. flaske/dåse",allSize:"Alle størrelser",shopL:"Butik",allShops:"Alle butikker",has:s=>`Findes hos ${s}`,
   sortL:"Sortér",sorts:{price:"Laveste pris",liter:"Literpris",save:"Største prisforskel",name:"Navn"},
   multiOnly:"Kun varer, der findes i flere butikker",
@@ -326,6 +371,7 @@ const L={
   copy:"Kopiér liste",copyAll:"Kopiér hele listen",copied:"Listen er kopieret. Indsæt den i en sms, mail eller noter.",copyFail:"Kunne ikke kopiere automatisk. Markér teksten nedenfor, og kopiér den.",
   cartN:"Åbn i Nielsen's kasse",cartNnote:"Åbner Nielsen's webkasse med varerne udfyldt. Vælg afhentning i butikken, og gennemfør bestillingen der.",cartNmissing:n=>`${n} ${n===1?"vare":"varer"} skal du tilføje manuelt.`,
   orderB:"BorderShop har forudbestilling med afhentning (Click & Collect). Åbn varerne via linkene, og læg dem i kurven på bordershop.com. Du betaler ved afhentning.",
+  orderA:"ALDI har ingen forudbestilling. Tag listen med til butikken på Ehlers Kamp 8 i Burg.",pfand:p=>`inkl. pant ${p}`,
   orderC:"Calle har Click & Collect. Åbn varerne via linkene, og læg dem i kurven på calle.dk.",
   textHead:s=>`Indkøbsliste – ${s}`,total:"I alt",open:s=>`Åbn hos ${s}`,
   qtyL:"Antal",add:"Tilføj én",rem:"Fjern én",
@@ -338,20 +384,20 @@ const L={
   sbNote:"Systembolaget er det svenske statslige alkoholmonopol. Priserne er hentet manuelt fra det faste sortiment, senest __SB_DA__, og vises kun til sammenligning. Har Systembolaget en anden flaskestørrelse, omregnes prisen til samme mængde. Sælges varen som ramme eller kasse, f.eks. 24 dåser, ganges Systembolagets stykpris med antallet.",
   appL:"Appen",trialLeft:h=>h>48?`Gratis prøveperiode: ${Math.ceil(h/24)} dage tilbage`:`Gratis prøveperiode: ${h} ${h===1?"time":"timer"} tilbage`,trialOver:"Prøveperioden er slut.",unlocked:"Låst op. Tak for købet!",unlockBtn:p=>`Lås op for ${p}`,restore:"Gendan køb",noBuy:"Der blev ikke fundet noget køb på denne Google-konto.",buyPending:"Købet venter på betaling. Appen låses op, når betalingen er gennemført.",buyErr:"Købet kunne ikke gennemføres. Tjek, at du er logget ind i Google Play og har internet.",lockH:"Prøveperioden er slut",lockP:"Lås Fehmarnshopping op med et engangskøb. Det er ikke et abonnement, og priserne bliver fortsat opdateret hver nat.",welH:"Velkommen!",welP:p=>`Du kan prøve Fehmarnshopping gratis i tre døgn. Derefter låses appen op for altid med et engangskøb i App Store til ${p}. Det er ikke et abonnement.`,welStart:"Start gratis prøveperiode",welOk:"OK",
   notesH:"Om priserne",
-  notes:["Listen indeholder alle drikkevarer, som de tre butikker viser på deres hjemmesider. Den samme vare i flere butikker vises på én linje. Varer, der kun findes i én butik, er også med.",
-   "Varer parres automatisk på navn, størrelse og alkoholprocent. Hold markøren over en pris for at se butikkens eget varenavn. Tjek gerne i butikken.",
-   "BorderShop og Calle angiver priser i danske kroner, Nielsen's i euro. Alt omregnes med kurserne ovenfor. DKK er bundet til euroen (ca. 7,46). Kurserne for SEK og NOK er skøn, så ret dem til dagens kurs.",
-   "BorderShop og Nielsen's opdateres automatisk hver nat. Calles priser opdateres manuelt, senest __CALLE_DA__.",
-   "Tilbudspriser vises med normalprisen nedenunder. Priserne i butikken kan afvige fra nettet. Pant er ikke medregnet.",
+  notes:["Listen indeholder alle drikkevarer, som de fire butikker viser på deres hjemmesider. Den samme vare i flere butikker vises på én linje. Varer, der kun findes i én butik, er også med.",
+   "Varer parres automatisk på navn, størrelse og alkoholprocent. Tryk på en pris for at se butikkernes egne varenavne. Tjek gerne i butikken.",
+   "BorderShop og Calle angiver priser i danske kroner, Nielsen's og ALDI i euro. Alt omregnes med kurserne ovenfor. DKK er bundet til euroen (ca. 7,46). Kurserne for SEK og NOK er skøn, så ret dem til dagens kurs.",
+   "BorderShop, Nielsen's og ALDI opdateres automatisk hver nat. Calles priser opdateres manuelt, senest __CALLE_DA__.",
+   "Tilbudspriser vises med normalprisen nedenunder. Priserne i butikken kan afvige fra nettet. Pant er ikke medregnet, undtagen hos ALDI: Der er den tyske pant regnet med, fordi den kun kan fås tilbage i Tyskland.",
    "Kilder: "+SRC+"."]},
  no:{loc:"nb-NO",cur:"NOK",
-  tag:"Grensehandel · Fehmarn · priser oppdatert __DATE_NO__",
-  manual:"Hentet manuelt: Calle __CALLE_NO__ · Vinmonopolet __VM_NO__",
-  lede:"All drikke hos BorderShop i Puttgarden, Nielsen's i Burg og Calle i Burg. Søk opp det du vil kjøpe og legg det i handlekurven, så ser du hvor det blir billigst.",
+  tag:"Grensehandel · Fehmarn",
+  manual:"Priser: BorderShop, Nielsen's og ALDI __DATE_NO__ (hver natt) · Calle __CALLE_NO__ (manuelt) · Vinmonopolet __VM_NO__",
+  lede:"All drikke hos BorderShop i Puttgarden og Nielsen's, Calle og ALDI i Burg. Søk opp det du vil kjøpe og legg det i handlekurven, så ser du hvor det blir billigst.",
   pending:"Prisene fra Nielsen's er ikke lest inn ennå. Akkurat nå sammenlignes bare BorderShop og Calle.",
   curL:"Valuta",langL:"Språk",ratesL:"Valutakurser",menu:"Innstillinger",multi:"Regn med mengderabatter (f.eks. 3 for)",
   basketH:"Din handleliste",clear:"Tøm handlekurven",hint:"Handlekurven er tom. Trykk + ved en drikk i listen nedenfor for å legge den til.",
-  catH:"All drikke",search:"Søk drikke, merke eller størrelse, f.eks. ”tuborg 24” eller ”gin 1 l”",
+  catH:"All drikke",search:"Søk drikke, f.eks. ”tuborg 24”",findsH:"Billigste funn i hver butikk",findsL:"Blant treffene, regnet per liter. Trykk + for å legge i handlekurven.",findsU:"Blant treffene. Trykk + for å legge i handlekurven.",findsMore:n=>`${n} % dyrere per liter enn billigste funn på Fehmarn`,findsHere:"På Fehmarn",findsRef:"Til høyre: samme drikke på Vinmonopolet.",sbOwn:"Vinmonopolets billigste",wk:{sc:"Skotsk",us:"Bourbon & amerikansk",ie:"Irsk",jp:"Japansk",ca:"Kanadisk",ov:"Øvrig"},findsAlt:"Billigere per liter i annen størrelse",findsNone:"Ingen treff her",searchL:"Søk i drikke",cleared:"Handlekurven er tømt.",undo:"Angre",rateBad:"Skriv kursen som et tall, for eksempel 11,70.",asOf:d=>`pris fra ${d}`,
   all:"Alle",subL:"Type",allSub:"Alle typer",sizeL:"Størrelse per flaske/boks",allSize:"Alle størrelser",shopL:"Butikk",allShops:"Alle butikker",has:s=>`Finnes hos ${s}`,
   sortL:"Sorter",sorts:{price:"Laveste pris",liter:"Literpris",save:"Største prisforskjell",name:"Navn"},
   multiOnly:"Bare varer som finnes i flere butikker",
@@ -370,6 +416,7 @@ const L={
   copy:"Kopier liste",copyAll:"Kopier hele listen",copied:"Listen er kopiert. Lim den inn i en SMS, e-post eller notater.",copyFail:"Kunne ikke kopiere automatisk. Merk teksten nedenfor og kopier den.",
   cartN:"Åpne i Nielsen's kasse",cartNnote:"Åpner Nielsen's nettkasse med varene fylt inn. Velg henting i butikk og fullfør bestillingen der.",cartNmissing:n=>`${n} ${n===1?"vare":"varer"} må du legge til selv.`,
   orderB:"BorderShop har forhåndsbestilling med henting (Click & Collect). Åpne varene via lenkene og legg dem i handlekurven på bordershop.com. Du betaler når du henter.",
+  orderA:"ALDI har ikke forhåndsbestilling. Ta med listen til butikken i Ehlers Kamp 8 i Burg.",pfand:p=>`inkl. pant ${p}`,
   orderC:"Calle har Click & Collect. Åpne varene via lenkene og legg dem i handlekurven på calle.dk.",
   textHead:s=>`Handleliste – ${s}`,total:"Sum",open:s=>`Åpne hos ${s}`,
   qtyL:"Antall",add:"Legg til én",rem:"Fjern én",
@@ -382,11 +429,11 @@ const L={
   sbNote:"Vinmonopolets priser er hentet manuelt fra <a href=\"https://www.vinmonopolet.no\" target=\"_blank\" rel=\"noopener\">vinmonopolet.no</a>, sist __VM_NO__, og vises bare til sammenligning. Øl over 4,7 % selges bare på Vinmonopolet, svakere øl finnes i dagligvare. Har Vinmonopolet en annen flaskestørrelse, regnes prisen om til samme mengde. Selges varen som brett eller kasse, for eksempel 24 bokser, ganges Vinmonopolets stykkpris med antallet. Trykk på Vinmonopolet i en rad for å åpne varen der.",
   appL:"Appen",trialLeft:h=>h>48?`Gratis prøveperiode: ${Math.ceil(h/24)} dager igjen`:`Gratis prøveperiode: ${h} ${h===1?"time":"timer"} igjen`,trialOver:"Prøveperioden er over.",unlocked:"Låst opp. Takk for kjøpet!",unlockBtn:p=>`Lås opp for ${p}`,restore:"Gjenopprett kjøp",noBuy:"Fant ikke noe kjøp på denne Google-kontoen.",buyPending:"Kjøpet venter på betaling. Appen låses opp når betalingen er fullført.",buyErr:"Kjøpet kunne ikke gjennomføres. Sjekk at du er logget inn i Google Play og har internett.",lockH:"Prøveperioden er over",lockP:"Lås opp Fehmarnshopping med et engangskjøp. Det er ikke et abonnement, og prisene oppdateres fortsatt hver natt.",welH:"Velkommen!",welP:p=>`Du kan prøve Fehmarnshopping gratis i tre døgn. Deretter låses appen opp for godt med et engangskjøp i App Store for ${p}. Det er ikke et abonnement.`,welStart:"Start gratis prøveperiode",welOk:"OK",
   notesH:"Om prisene",
-  notes:["Listen inneholder all drikke som de tre butikkene viser på nettsidene sine. Samme vare i flere butikker vises på én linje. Varer som bare finnes i én butikk, er også med.",
-   "Varer pares automatisk på navn, størrelse og alkoholprosent. Hold pekeren over en pris for å se butikkens eget produktnavn. Sjekk gjerne i butikken.",
-   "BorderShop og Calle oppgir priser i danske kroner, Nielsen's i euro. Alt regnes om med kursene ovenfor. DKK er knyttet til euroen (ca. 7,46). Kursene for SEK og NOK er anslag, så endre dem til dagens kurs.",
-   "BorderShop og Nielsen's oppdateres automatisk hver natt. Calles priser oppdateres manuelt, sist __CALLE_NO__.",
-   "Tilbudspriser vises med ordinær pris under. Prisene i butikken kan avvike fra nettet. Pant er ikke inkludert.",
+  notes:["Listen inneholder all drikke som de fire butikkene viser på nettsidene sine. Samme vare i flere butikker vises på én linje. Varer som bare finnes i én butikk, er også med.",
+   "Varer pares automatisk på navn, størrelse og alkoholprosent. Trykk på en pris for å se butikkenes egne produktnavn. Sjekk gjerne i butikken.",
+   "BorderShop og Calle oppgir priser i danske kroner, Nielsen's og ALDI i euro. Alt regnes om med kursene ovenfor. DKK er knyttet til euroen (ca. 7,46). Kursene for SEK og NOK er anslag, så endre dem til dagens kurs.",
+   "BorderShop, Nielsen's og ALDI oppdateres automatisk hver natt. Calles priser oppdateres manuelt, sist __CALLE_NO__.",
+   "Tilbudspriser vises med ordinær pris under. Prisene i butikken kan avvike fra nettet. Pant er ikke inkludert, unntatt hos ALDI: Der er den tyske panten regnet med, fordi den bare kan fås tilbake i Tyskland.",
    "Kilder: "+SRC+"."]}
 };
 // fill in the fetch dates (FP.t, ISO dates) in each language's own date form
@@ -394,12 +441,13 @@ const MON={sv:"januari februari mars april maj juni juli augusti september oktob
   da:"januar februar marts april maj juni juli august september oktober november december",
   no:"januar februar mars april mai juni juli august september oktober november desember",
   de:"Januar Februar März April Mai Juni Juli August September Oktober November Dezember"};
+function shortDate(iso){const[,m,d]=iso.split("-").map(Number);return lang==="sv"?`${d}/${m}`:`${d}.${m}.`}
 function dstr(iso,l){if(!iso)return"–";const[y,m,d]=iso.split("-").map(Number),mn=MON[l].split(" ")[m-1];return l==="sv"?`${d} ${mn} ${y}`:`${d}. ${mn} ${y}`}
 (function(){const k={DATE:"date",CALLE:"calle",SB:"sb",VM:"vm"};
   for(const l in L){const walk=o=>{for(const x in o){const v=o[x];
     if(typeof v==="string")o[x]=v.replace(/__(DATE|CALLE|SB|VM)_[A-Z]{2}__/g,(_,w)=>dstr(FP.t[k[w]],l));else if(v&&typeof v==="object")walk(v)}};walk(L[l])}})();
-const STORES=[{id:"B",name:"BorderShop",cur:"DKK",where:t=>t.ferry},{id:"N",name:"Nielsen's",cur:"EUR",where:()=>"Burg auf Fehmarn"},{id:"C",name:"Calle",cur:"DKK",where:()=>"Burg auf Fehmarn"}];
-const CUR={B:"DKK",N:"EUR",C:"DKK"};
+const STORES=[{id:"B",name:"BorderShop",cur:"DKK",where:t=>t.ferry},{id:"N",name:"Nielsen's",cur:"EUR",where:()=>"Burg auf Fehmarn"},{id:"C",name:"Calle",cur:"DKK",where:()=>"Burg auf Fehmarn"},{id:"A",name:"ALDI",cur:"EUR",where:()=>"Burg auf Fehmarn"}];
+const CUR={B:"DKK",N:"EUR",C:"DKK",A:"EUR"};
 const CATS=["ol","cider","lask","vin","sprit"];
 const SUBORDER=["lask","vatten","energi","mixer","rott","vitt","rose","mouss","stark","whisky","gin","vodka","rom","cognac","akvavit","tequila","likor","ovr","ol","cider"];
 const PAGE=50;
@@ -413,12 +461,23 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const words=s=>" "+fold(s).replace(/[^a-z0-9.]+/g," ").replace(/\.(?=\s|$)|(^|\s)\./g,"$1").trim()+" ";
 // prepare groups
 const byKey=new Map();
+// whisky by origin, from the shops' names and well-known brands: bourbon and scotch are different drinks,
+// so they are searchable ("bourbon 0,7", "skotsk whisky") and named on the card
+const WKIND=[["ov",/agitator|mackmyra|high coast|roslags|smogen|svensk|swedish|amrut|paul john|kavalan|bain.?s|three ships|penderyn|kornog|armorik|slyrs|st\. kilian|stork club|teerenpeli|starward|milk & honey/],
+ ["us",/bourbon|tennessee|kentucky|\brye\b|jack daniel|jim beam|maker.?s mark|wild turkey|four roses|woodford|bulleit|buffalo trace|evan williams|heaven hill|knob creek|old forester|gentleman jack|elijah craig|basil hayden|old grand.?dad|benchmark|ezra brooks|rebel yell|michter|american/],
+ ["ie",/irish|jameson|tullamore|bushmills|paddy|powers|redbreast|teeling|connemara|kilbeggan|west ?cork|writer.?s tears|green spot|roe ?& ?co|slane|proper (?:no|twelve)|dubliner|tyrconnell|knappogue/],
+ ["jp",/japan|nikka|suntory|hibiki|yamazaki|hakushu|\btoki\b|tenjaku|akashi|chita|kaiyo|togouchi|matsui/],
+ ["ca",/canadian|crown royal|seagram|black velvet|gibson.?s finest|lot no/],
+ ["sc",/scotch|scottish|single malt|highland|speyside|islay|lowland|\bglen|johnnie walker|ballantine|famous grouse|grant.?s|chivas|\bj ?& ?b\b|dewar|teacher.?s|bell.?s|label 5|white horse|cutty sark|whyte|black bottle|monkey shoulder|lagavulin|laphroaig|talisker|ardbeg|bowmore|macallan|aberlour|balvenie|dalmore|dalwhinnie|oban|\bjura\b|cardhu|singleton|clan campbell|william lawson|passport|vat 69|haig|dunstone|highland earl|old smuggler|sheep dip|naked malt|ballechin|bunnahabhain|caol ila|craigellachie|deanston|tamdhu|tomatin|tobermory|aultmore|benriach|auchentoshan|kilchoman|springbank|loch lomond|ancnoc|old pulteney|arran|scapa|highland park|royal lochnagar|sir edward|king robert|clan macgregor|bank note|stewart.?s|hankey|mackinlay|label 7|lauder|scottish leader|islay mist|skotsk|schottisch|aberfeldy|benromach|octomore|bruichladdich|port charlotte|balblair|ledaig|miltonduff|hazelburn|campbeltown|royal salute|speyburn|macall|ardmore|longmorn|mortlach|knockando|edradour|inchgower|glengoyne|royal park|old pulteney|blair athol|benrinnach|linkwood|strathisla|wolfburn|torabhaig|raasay|ailsa bay|kininvie|tormore|ardnamurchan|annandale|kingsbarns|lindores|daftmill|scallywag|timorous|big peat|rock oyster|shackleton|whyte|antiquary|grand macnish|claymore|ballantine|cromwell|old parr|haig club|black & white|long john/]];
+const WK_WORDS={us:"bourbon amerikansk american amerikanisch",ie:"irish irlandsk irisch irsk",jp:"japansk japanese japanisch",ca:"kanadensisk canadian kanadisch canadisk",sc:"scotch skotsk schottisch skotsk"};
+const wkind=g=>{if(g.s!=="whisky")return"";const n=fold(g.sh.map(id=>g[id][5]).join(" "));for(const[k,re]of WKIND)if(re.test(n))return k;return"ov"};
 D.forEach(g=>{
-  const lead=g.B||g.N||g.C;
+  const lead=g.B||g.N||g.C||g.A;
   g.n=lead[5];g.sh=STORES.filter(s=>g[s.id]).map(s=>s.id);
-  g.k=(g.B?"B":g.N?"N":"C")+":"+g.n;
+  g.k=(g.B?"B":g.N?"N":g.C?"C":"A")+":"+g.n;
   // searchable words: every shop's name for it, the shop names, and its kind in all four languages
-  g.t=words(g.sh.map(id=>g[id][5]+" "+STORES.find(s=>s.id===id).name).join(" ")+" "+Object.values(L).map(l=>l.cats[g.c]+" "+(l.subs[g.s]||"")).join(" "));
+  g.wk=wkind(g);
+  g.t=words(g.sh.map(id=>g[id][5]+" "+STORES.find(s=>s.id===id).name).join(" ")+" "+Object.values(L).map(l=>l.cats[g.c]+" "+(l.subs[g.s]||"")).join(" ")+" "+(WK_WORDS[g.wk]||""));
   byKey.set(g.k,g);
 });
 const hasN=D.some(g=>g.N);
@@ -441,9 +500,12 @@ let st={cat:"all",sub:"all",size:"all",shop:"all",sort:"price",multiOnly:false,q
 try{Object.assign(st,JSON.parse(store.get("fp-filters")||"{}"),{q:"",shown:PAGE})}catch(e){}
 let basket={};try{const b=JSON.parse(store.get("fp-basket")||"{}");for(const k in b)if(byKey.has(k)&&b[k]>0)basket[k]=b[k]}catch(e){}
 $("cur").value=store.get("fp-cur")||T().cur;
-["SEK","NOK"].forEach(c=>{const v=store.get("fp-"+c);if(v)$("rate"+c).value=v});
+// rates are typed with a decimal comma in all four languages; a period works too
+const RATE={DKK:[7.46,7,8],SEK:[11,6,20],NOK:[11.7,6,20]},rateNum=v=>parseFloat(String(v).trim().replace(/\s/g,"").replace(",","."));
+const rateOK=c=>{const x=rateNum($("rate"+c).value);return x>=RATE[c][1]&&x<=RATE[c][2]?x:null};
+["SEK","NOK"].forEach(c=>{const v=store.get("fp-"+c);if(v&&rateNum(v)>=RATE[c][1]&&rateNum(v)<=RATE[c][2])$("rate"+c).value=String(rateNum(v).toFixed(2)).replace(".",",")});
 
-function rates(){return{EUR:1,DKK:+$("rateDKK").value||7.46,SEK:+$("rateSEK").value||11,NOK:+$("rateNOK").value||11.7}}
+let goodRate={};function rates(){const o={EUR:1};for(const c in RATE)o[c]=rateOK(c)??goodRate[c]??RATE[c][0];return o}
 function conv(v,from){const r=rates();return v/r[from]*r[$("cur").value]}
 function unit(g,id){return conv(g[id][0],CUR[id])}
 function lineCost(g,id,q){const e=g[id];if(!q)return 0;
@@ -467,6 +529,7 @@ function spread(g){if(g.sh.length<2)return -1;const u=g.sh.map(id=>effUnit(g,id)
 function link(g,id){const r=g[id]&&g[id][6];if(!r)return "";
   if(id==="B")return "https://www.bordershop.com"+r;
   if(id==="N")return "https://nielsen.discount/sv/products/"+r.split("|")[0];
+  if(id==="A")return "https://www.aldi-nord.de"+r;
   return "https://www.calle.dk/da-dk/p-"+r}
 function nVid(g){return ((g.N&&g.N[6])||"").split("|")[1]||""}
 let lastGroups={};
@@ -492,7 +555,7 @@ function renderStatic(){
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   $("menuBtn").setAttribute("aria-label",t.menu);$("menuBtn").title=t.menu;$("langs").setAttribute("aria-label",t.langL);
   $("pending").hidden=hasN;$("pending").textContent=t.pending;
-  $("q").placeholder=t.search;$("q").setAttribute("aria-label",t.catH);
+  $("q").placeholder=t.search;$("q").setAttribute("aria-label",t.searchL);
   $("shop").innerHTML=`<option value="all">${t.allShops}</option>`+STORES.map(s=>`<option value="${s.id}">${t.has(s.name)}</option>`).join("");
   $("shop").value=st.shop;
   $("size").innerHTML=`<option value="all">${t.allSize}</option>`+SIZES.map(z=>`<option value="${z[0]}">${sizeLabel(z)}</option>`).join("");
@@ -520,16 +583,24 @@ function sizeOk(g){if(st.size==="all")return true;const z=SIZES.find(x=>x[0]===s
 // Words must stand alone in the name: "gin" finds gin, not ginger or original. If nothing matches that way
 // (a word still being typed, "tubo"), words may match the start of a word instead. A size matches one bottle/can or the whole pack.
 function parseQuery(q){
-  let t=fold(q);const sizes=[];
+  // "whiskey" (Irish/US spelling) finds all whisky, as "whisky" does; a few common misspellings too
+  let t=fold(q).replace(/≥/g,">").replace(/≤/g,"<").replace(/\bwhiske?y\b|\bwhisk(?:ie|i)s?\b|\bwisk(?:e?y)\b/g,"whisky")
+    .replace(/\b(?:scoth|scotsh|skotch|scoch|scottch)\b/g,"scotch").replace(/\b(?:burbon|bourbone|bourbo)\b/g,"bourbon");
+  const sizes=[];let min=0,max=Infinity;
+  // a size range: "gin >1 liter", "rom < 50 cl", "whisky over 0.7"; a bare number is litres below 10, else cl.
+  // The bound itself is included, so ">1 liter" finds the 1-litre bottles too.
+  t=t.replace(/(>=?|<=?|\b(?:over|uber|under|unter))\s*(\d+(?:\.\d+)?)\s*(cl|ml|liter|litre|l)?(?![a-z0-9])/g,(m,op,n,u)=>{
+    const x=+n*(u?({cl:.01,ml:.001}[u]||1):(+n<10?1:.01));if(/^[<u]/.test(op)&&op!=="uber")max=Math.min(max,x*1.03);else min=Math.max(min,x*.97);return " "});
   t=t.replace(/(\d+(?:\.\d+)?)\s*(cl|ml|liter|litre|l)\b/g,(m,n,u)=>{sizes.push(+n*({cl:.01,ml:.001}[u]||1));return " "});
   t=t.replace(/(^|\s)(\d*\.\d+)(?=\s|$)/g,(m,a,n)=>{if(+n>0&&+n<10)sizes.push(+n);return " "});
-  return{w:words(t).trim().split(" ").filter(Boolean),sizes}}
+  return{w:words(t).trim().split(" ").filter(Boolean),sizes,min,max}}
 function matches(g,p,whole){
   return p.w.every(w=>g.t.includes(whole||w.length<=2?" "+w+" ":" "+w))&&
-    p.sizes.every(x=>g.v&&(Math.abs(unitL(g)-x)/x<0.03||Math.abs(g.v-x)/x<0.03))}
-function filtered(){
-  const p=parseQuery(st.q);
-  const base=D.filter(g=>(st.cat==="all"||g.c===st.cat)&&(st.sub==="all"||g.s===st.sub)&&(st.shop==="all"||g[st.shop])&&sizeOk(g)&&(!st.multiOnly||g.sh.length>1));
+    p.sizes.every(x=>g.v&&(Math.abs(unitL(g)-x)/x<0.03||Math.abs(g.v-x)/x<0.03))&&
+    (!p.min&&p.max===Infinity||g.v&&unitL(g)>=p.min&&unitL(g)<=p.max)}
+function filtered(anySize){
+  const p=parseQuery(st.q);if(anySize)Object.assign(p,{sizes:[],min:0,max:Infinity});
+  const base=D.filter(g=>(st.cat==="all"||g.c===st.cat)&&(st.sub==="all"||g.s===st.sub)&&(st.shop==="all"||g[st.shop])&&(anySize||sizeOk(g))&&(!st.multiOnly||g.sh.length>1));
   let r=base.filter(g=>matches(g,p,true));
   if(!r.length&&p.w.length)r=base.filter(g=>matches(g,p,false));
   const by={
@@ -548,9 +619,11 @@ function priceCell(g,s,best){
   if(e[2]>1)note.push(`${t.multiN(e[2],fmtOrig(e[3],c))} (${fmt(deal)}${t.each})`);
   if(/^max\d+/.test(e[4]))note.push(t.max(e[4].slice(3)));
   if(e[4]==="te")note.push(t.te);
+  if(/^pf/.test(e[4]))note.push(t.pfand(fmtOrig(+e[4].slice(2),c)));
   const orig=$("cur").value!==c?`<span class="orig">${fmtOrig(e[0],c)} ${t.inStore}</span>`:"";
+  if(s.id==="C"&&FP.t.calle&&FP.t.calle!==FP.t.date)note.push(t.asOf(shortDate(FP.t.calle)));
   const u=link(g,s.id);
-  return `<div class="pc${best?" best":""}" title="${esc(s.name+": "+e[5])}">${u?`<a class="sl" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(t.open(s.name)+": "+e[5])}">${s.name} ↗</a>`:`<span class="sl">${s.name}</span>`}<span class="v">${fmt(unit(g,s.id))}</span>${best?`<span class="pill">${viaDeal?t.bestN(e[2]):t.best}</span>`:""}${orig}${e[1]?`<span class="orig">${t.ord} ${fmtOrig(e[1],c)}</span>`:""}${note.length?`<span class="note">${note.join(" · ")}</span>`:""}</div>`;
+  return `<div class="pc${best?" best":""}" title="${esc(s.name+": "+e[5])}">${u?`<a class="sl" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(t.open(s.name)+": "+e[5])}">${s.name} ↗</a>`:`<span class="sl">${s.name}</span>`}<span class="v">${fmt(unit(g,s.id))}</span>${best?`<span class="pill">${viaDeal?t.bestN(e[2]):t.best}</span>`:""}${orig}${e[1]?`<span class="orig">${t.ord} ${fmtOrig(e[1],c)}</span>`:""}${note.length?`<span class="note">${note.join(" · ")}</span>`:""}<span class="pn">${esc(e[5])}</span></div>`;
 }
 function sbCell(g){
   const t=T(),e=g[R()],rc=REFS[R()].cur;
@@ -569,7 +642,7 @@ function sbCell(g){
 }
 function rowHTML(g){
   const t=T(),q=basket[g.k]||0,m=minEff(g);
-  const meta=[t.subs[g.s]||t.cats[g.c],g.u>1?`${g.u} × ${vol(unitCl(g)/100)}`:vol(g.v),g.v?`${t.from} ${fmt(m/g.v)}${t.perL}`:""].filter(Boolean).join(" · ");
+  const meta=[(t.subs[g.s]||t.cats[g.c])+(g.wk&&g.wk!=="ov"?` (${t.wk[g.wk]})`:""),g.u>1?`${g.u} × ${vol(unitCl(g)/100)}`:vol(g.v),g.v?`${t.from} ${fmt(m/g.v)}${t.perL}`:""].filter(Boolean).join(" · ");
   return `<div class="row${q?" inbasket":""}"><div class="info"><div class="prod">${esc(g.n)}</div><div class="meta">${meta}</div></div>${
     STORES.map(s=>priceCell(g,s,g.sh.length>1&&g[s.id]&&Math.abs(effUnit(g,s.id)-m)<0.005)).join("")}${hasRef()?sbCell(g):""}
     <div class="qty"><button type="button" data-k="${esc(g.k)}" data-d="-1" aria-label="${t.rem}: ${esc(g.n)}">−</button><input type="number" min="0" step="1" value="${q}" data-k="${esc(g.k)}" aria-label="${t.qtyL}: ${esc(g.n)}"><button type="button" data-k="${esc(g.k)}" data-d="1" aria-label="${t.add}: ${esc(g.n)}">+</button></div></div>`;
@@ -577,8 +650,61 @@ function rowHTML(g){
 function renderRows(){
   const t=T(),r=filtered();
   $("count").textContent=t.count(r.length,r.filter(g=>g.sh.length>1).length);
+  renderFinds(r);
   $("rows").innerHTML=r.length?r.slice(0,st.shown).map(rowHTML).join(""):`<div class="none">${t.none}</div>`;
   const left=r.length-st.shown;$("more").hidden=left<=0;if(left>0)$("more").textContent=t.more(left);
+}
+// After a search: the cheapest find in each shop among the matches, per litre when sizes are known
+function renderFinds(r){
+  const t=T(),box=$("finds");
+  if(!st.q.trim()||r.length<2){box.hidden=true;return}
+  // ready-mixed drinks and liqueurs filed under a spirit ("Gin & Tonic 10 %", "Cream Liqueur Whiskey") would
+  // always win per litre: leave them out,
+  // unless the search finds nothing else
+  const abv=g=>Math.max(0,...STORES.filter(s=>g[s.id]).map(s=>{const m=String(g[s.id][5]).match(/(\d+(?:[.,]\d+)?)\s*%/);return m?+m[1].replace(",","."):0}));
+  const weak=g=>g.c==="sprit"&&(g.s==="whisky"&&/\b(?:honey|apple|cherry|cinnamon|fire|peanut|vanilla|berry|orange|maple|cream|spiced)\b/i.test(g.n)||/premix|tonic|cola|soda|lemon|paloma|spritz|mojito|\bmix\b|ready|\brtd\b|& |pimm.?s|fireball/i.test(g.n)||g.s!=="likor"&&(/cream|liqueur|lik(?:o|ø|ö)r/i.test(g.n)||abv(g)>0&&abv(g)<30));
+  if(r.some(g=>!weak(g)))r=r.filter(g=>!weak(g));
+  // "tuborg 24" finds beer and Tuborg Squash: compare within the kind most of the matches are (beer)
+  const n={};for(const g of r)n[g.c]=(n[g.c]||0)+1;const main=Object.keys(n).sort((x,y)=>n[y]-n[x])[0];r=r.filter(g=>g.c===main);
+  // spirits: within the main kind too ("irish" finds whiskey and Irish cream liqueur)
+  let ms="";if(main==="sprit"){const m={};for(const g of r)m[g.s]=(m[g.s]||0)+1;ms=Object.keys(m).sort((x,y)=>m[y]-m[x])[0];r=r.filter(g=>g.s===ms)}
+  // whisky: bourbon and scotch are different drinks, so the box compares one kind at a time (chips to switch)
+  const kinds=[...new Set(r.map(g=>g.wk).filter(Boolean))].sort((a,b)=>r.filter(g=>g.wk===b).length-r.filter(g=>g.wk===a).length);
+  if(kinds.length>1){if(!kinds.includes(st.wk))st.wk=kinds[0];r=r.filter(g=>g.wk===st.wk)}
+  const perL=r.every(g=>g.v);
+  const cost=(g,id)=>perL?effUnit(g,id)/g.v:effUnit(g,id);
+  const best=STORES.map(s=>{let b=null;for(const g of r)if(g[s.id]&&(!b||cost(g,s.id)<cost(b,s.id)))b=g;return[s,b]});
+  const have=best.filter(([,g])=>g);if(have.length<1){box.hidden=true;return}
+  // a search with a size ("scotch 0,7"): if the same kind of drink in another size is cheaper per litre in a shop
+  // (Famous Grouse 1 l at BorderShop), say so under that shop's find
+  const q=parseQuery(st.q),sized=q.sizes.length||q.min>0||q.max<Infinity||st.size!=="all";
+  const wk1=[...new Set(r.map(g=>g.wk))];
+  const pool=!sized||!perL?[]:filtered(true).filter(g=>g.v&&!weak(g)&&g.c===main&&(!ms||g.s===ms)&&(wk1.length!==1||g.wk===wk1[0]));
+  const perLit=(g,id)=>effUnit(g,id)/g.v;
+  const alt=id=>{let a=null;for(const g of pool)if(g[id]&&(!a||perLit(g,id)<perLit(a,id)))a=g;
+    const b=best.find(([s])=>s.id===id)[1];return a&&(!b||perLit(a,id)<perLit(b,id)*0.97)&&a!==b?a:null};
+  const altLine=id=>{const a=alt(id);return a?`<div class="alt"><span class="an">${t.findsAlt}: ${esc(a[id][5]||a.n)}</span><span class="ap">${fmt(effUnit(a,id))}<span class="fl">${fmt(perLit(a,id))}${t.perL}</span></span><button type="button" data-find="${esc(a.k)}" aria-label="${t.add}: ${esc(a.n)}">+</button></div>`:""};
+  const top=Math.min(...have.map(([s,g])=>cost(g,s.id)));
+  box.hidden=false;const ref=hasRef();box.classList.toggle("withref",ref);
+  // with a reference shop: what the same drink costs there, in the same amount, to the right of each find
+  const refCol=g=>{if(!ref)return"";const x=sbEq(g);return x==null?`<span class="fr na">–</span>`:`<span class="fr">${fmt(x)}<span class="fl">${fmt(x/g.v)}${t.perL}</span></span>`};
+  box.innerHTML=`<h3>${t.findsH}</h3><div class="sub">${perL?t.findsL:t.findsU}${ref?" "+t.findsRef:""}</div>`+
+    (kinds.length>1?`<div class="chips wk" role="group">${kinds.map(k=>`<button type="button" data-wk="${k}" aria-pressed="${k===st.wk}">${t.wk[k]}</button>`).join("")}</div>`:"")+
+    (ref?`<div class="find hd"><span></span><span>${t.findsHere}</span><span>${t.sbName}</span><span></span></div>`:"")+best.map(([s,g])=>g?
+    `<div class="find${have.length>1&&Math.abs(cost(g,s.id)-top)<0.005?" best":""}"><span class="fs">${s.name}</span><span class="fn">${esc(g[s.id][5]||g.n)}</span><span class="fp">${fmt(effUnit(g,s.id))}${g.v?`<span class="fl">${fmt(effUnit(g,s.id)/g.v)}${t.perL}</span>`:""}</span>${refCol(g)}`+
+    `<span class="fa"><button type="button" data-find="${esc(g.k)}" aria-label="${t.add}: ${esc(g.n)}">+</button></span>${altLine(s.id)}</div>`:
+    `<div class="find na"><span class="fs">${s.name}</span><span class="fn">${t.findsNone}</span>${altLine(s.id)}</div>`).join("")+refFind(r,perL,top);
+}
+// Systembolaget / Vinmonopolet for comparison: its cheapest bottle among the matches, per litre of its own bottle
+function refFind(r,perL,top){
+  if(!hasRef())return"";
+  const t=T(),k=R(),rc=REFS[k].cur;
+  const cost=e=>perL&&e[7]?conv(e[0],rc)/e[7]:conv(e[0],rc);
+  let b=null;for(const g of r){const e=g[k];if(e&&(!b||cost(e)<cost(b)))b=e}
+  if(!b)return `<div class="find ref na"><span class="fs">${t.sbOwn}</span><span class="fn">${t.findsNone}</span></div>`;
+  const more=perL&&b[7]&&top>0?Math.round((cost(b)/top-1)*100):0;
+  return `<div class="find ref"><span class="fs">${t.sbOwn}</span><span class="fn">${esc(b[5])}${more>0?`<span class="fl">${t.findsMore(more)}</span>`:""}</span><span class="fp"></span><span class="fr">${fmt(conv(b[0],rc))}${b[7]?`<span class="fl">${fmt(conv(b[0],rc)/b[7])}${t.perL}</span>`:""}</span>`+
+    `<span class="fa"><a class="refLink" href="${esc(REFS[k].url(b))}" target="_blank" rel="noopener" aria-label="${esc(t.open(t.sbName)+": "+b[5])}">↗</a></span></div>`;
 }
 function renderBasket(){
   const t=T(),items=Object.entries(basket).filter(([,q])=>q>0).map(([k,q])=>[byKey.get(k),q]);
@@ -611,7 +737,7 @@ function renderBasket(){
       if(s.id==="N"){const v=g.filter(([x])=>nVid(x));
         if(v.length)act+=`<a class="btn primary" href="${esc("https://nielsen.discount/cart/"+v.map(([x,q])=>nVid(x)+":"+q).join(","))}" target="_blank" rel="noopener">${t.cartN}</a>`;
         act+=`</div><p class="how">${v.length?t.cartNnote:""}${v.length<g.length?" "+t.cartNmissing(g.length-v.length):""}</p>`;
-      }else act+=`</div><p class="how">${s.id==="B"?t.orderB:t.orderC}</p>`;
+      }else act+=`</div><p class="how">${s.id==="B"?t.orderB:s.id==="A"?t.orderA:t.orderC}</p>`;
     }
     return `<div class="list"><h3>${s.name}<span>${g.length?fmt(sub):""}</span></h3>${g.length?`<ul>${g.map(([x,q,c])=>{const u=link(x,s.id),nm=esc(x[s.id][5]);
       return `<li><span>${q} × ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${nm}</a>`:nm}</span><span>${fmt(c)}</span></li>`}).join("")}</ul>${act}`:`<span class="empty">${t.nothing}</span>`}</div>`}).join("");
@@ -623,16 +749,24 @@ function renderAll(){renderStatic();renderChips();renderRows();renderBasket();re
 
 function setQty(k,q){q=Math.max(0,Math.min(999,q|0));if(q)basket[k]=q;else delete basket[k];saveBasket();renderBasket();
   document.querySelectorAll(`#rows input[data-k="${CSS.escape(k)}"]`).forEach(i=>{if(+i.value!==q)i.value=q;i.closest(".row").classList.toggle("inbasket",q>0)})}
-$("rows").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;setQty(b.dataset.k,(basket[b.dataset.k]||0)+ +b.dataset.d)});
+$("rows").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");
+  // tap a price: show the shops' own product names in that row (on a phone there is no hover title)
+  if(!b){const pc=e.target.closest(".pc:not(.na)");if(pc&&!e.target.closest("a"))pc.closest(".row").classList.toggle("names");return}setQty(b.dataset.k,(basket[b.dataset.k]||0)+ +b.dataset.d)});
 $("rows").addEventListener("input",e=>{const i=e.target;if(i.dataset.k)setQty(i.dataset.k,parseInt(i.value)||0)});
-$("clear").addEventListener("click",()=>{basket={};saveBasket();$("copied").textContent="";$("copybox").hidden=true;renderBasket();renderRows()});
+let undoT,undoBasket=null;
+$("clear").addEventListener("click",()=>{undoBasket=basket;basket={};saveBasket();$("copied").textContent="";$("copybox").hidden=true;renderBasket();renderRows();
+  $("undo").hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>{$("undo").hidden=true;undoBasket=null},8000)});
+$("undoBtn").addEventListener("click",()=>{if(undoBasket){basket=undoBasket;undoBasket=null;saveBasket();renderBasket();renderRows()}$("undo").hidden=true;clearTimeout(undoT)});
+$("finds").addEventListener("click",e=>{const w=e.target.closest("button[data-wk]");if(w){st.wk=w.dataset.wk;renderFinds(filtered());return}
+  const b=e.target.closest("button[data-find]");if(b)setQty(b.dataset.find,(basket[b.dataset.find]||0)+1)});
 $("lists").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b)copyText(listText(b.dataset.copy))});
 $("copyAll").addEventListener("click",()=>copyText(STORES.map(s=>listText(s.id)).filter(Boolean).join("\n\n")));
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const prev=T().cur;lang=b.dataset.lang;store.set("fp-lang",lang);
   if(!store.get("fp-cur")||$("cur").value===prev)$("cur").value=T().cur;renderAll()});
-function menu(open){$("menu").hidden=!open;$("menuBtn").setAttribute("aria-expanded",open)}
+function menu(open){$("menu").hidden=!open;$("scrim").hidden=!open;$("menuBtn").setAttribute("aria-expanded",open)}
+// a full-screen scrim under the open menu takes the closing tap, so it never reaches the control beneath
+$("scrim").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();menu(false)});
 $("menuBtn").addEventListener("click",e=>{e.stopPropagation();menu($("menu").hidden)});
-document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu"))menu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden){menu(false);$("menuBtn").focus()}});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.cat=b.dataset.cat;st.sub="all";st.shown=PAGE;saveFilters();renderChips();renderRows()});
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=$("q").value;st.shown=PAGE;renderRows()},120)});
@@ -640,7 +774,10 @@ let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{
 $("multiOnly").addEventListener("input",()=>{st.multiOnly=$("multiOnly").checked;st.shown=PAGE;saveFilters();renderRows()});
 $("more").addEventListener("click",()=>{st.shown+=PAGE*2;renderRows()});
 $("cur").addEventListener("input",()=>{store.set("fp-cur",$("cur").value);renderRows();renderBasket()});
-["rateDKK","rateSEK","rateNOK","multi"].forEach(id=>$(id).addEventListener("input",()=>{store.set("fp-SEK",$("rateSEK").value);store.set("fp-NOK",$("rateNOK").value);renderRows();renderBasket()}));
+function checkRates(){let bad=false;for(const c in RATE){const x=rateOK(c),i=$("rate"+c);i.setAttribute("aria-invalid",x==null&&i.value.trim()!=="");
+    if(x!=null){goodRate[c]=x;if(c!=="DKK")store.set("fp-"+c,String(x))}else bad=true}
+  $("rateErr").hidden=!bad;$("rateErr").textContent=bad?T().rateBad:""}
+["rateDKK","rateSEK","rateNOK","multi"].forEach(id=>$(id).addEventListener("input",()=>{checkRates();renderRows();renderBasket()}));
 // Android app only: 3 days free from installation, then a one-time unlock bought in Google Play.
 // The app (window.FPApp) owns the state and calls fpState() whenever it changes.
 let app=null,appMsg="";

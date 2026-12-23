@@ -6,12 +6,12 @@ plugins { id "com.android.application" }
 
 def webOut = layout.buildDirectory.dir("generated/web")
 
-// index.html from the template, plus the current price file, into the app's assets
+// index.html from the template, plus the current price file (prices-v2.json, the one with ALDI), into the app's assets
 def makeWeb = tasks.register("makeWeb") {
     def root = rootProject.projectDir.parentFile
     inputs.file(new File(root, "scripts/app_template.html"))
     inputs.file(new File(root, "scripts/make_app.py"))
-    inputs.file(new File(root, "data/prices.json"))
+    inputs.file(new File(root, "data/prices-v2.json"))
     outputs.dir(webOut)
     doLast {
         def out = webOut.get().asFile
@@ -20,7 +20,7 @@ def makeWeb = tasks.register("makeWeb") {
             commandLine "python3", "-I", new File(root, "scripts/make_app.py").path, "--page",
                     new File(root, "scripts/app_template.html").path, new File(out, "index.html").path
         }.result.get()
-        java.nio.file.Files.copy(new File(root, "data/prices.json").toPath(), new File(out, "prices.json").toPath(),
+        java.nio.file.Files.copy(new File(root, "data/prices-v2.json").toPath(), new File(out, "prices.json").toPath(),
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING)
     }
 }

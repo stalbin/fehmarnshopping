@@ -4,7 +4,7 @@
   python3 -I ios/prepare.py
 
 Samma sida som Android-appen (scripts/app_template.html via scripts/make_app.py --page) och samma prisfil
-(data/prices.json). Texterna om köpet ändras från Google Play/Google-kontot till App Store/Apple-ID.
+(data/prices-v2.json, prisfilen med ALDI). Texterna om köpet ändras från Google Play/Google-kontot till App Store/Apple-ID.
 """
 import json
 import os
@@ -42,7 +42,7 @@ def page():
     if left:
         sys.exit(f"Texter om Google finns kvar i sidan: {left}")
     open(index, "w", encoding="utf-8").write(html)
-    prices = open(os.path.join(ROOT, "data", "prices.json"), encoding="utf-8").read()
+    prices = open(os.path.join(ROOT, "data", "prices-v2.json"), encoding="utf-8").read()
     json.loads(prices)
     open(os.path.join(WEB, "prices.json"), "w", encoding="utf-8").write(prices)
 

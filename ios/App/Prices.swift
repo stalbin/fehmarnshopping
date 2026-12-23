@@ -4,7 +4,7 @@ import Foundation
 /// en ny i repot; appen hämtar den när den egna kopian är äldre än några timmar och sparar den i appens mapp.
 /// Tills en hämtning har lyckats används kopian som byggts in i appen (Web/prices.json).
 final class Prices: @unchecked Sendable {
-    static let url = URL(string: "https://raw.githubusercontent.com/stalbin/fehmarnshopping/main/data/prices.json")!
+    static let url = URL(string: "https://raw.githubusercontent.com/stalbin/fehmarnshopping/main/data/prices-v2.json")!   // med ALDI; prices.json (utan) är för appversioner från före ALDI
     private static let maxAge: TimeInterval = 6 * 3600     // det nattliga jobbet körs en gång per dygn
     private static let wait: TimeInterval = 6               // så länge första skärmen väntar på en hämtning
 
@@ -14,7 +14,7 @@ final class Prices: @unchecked Sendable {
     init() {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        file = dir.appendingPathComponent("prices.json")
+        file = dir.appendingPathComponent("prices-v2.json")
     }
 
     /// Hämtar en ny fil om vår är gammal. Gör ingenting (och väntar inte) när den är färsk.

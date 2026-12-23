@@ -1,9 +1,9 @@
 """Merge the three shops' drinks into one catalogue and match identical products.
 
 Usage: python3 -I build.py <data-dir> <out-json>
-Reads nielsen.json, bordershop.json, calle.tsv from data-dir.
+Reads nielsen.json, bordershop.json, calle.tsv and aldi.json from data-dir.
 """
-import json, re, sys, os, unicodedata
+import html, json, re, sys, os, unicodedata
 from collections import defaultdict
 
 D, OUT = sys.argv[1], sys.argv[2]
@@ -141,9 +141,37 @@ def calle_cat(x):
     if c == "vin": return "vin", "ovr"
     return "sprit", sprit_sub(x["name"])
 
+ALDI_SUB = {"bier": ("ol", "ol"), "rotwein": ("vin", "rott"), "weisswein-rosewein": ("vin", "vitt"), "sekt-weinhaltige-getraenke": ("vin", "mouss"),
+  "cola-limo-schorlen": ("lask", "lask"), "eistee": ("lask", "lask"), "mineralwasser": ("lask", "vatten"), "sport-energydrinks": ("lask", "energi")}
+def aldi_cat(x):
+    last, f = x["cat"].rsplit("/", 1)[-1], fold(x["brand"] + " " + x["name"])
+    if last == "weisswein-rosewein" and re.search(r"\bros(e|ato)\b|rosado", f): return "vin", "rose"
+    if last == "bier" and "cider" in f: return "cider", "cider"
+    if last in ALDI_SUB: return ALDI_SUB[last]
+    if last == "spirituosen-likoere": return "sprit", sprit_sub(x["brand"] + " " + x["name"])
+    if last == "drink":   # weekly offer: only the name and description tell what it is
+        a = abv(x.get("desc", ""))
+        if re.search(r"\bbier\b|pils|radler|weizen|helles|lager|\bale\b", f): return "ol", "ol"
+        if re.search(r"cider", f): return "cider", "cider"
+        if re.search(r"sekt|prosecco|cava|cremant|champagne|spumante|secco", f): return "vin", "mouss"
+        if a and a >= 15 or re.search(r"gin\b|vodka|whisk|rum\b|likor|likoer|liqueur|aperitif|brandy|korn\b", f): return "sprit", sprit_sub(x["brand"] + " " + x["name"])
+        if re.search(r"\bros(e|ato)\b|rosado", f): return "vin", "rose"
+        if a: return ("vin", "rott") if re.search(r"\brot\b|rosso|tinto|merlot|cabernet|shiraz|primitivo|rioja|amarone", f) else \
+                     ("vin", "vitt") if re.search(r"weiss|bianco|blanc|riesling|chardonnay|grauburgunder|sauvignon", f) else ("vin", "ovr")
+        return ("lask", "vatten") if "wasser" in f else ("lask", "energi") if "energy" in f else ("lask", "lask")
+    if last == "alkoholfreie-getraenke":
+        if re.search(r"bier|pils|radler|weizen|helles", f): return "ol", "ol"
+        if re.search(r"wein|sekt|secco", f): return "vin", "ovr"
+        return "lask", "lask"
+    if re.search(r"\brot\b|rosso|tinto|merlot|cabernet|shiraz|primitivo|rioja", f): return "vin", "rott"
+    if re.search(r"weiss|bianco|blanc|riesling|chardonnay|grauburgunder", f): return "vin", "vitt"
+    return "vin", "ovr"
+
 # ---- load -------------------------------------------------------------------
 items = []  # dicts: shop, id, name, cat, sub, vol, p, o, m, cur, note, tok, abv
+# Items a shop marks as sold out ("avail": false) are left out: they cannot be bought, so they are never the best buy
 for x in (json.load(open(os.path.join(D, "nielsen.json"))) if os.path.getsize(os.path.join(D, "nielsen.json")) > 2 else []):
+    if x.get("avail") is False: continue
     if not x.get("p"): continue
     vol = round(x["p"] / x["up"], 3) if x.get("up") and x.get("uu") == "l" else volume_from_text(x.get("pack", ""))
     c, s = nielsen_cat(x)
@@ -176,6 +204,23 @@ for i, line in enumerate(open(os.path.join(D, "calle.tsv"), encoding="utf-8")):
     items.append(dict(shop="C", id=str(i), name=name, base=name, cat=c, sub=s, vol=volume_from_text(name), p=float(f[2]),
                       o=float(f[3]) if f[3] else None, m=m, cur="DKK", note=f[6], abv=abv(name), ean="", ref=CURL.get(name, "")))
 
+# ALDI Nord: prices without the German deposit on the shelf; it is added here (note "pf<deposit>"),
+# since a buyer taking the cans home cannot get it back.
+# NO_ALDI=1 leaves ALDI out: data/prices.json is built that way for app versions from before ALDI, whose page
+# has no ALDI column; data/prices-v2.json has ALDI.
+ALDI_FILE = os.path.join(D, "aldi.json")
+for x in (json.load(open(ALDI_FILE)) if os.path.exists(ALDI_FILE) and os.environ.get("NO_ALDI") != "1" else []):
+    if not x.get("p") or x.get("avail") is False or re.search(r"zylinder|sirup", fold(x["name"])): continue
+    unit = re.sub(r"(?<=\d)-|-(?=[A-Za-zÄÖÜäöü])", " ", x.get("unit") or "")
+    x["brand"] = html.unescape(x["brand"])   # older aldi.json files have "CLARKE&apos;S"
+    base = (x["brand"] + " " + x["name"]).strip() if x["brand"].lower() not in x["name"].lower() else x["name"]
+    vol = round(x["p"] / x["base"], 3) if x.get("base") and x.get("scale", "").lower() in ("l", "liter") else volume_from_text(unit)
+    c, sub = aldi_cat(x)
+    dep = x.get("dep") or 0
+    items.append(dict(shop="A", id=x["id"], name=(base + " " + unit).strip(), base=base, cat=c, sub=sub, vol=vol, p=round(x["p"] + dep, 2),
+                      o=None, m=None, cur="EUR", note=f"pf{dep:g}" if dep else "", abv=abv(x["name"] + " " + x.get("desc", "")), ean="", ref=x.get("url", ""),
+                      brand=bool(x["brand"])))
+
 for it in items:
     it["tok"] = tokens(it["base"])
 
@@ -202,17 +247,24 @@ for it in items:
 used = set()
 groups = []
 TH = 0.5
-order = by_shop["B"] + by_shop["N"] + by_shop["C"]
+order = by_shop["B"] + by_shop["N"] + by_shop["C"] + by_shop["A"]
 for it in order:
     if id(it) in used: continue
     used.add(id(it))
     g = {it["shop"]: it}
-    for other in ("B", "N", "C"):
+    for other in ("B", "N", "C", "A"):
         if other in g: continue
         best, bs = None, TH
         cands = {id(c): c for t in it["tok"][:2] for c in index[(other, it["cat"], t)]}
         for c in cands.values():
             if id(c) in used or not same_vol(it, c): continue
+            # ALDI sells mostly its own labels with generic names ("Grauer Burgunder"): pair only a branded
+            # ALDI product, and only when the names hold the same words
+            if "A" in (it["shop"], c["shop"]):
+                a = it if it["shop"] == "A" else c
+                if not a.get("brand") or set(it["tok"]) != set(c["tok"]): continue
+                kind = lambda x: {w for w in re.findall(r"[a-z]+", fold(x["base"])) if w in ("rose", "rosato", "rosado", "rot", "rosso", "weiss", "blanc", "zero", "light")}
+                if kind(it) != kind(c): continue
             s = sim(it, c)
             # a candidate must also agree with members already in the group
             if any(not same_vol(c, m) for m in g.values()): continue
@@ -348,7 +400,7 @@ def sb_entry(s):
 
 out = []
 for g in groups:
-    lead = g.get("B") or g.get("N") or g.get("C")
+    lead = g.get("B") or g.get("N") or g.get("C") or g.get("A")
     n = pack_count([v["name"] for k, v in g.items() if k not in ("S", "V")], lead["vol"]) if lead["vol"] else 1
     out.append({"c": lead["cat"], "s": lead["sub"], "v": lead["vol"] or 0, **({"u": n} if n > 1 else {}),
                 **{k: (sb_entry(v) if k in ("S", "V") else entry(v)) for k, v in g.items()}})

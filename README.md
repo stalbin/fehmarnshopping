@@ -1,21 +1,22 @@
 # Fehmarnshopping
 
-En Androidapp med en sökbar katalog över all dryck i tre butiker på Fehmarn. Den jämför priserna och gör en inköpslista per butik.
+En Androidapp med en sökbar katalog över all dryck i fyra butiker på Fehmarn. Den jämför priserna och gör en inköpslista per butik.
 
 - **BorderShop**, Puttgarden (priser i DKK)
 - **Nielsen's**, Burg (priser i EUR)
 - **Calle**, Burg (priser i DKK)
+- **ALDI Nord**, Burg, Ehlers Kamp 8 (priser i EUR, inklusive tysk pant)
 
 Som jämförelse visas också monopolets pris hemma. Systembolaget visas på svenska, danska och tyska, och Vinmonopolet på norska. Appen finns på svenska, danska, norska och tyska, och valutan kan bytas mellan SEK, NOK, DKK och EUR.
 
 Godis och tobak är inte med.
 
-Det finns ingen webbplats. Sidan och en kopia av priserna ligger inne i appen, och appen hämtar nya priser från det här repot en gång om dagen (`data/prices.json`). Appen är gratis i 3 dygn och låses sedan upp med ett engångsköp på 1 € i Google Play.
+Det finns ingen webbplats. Sidan och en kopia av priserna ligger inne i appen, och appen hämtar nya priser från det här repot en gång om dagen (`data/prices-v2.json`). Appen är gratis i 3 dygn och låses sedan upp med ett engångsköp på 1 € i Google Play.
 
 ## Hur det hänger ihop
 
 ```
-scripts/scrape.py         hämtar BorderShop och Nielsen's (körs varje natt)
+scripts/scrape.py         hämtar BorderShop, Nielsen's och ALDI (körs varje natt)
 scripts/build.py          parar ihop samma vara i butikerna och lägger till monopolpriser → cat.json
 scripts/make_app.py       skriver prisfilen data/prices.json och appens sida index.html
 scripts/app_template.html själva sidan (HTML, CSS, JS och alla språk)
@@ -25,12 +26,17 @@ icons/                    appikonen i stora storlekar (till Play)
 android/                  Android-appen för Google Play
 PRIVACY.md                integritetspolicy (länkas från Play)
 data/                     alla insamlade priser
-data/prices.json          prisfilen som appen laddar ner, byggs varje natt
+data/prices-v2.json       prisfilen som appen laddar ner, byggs varje natt (med ALDI)
+data/prices.json          samma utan ALDI, för appversioner från före ALDI
 .github/workflows/nightly.yml  nattlig uppdatering av priserna
 .github/workflows/android.yml  bygger och signerar Android-appen (AAB) när du startar det
 ```
 
-`site/` och `cat.json` byggs om varje gång och ligger inte i git. `data/prices.json` ligger i git, eftersom appen hämtar den därifrån.
+`site/` och `cat.json` byggs om varje gång och ligger inte i git. `data/prices-v2.json` och `data/prices.json` ligger i git, eftersom apparna hämtar dem därifrån.
+
+**Två prisfiler.** Appversioner från före ALDI har ingen ALDI-kolumn på sidan och klarar inte ALDI-varor i prisfilen. De hämtar fortfarande `data/prices.json`, som byggs med `NO_ALDI=1` och alltså saknar ALDI. Nya appversioner hämtar `data/prices-v2.json`, som har ALDI. Nattjobbet bygger båda.
+
+**Varor som är slut tas bort.** Nielsen's och ALDI anger om en vara är slut (Nielsen's `"available"` per variant, ALDI schema.org `availability` på produktsidan). Sådana varor tas inte med i prisfilerna, eftersom de inte går att köpa och annars kan visas som billigast. Calles lagerstatus följer med när priserna hämtas för hand. BorderShop visar ingen lagerstatus i sina listor.
 
 ## Lägga upp på GitHub (görs en gång)
 
@@ -48,7 +54,7 @@ data/prices.json          prisfilen som appen laddar ner, byggs varje natt
 3. Gå till **Settings → Actions → General** och välj **Read and write permissions** under *Workflow permissions*.
 4. Gå till fliken **Actions**, välj *Nightly price update* och klicka på **Run workflow** för att köra första gången.
 
-Därefter uppdateras priserna varje natt klockan 02:00 svensk tid och sparas i `data/` i repot. Appen hämtar `https://raw.githubusercontent.com/stalbin/fehmarnshopping/main/data/prices.json`. Repot måste därför vara publikt och heta så, annars får appen inga nya priser. Adressen står i `android/app/src/main/java/io/github/stalbin/fehmarnshopping/Prices.java`.
+Därefter uppdateras priserna varje natt klockan 02:00 svensk tid och sparas i `data/` i repot. Appen hämtar `https://raw.githubusercontent.com/stalbin/fehmarnshopping/main/data/prices-v2.json` (äldre appversioner `…/data/prices.json`). Repot måste därför vara publikt och heta så, annars får appen inga nya priser. Adressen står i `android/app/src/main/java/io/github/stalbin/fehmarnshopping/Prices.java`.
 
 Om en butik inte svarar en natt behålls gårdagens priser. Ett nytt resultat som är mycket mindre än det gamla sparas inte heller, så en trasig hämtning tömmer aldrig appen. Appen sparar heller aldrig en trasig eller avbruten fil.
 
@@ -57,14 +63,13 @@ Om en butik inte svarar en natt behålls gårdagens priser. Ett nytt resultat so
 Allt som behövs är Python 3. Inga paket behöver installeras.
 
 ```bash
-python3 -I scripts/build.py data cat.json
-```
-
-```bash
+NO_ALDI=1 python3 -I scripts/build.py data cat.json
 python3 -I scripts/make_app.py cat.json scripts/app_template.html site/index.html data/calle_date.txt data/systembolaget_date.txt data/vinmonopolet_date.txt data/prices.json
+python3 -I scripts/build.py data cat-v2.json
+python3 -I scripts/make_app.py cat-v2.json scripts/app_template.html site/index.html data/calle_date.txt data/systembolaget_date.txt data/vinmonopolet_date.txt data/prices-v2.json
 ```
 
-`make_app.py` skriver prisfilen och sidan. Sidan läser priserna från `data.js`, som appen bygger av prisfilen. För att prova sidan i en webbläsare: lägg en `data.js` bredvid `site/index.html` med innehållet `window.FP=` följt av prisfilen och `;`, och kör `python3 -m http.server -d site`. Med `FRAGMENT=1` skrivs i stället bara själva sidan, utan `<head>`, vilket behövs för kopian på claude.ai. Om du vill hämta BorderShop och Nielsen's själv kör du `python3 -I scripts/scrape.py bordershop data` och `python3 -I scripts/scrape.py nielsen data`. Varje hämtning tar en stund, eftersom skriptet frågar långsamt.
+`make_app.py` skriver prisfilen och sidan. Sidan läser priserna från `data.js`, som appen bygger av prisfilen. För att prova sidan i en webbläsare: lägg en `data.js` bredvid `site/index.html` med innehållet `window.FP=` följt av prisfilen och `;`, och kör `python3 -m http.server -d site`. Med `FRAGMENT=1` skrivs i stället bara själva sidan, utan `<head>`, vilket behövs för kopian på claude.ai. Om du vill hämta BorderShop, Nielsen's och ALDI själv kör du `python3 -I scripts/scrape.py bordershop data`, `python3 -I scripts/scrape.py nielsen data` och `python3 -I scripts/scrape.py aldi data`. Varje hämtning tar en stund, eftersom skriptet frågar långsamt.
 
 ## Priser som hämtas för hand
 
@@ -96,6 +101,10 @@ Tre källor går inte att hämta automatiskt. De uppdateras för hand då och d�
 
 Skriptet sparar sina framsteg i webbläsaren. Om sidan laddas om kan du klistra in steg 2 och 3 igen, och då fortsätter det där det slutade.
 
+### ALDI Nord
+
+ALDI Nord har i regel samma priser i alla butiker, så webbsidans priser bör gälla butiken i Burg. Skriptet läser produktlistan i `https://www.aldi-nord.de/sitemaps/.aldi-nord-sitemap-products.xml` och sedan varje produktsida. Produktsidan har kategori, märke, namn, pris, förpackning, pant och literpris. `data/aldi_cats.json` minns kategorin för varje sida, så en natt hämtar bara dryckernas sidor (några hundra) och sidor som är nya i listan. Första körningen går igenom alla cirka 2 400 sidor och tar ungefär en timme. Hyllpriset är utan pant, men panten (0,25 € för burkar och engångsflaskor) läggs till i appen, eftersom den bara kan lämnas tillbaka i Tyskland. Resultatet sparas i `data/aldi.json`.
+
 ## Hur varor paras ihop
 
 `build.py` parar ihop samma vara i butikerna efter namn, storlek och alkoholhalt. Mot monopolen är reglerna strängare:
@@ -126,7 +135,7 @@ samma sida och samma prisfil packas in, och appen hämtar nya priser från repot
 Bundle-id är `io.github.stalbin.fehmarnshopping`.
 
 - `ios/prepare.py` bygger sidan med `scripts/make_app.py --page`, byter köptexterna från Google Play/Google-kontot
-  till App Store/Apple-ID, kopierar `data/prices.json` och ritar ikonen (1024×1024) med `scripts/make_icons.py`.
+  till App Store/Apple-ID, kopierar `data/prices-v2.json` och ritar ikonen (1024×1024) med `scripts/make_icons.py`.
   Allt hamnar i `ios/Generated`, som inte ligger i git.
 - `ios/App/WebView.swift` visar sidan på adressen `fpapp://app/` och bygger `data.js` av prisfilen; länkar till butikerna
   och monopolen öppnas i Safari. Sidan talar med appen via `window.FPApp` (state, buy, restore, copy), som i Android.
@@ -154,9 +163,9 @@ egen produkt med priset 0 (riktlinje 3.1.1), som i de andra iPhone-apparna.
 
 ## Android-appen (Google Play)
 
-Appen visar sidan i en WebView. Sidan (`index.html`, byggd av mallen) och en kopia av `data/prices.json` packas in i appen när den byggs. Paketnamnet är `io.github.stalbin.fehmarnshopping`.
+Appen visar sidan i en WebView. Sidan (`index.html`, byggd av mallen) och en kopia av `data/prices-v2.json` packas in i appen när den byggs. Paketnamnet är `io.github.stalbin.fehmarnshopping`.
 
-- **Priser:** När appen startar och dess priser är äldre än 6 timmar hämtar den en ny `prices.json` från repot. Första skärmen väntar högst 6 sekunder på den. Utan nät visar appen de senast hämtade priserna, eller kopian i appen.
+- **Priser:** När appen startar och dess priser är äldre än 6 timmar hämtar den en ny `prices-v2.json` från repot. Första skärmen väntar högst 6 sekunder på den. Utan nät visar appen de senast hämtade priserna, eller kopian i appen.
 - **Länkar:** Länkar till butikerna och monopolen öppnas i telefonens webbläsare.
 - **Uppdateringar:** Ändringar i sidans utseende eller funktioner kräver en ny version i Play, men priserna gör det inte.
 
