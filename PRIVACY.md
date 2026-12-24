@@ -25,7 +25,7 @@ Appen innehåller ingen reklam, ingen spårning och ingen statistikinsamling.
 
 ## Länkar
 
-Länkar till BorderShop, Nielsen's, Calle, Systembolaget och Vinmonopolet öppnas i telefonens webbläsare. Där gäller butikernas egna villkor.
+Länkar till BorderShop, Nielsen's, Calle, ALDI, Systembolaget och Vinmonopolet öppnas i telefonens webbläsare. Där gäller butikernas egna villkor.
 
 ## Kontakt
 
