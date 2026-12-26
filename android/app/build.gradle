@@ -33,14 +33,16 @@ android {
         minSdk 24          // Android 7.0
         targetSdk 36
         // raise versionCode by 1 for every upload to Play Console; the GitHub workflow passes -PversionCode / -PversionName
-        versionCode((project.findProperty("versionCode") ?: "1").toString().toInteger())
-        versionName((project.findProperty("versionName") ?: "1.0").toString())
+        versionCode((project.findProperty("versionCode") ?: "103").toString().toInteger())
+        versionName((project.findProperty("versionName") ?: "1.2").toString())
     }
     sourceSets {
         main { assets.srcDir(webOut) }
     }
     buildTypes {
         release { minifyEnabled false }
+        // a test build can sit next to the Play version on a phone
+        debug { applicationIdSuffix ".debug" }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

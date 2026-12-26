@@ -102,6 +102,9 @@ public class MainActivity extends Activity {
         root.addView(bottom, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0));
         if (Build.VERSION.SDK_INT >= 30) {
             boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+            // getDecorView() first: before setContentView there is no decor view yet, and on Android 11-12
+            // getInsetsController() then throws a NullPointerException (later versions create the decor themselves)
+            getWindow().getDecorView();
             WindowInsetsController c = getWindow().getInsetsController();
             // white status bar icons on green; dark navigation icons on the light page background
             if (c != null) c.setSystemBarsAppearance(night ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
