@@ -2,7 +2,8 @@
 Usage: python3 -I make_app.py <cat.json> <template> <index.html> <calle_date.txt> <systembolaget_date.txt> <vinmonopolet_date.txt> [prices.json]
        python3 -I make_app.py --page <template> <index.html>     (only the page; the Android build uses this)
 
-prices.json holds the merged catalogue and the fetch dates: {"t": {"date", "calle", "sb", "vm"}, "d": [...]}.
+prices.json holds the merged catalogue and the fetch dates: {"t": {"date", "calle", "sb", "vm", "fx"}, "d": [...]}.
+"fx" holds the ECB rates from data/rates.json ({"date", "SEK", "NOK"}) when that file exists.
 The Android app ships one copy and downloads a fresh one from GitHub every night (data/prices.json in the repo).
 Without the last argument it is written to prices.json next to the date files, i.e. data/prices.json.
 index.html loads the prices from data.js, which the app builds from prices.json.
@@ -18,6 +19,12 @@ else:
     day = lambda f: datetime.date.fromisoformat(open(f).read().strip()).isoformat()
     fp = {"t": {"date": datetime.date.today().isoformat(), "calle": day(calle_f), "sb": day(sb_f), "vm": day(vm_f)},
           "d": json.load(open(cat))}
+    # ECB reference rates for SEK and NOK from rates.py, if there are any: {"date", "SEK", "NOK"}
+    rates_f = os.path.join(os.path.dirname(os.path.abspath(calle_f)), "rates.json")
+    if os.path.exists(rates_f):
+        fx = json.load(open(rates_f))
+        if all(isinstance(fx.get(c), (int, float)) and 6 <= fx[c] <= 20 for c in ("SEK", "NOK")):
+            fp["t"]["fx"] = {"date": datetime.date.fromisoformat(fx["date"]).isoformat(), "SEK": fx["SEK"], "NOK": fx["NOK"]}
     data = json.dumps(fp, ensure_ascii=False, separators=(",", ":"))
 html = open(tpl, encoding="utf-8").read()
 

@@ -19,6 +19,7 @@ Det finns ingen webbplats. Sidan och en kopia av priserna ligger inne i appen, o
 
 ```
 scripts/scrape.py         hämtar BorderShop, Nielsen's och ALDI (körs varje natt)
+scripts/rates.py          hämtar ECB:s referenskurser för SEK och NOK till data/rates.json (körs varje natt)
 scripts/build.py          parar ihop samma vara i butikerna och lägger till monopolpriser → cat.json
 scripts/make_app.py       skriver prisfilen data/prices.json och appens sida index.html
 scripts/app_template.html själva sidan (HTML, CSS, JS och alla språk)
@@ -57,6 +58,8 @@ data/prices.json          samma utan ALDI, för appversioner från före ALDI
 4. Gå till fliken **Actions**, välj *Nightly price update* och klicka på **Run workflow** för att köra första gången.
 
 Därefter uppdateras priserna varje natt klockan 02:00 svensk tid och sparas i `data/` i repot. Appen hämtar `https://raw.githubusercontent.com/stalbin/fehmarnshopping/main/data/prices-v2.json` (äldre appversioner `…/data/prices.json`). Repot måste därför vara publikt och heta så, annars får appen inga nya priser. Adressen står i `android/app/src/main/java/io/github/stalbin/fehmarnshopping/Prices.java`.
+
+**Växelkurser.** Nattjobbet hämtar också Europeiska centralbankens referenskurser för SEK och NOK (`scripts/rates.py` → `data/rates.json`), och `make_app.py` lägger dem i prisfilen som `t.fx`. Appen räknar med dem om användaren inte har skrivit in en egen kurs (sparas som `fp-SEKm`/`fp-NOKm`); knappen "Använd ECB:s kurser" i ⋮-menyn tar bort den egna kursen. Går ECB inte att nå behålls gårdagens kurser. Äldre appversioner bryr sig inte om `t.fx`.
 
 Om en butik inte svarar en natt behålls gårdagens priser. Ett nytt resultat som är mycket mindre än det gamla sparas inte heller, så en trasig hämtning tömmer aldrig appen. Appen sparar heller aldrig en trasig eller avbruten fil.
 
