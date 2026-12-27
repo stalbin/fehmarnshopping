@@ -803,7 +803,7 @@ function renderApp(){if(!app)return;const t=T(),left=app.trialEnd-Date.now(),loc
   $("appSec").hidden=false;$("buy").hidden=$("restore").hidden=app.owned;
   $("appInfo").textContent=app.owned?t.unlocked:app.pending?t.buyPending:left>0?t.trialLeft(Math.ceil(left/3600000)):t.trialOver;
   $("buy").textContent=$("lockBuy").textContent=t.unlockBtn(app.price||"1 €");
-  // Welcome box, shown once. iPhone: starts the free "3-day Trial" item (App Review Guidelines 3.1.1).
+  // Welcome box, shown once; its button then opens the guide. iPhone: starts the free "3-day Trial" item (App Review Guidelines 3.1.1).
   // Android (no trialItem in its state): the trial runs from installation, so only an OK button.
   const android=!("trialItem" in app);
   const wel=(android||(app.trialItem&&!app.trialTaken))&&!app.owned&&!locked&&(app.shotWelcome||!store.get("fp-welcome"));
@@ -814,8 +814,8 @@ window.fpState=s=>{app=s;if(s.err)appMsg=T().buyErr;else if(s.none)appMsg=T().no
 const buy=()=>{appMsg="";FPApp.buy()},restore=()=>{appMsg="";FPApp.restore()};
 if(window.FPApp){$("buy").addEventListener("click",buy);$("lockBuy").addEventListener("click",buy);
   $("restore").addEventListener("click",restore);$("lockRestore").addEventListener("click",restore);
-  $("welStart").addEventListener("click",()=>{store.set("fp-welcome","1");appMsg="";renderApp();if(FPApp.trial)FPApp.trial()});
-  $("welOk").addEventListener("click",()=>{store.set("fp-welcome","1");renderApp()});
+  $("welStart").addEventListener("click",()=>{store.set("fp-welcome","1");appMsg="";renderApp();guide(true);if(FPApp.trial)FPApp.trial()});
+  $("welOk").addEventListener("click",()=>{store.set("fp-welcome","1");renderApp();guide(true)});
   try{app=JSON.parse(FPApp.state())}catch(e){}setInterval(renderApp,60000)}
 renderAll();
 </script>

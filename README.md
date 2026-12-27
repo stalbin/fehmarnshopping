@@ -11,7 +11,7 @@ Som jämförelse visas också monopolets pris hemma. Systembolaget visas på sve
 
 Godis och tobak är inte med.
 
-Knappen (i) uppe till höger, bredvid ⋮, öppnar bruksanvisningen "Så fungerar appen" på alla fyra språken. Den finns i Android-appen, i iPhone-appen och på sidan, och texterna ligger i `guide` i `scripts/app_template.html`.
+Knappen (i) uppe till höger, bredvid ⋮, öppnar bruksanvisningen "Så fungerar appen" på alla fyra språken. Den visas också automatiskt när man har tryckt på knappen i välkomstrutan. Den finns i Android-appen, i iPhone-appen och på sidan, och texterna ligger i `guide` i `scripts/app_template.html`.
 
 Det finns ingen webbplats. Sidan och en kopia av priserna ligger inne i appen, och appen hämtar nya priser från det här repot en gång om dagen (`data/prices-v2.json`). Appen är gratis i 3 dygn och låses sedan upp med ett engångsköp på 1 € i Google Play.
 
@@ -174,7 +174,7 @@ Appen visar sidan i en WebView. Sidan (`index.html`, byggd av mallen) och en kop
 Koden ligger i `android/app/src/main/java/io/github/stalbin/fehmarnshopping/`. `MainActivity.java` sköter fönstret och kopplingen till sidan, `Prices.java` prisfilen och `Unlock.java` provperioden och köpet.
 
 ### Provperiod och engångsköp
-Appen är gratis i 3 dygn, räknat från första installationen. Därefter visar den en skärm där man låser upp appen med ett engångsköp. Första gången appen öppnas visar den en välkomstruta om provperioden och priset, med en OK-knapp (samma ruta som på iPhone, men där startar knappen provperioden). Under provperioden står det i ⋮-menyn hur lång tid som är kvar, och man kan köpa direkt därifrån.
+Appen är gratis i 3 dygn, räknat från första installationen. Därefter visar den en skärm där man låser upp appen med ett engångsköp. Första gången appen öppnas visar den en välkomstruta om provperioden och priset, med en OK-knapp (samma ruta som på iPhone, men där startar knappen provperioden). Efter välkomstrutan öppnas bruksanvisningen. Under provperioden står det i ⋮-menyn hur lång tid som är kvar, och man kan köpa direkt därifrån.
 
 - **Produkt i Play Console:** produkten heter `unlock` (en *engångsprodukt*, inte en prenumeration). Priset sätts i Play Console, och Play räknar om det till köparens valuta. Appen visar det pris som Play anger.
 - **Bekräftelse:** Köpet bekräftas av appen själv, så det behövs ingen egen server. Google återbetalar köp som inte bekräftats inom 3 dagar.
