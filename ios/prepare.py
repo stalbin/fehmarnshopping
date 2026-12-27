@@ -25,6 +25,7 @@ IOS_TEXT = [
     ("denne Google-konto", "dette Apple-id"),
     ("denne Google-kontoen", "denne Apple-ID-en"),
     ("bei Google Play angemeldet", "im App Store angemeldet"),
+    ("einmaligen Kauf bei Google Play", "einmaligen Kauf im App Store"),
     ("Google Play", "App Store"),
 ]
 
