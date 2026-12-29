@@ -33,7 +33,7 @@ android {
         minSdk 24          // Android 7.0
         targetSdk 36
         // raise versionCode by 1 for every upload to Play Console; the GitHub workflow passes -PversionCode / -PversionName
-        versionCode((project.findProperty("versionCode") ?: "103").toString().toInteger())
+        versionCode((project.findProperty("versionCode") ?: "104").toString().toInteger())
         versionName((project.findProperty("versionName") ?: "1.2").toString())
     }
     sourceSets {
@@ -55,4 +55,7 @@ tasks.named("preBuild") { dependsOn(makeWeb) }
 dependencies {
     // Google Play Billing: the one-time unlock after the free trial
     implementation "com.android.billingclient:billing:8.3.0"
+    // Billing pulls in androidx.fragment 1.1.0 via play-services-basement, which Play Console flags as outdated;
+    // naming a current version makes Gradle use it everywhere
+    implementation "androidx.fragment:fragment:1.8.9"
 }
