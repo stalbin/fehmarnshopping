@@ -40,7 +40,12 @@ android {
         main { assets.srcDir(webOut) }
     }
     buildTypes {
-        release { minifyEnabled false }
+        // R8 removes unused code from the libraries and optimizes the rest (Play Console recommends it)
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
         // a test build can sit next to the Play version on a phone
         debug { applicationIdSuffix ".debug" }
     }
